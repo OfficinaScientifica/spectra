@@ -8,8 +8,9 @@ NO₂, metano, ozono, SO₂, CO e formaldeide. Ha due schede:
 - **Mappa dell'Italia**: regioni o province colorate a livelli secondo la media del gas
   nell'anno o nella stagione scelta, con classifica delle aree più alte e più basse.
   Sotto, la sezione **Evoluzione nel tempo**: una mappa animata con cursore temporale e pulsante
-  ▶ Avvia, mese per mese o stagione per stagione, e il grafico della media nel periodo.
-  Con i dati reali il calcolo richiede circa un minuto per ogni anno animato, poi resta in memoria.
+  ▶ Avvia, giorno per giorno (fino a 3 mesi), settimana per settimana (fino a 2 anni), mese per mese
+  o stagione per stagione. La data in alto e il punto rosso sul grafico della media mostrano il periodo.
+  Con i dati reali il calcolo può richiedere qualche minuto, poi resta in memoria per 24 ore.
 - **Andamento nel tempo**: grafico mese per mese e confronto tra città.
 
 I confini di regioni e province sono nella cartella `confini` (dati ISTAT, tramite

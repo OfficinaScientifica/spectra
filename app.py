@@ -17,11 +17,13 @@ import json
 from pathlib import Path
 import math
 import zlib
+from datetime import date
 
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 
 # ---------------------------------------------------------------------------
@@ -336,15 +338,19 @@ def centro(geometria: dict) -> tuple[float, float]:
     return (sum(p[1] for p in punti) / len(punti), sum(p[0] for p in punti) / len(punti))
 
 
-def _demo_aree(nome_gas: str, livello: str, anno: int, mese: int, chiave: str) -> pd.DataFrame:
-    """Valori inventati ma con una geografia plausibile, per un mese 'tipo' di un anno."""
+def _demo_aree(nome_gas: str, livello: str, data: pd.Timestamp, chiave: str,
+               rumore_extra: float = 1.0, prob_buchi: float = 0.0) -> pd.DataFrame:
+    """Valori inventati ma con una geografia plausibile, per una data 'tipo'."""
     p = GAS[nome_gas]["demo"]
     sigla = nome_gas.split()[0]
+    mese = data.month + (data.day - 1) / 30
     righe = []
     for f in carica_confini(livello)["features"]:
         nome = f["properties"]["nome"]
         lat, lon = centro(f["geometry"])
         rng = np.random.default_rng(zlib.crc32(f"{sigla}-{nome}-{chiave}".encode()))
+        if rng.random() < prob_buchi:  # nuvole: nessuna misura
+            continue
         padana = math.exp(-((lat - 45.2) ** 2) / 0.8 - ((lon - 10.2) ** 2) / 8)  # Pianura Padana
         if sigla == "NO₂":
             fattore = 0.5 + 1.6 * padana
@@ -364,28 +370,50 @@ def _demo_aree(nome_gas: str, livello: str, anno: int, mese: int, chiave: str) -
             fase = math.cos((mese - 4) / 12 * 2 * math.pi)
         else:
             fase = math.cos((mese - 1) / 12 * 2 * math.pi)
-        rumore = p["rumore"] / 3 if not p.get("additivo") else p["rumore"] / 6
+        rumore = (p["rumore"] / 3 if not p.get("additivo") else p["rumore"] / 6) * rumore_extra
         valore = p["base"] * fattore * (1 + p["stagione"] * fase) * (1 + rumore * rng.normal())
-        valore *= 1 + p["trend"] * (anno - 2019)
-        if anno == 2020 and mese in (3, 4):
+        valore *= 1 + p["trend"] * (data.year - 2019)
+        if pd.Timestamp("2020-03-09") <= data <= pd.Timestamp("2020-05-03"):
             valore *= 1 - p["lockdown"]
         righe.append({"nome": nome, "valore": valore})
-    return pd.DataFrame(righe)
+    return pd.DataFrame(righe, columns=["nome", "valore"])
 
 
 def valori_demo(nome_gas: str, livello: str, anno: int, stagione: str) -> pd.DataFrame:
     """Valori inventati per la mappa di un anno o di una stagione."""
     mesi = STAGIONI[stagione]
     mese_medio = 7 if mesi is None else (1 if mesi[0] == 12 else (mesi[0] + mesi[1]) // 2)
-    return _demo_aree(nome_gas, livello, anno, mese_medio, str(anno))
+    return _demo_aree(nome_gas, livello, pd.Timestamp(anno, mese_medio, 15), str(anno))
 
 
-def mensili_demo(nome_gas: str, livello: str, anno: int) -> pd.DataFrame:
-    """Valori inventati mese per mese, per l'animazione."""
+# Passi temporali dell'animazione: (unità per Earth Engine, quantità, durata di un fotogramma in ms)
+PASSI = {
+    "Giorno per giorno": ("day", 1, 250),
+    "Settimana per settimana": ("week", 1, 450),
+    "Mese per mese": ("month", 1, 700),
+    "Stagione per stagione": ("month", 1, 1000),  # calcolata dai mesi
+}
+
+
+def inizi_periodi(inizio: pd.Timestamp, fine: pd.Timestamp, passo: str) -> list[pd.Timestamp]:
+    """Date di inizio di ogni giorno, settimana o mese tra inizio e fine."""
+    unita = PASSI[passo][0]
+    if unita == "day":
+        return list(pd.date_range(inizio, fine, freq="D"))
+    if unita == "week":
+        return list(pd.date_range(inizio, fine, freq="7D"))
+    return list(pd.date_range(inizio.replace(day=1), fine, freq="MS"))
+
+
+def periodici_demo(nome_gas: str, livello: str, inizi: list[pd.Timestamp], passo: str) -> pd.DataFrame:
+    """Valori inventati per ogni periodo dell'animazione. Più il periodo è corto, più rumore e più buchi."""
+    unita = PASSI[passo][0]
+    rumore, buchi = {"day": (3.0, 0.3), "week": (1.6, 0.04), "month": (1.0, 0.0)}[unita]
     tabelle = []
-    for mese in range(1, 13):
-        t = _demo_aree(nome_gas, livello, anno, mese, f"{anno}-{mese}")
-        t["mese"] = pd.Timestamp(anno, mese, 1)
+    for d in inizi:
+        t = _demo_aree(nome_gas, livello, d + pd.Timedelta(days=3 if unita == "week" else 0),
+                       f"{unita}-{d:%Y-%m-%d}", rumore, buchi)
+        t["inizio"] = d
         tabelle.append(t)
     return pd.concat(tabelle, ignore_index=True)
 
@@ -427,56 +455,66 @@ def soglie_colori(valori: pd.Series, metodo: str, classi: int) -> list[float]:
 
 
 @st.cache_data(show_spinner=False, ttl=24 * 3600)
-def mensili_gee(nome_gas: str, livello: str, anno: int, progetto: str) -> pd.DataFrame:
-    """Media di ogni mese dell'anno per ogni area, calcolata sui server di Earth Engine.
-    Un anno alla volta, per restare sotto il limite di 5.000 risultati per richiesta."""
+def periodici_gee(nome_gas: str, livello: str, inizi: tuple[str, ...], passo: str, progetto: str) -> pd.DataFrame:
+    """Media di ogni giorno, settimana o mese per ogni area, calcolata sui server di Earth Engine.
+    Le richieste sono divise in blocchi per restare sotto il limite di 5.000 risultati per richiesta."""
     import ee
 
     g = GAS[nome_gas]
+    unita, quantita, _ = PASSI[passo]
+    if unita == "week":
+        unita, quantita = "day", 7
     dati = ee.ImageCollection(g["collezione"]).select(g["banda"])
+    confini = carica_confini(livello)["features"]
     aree = ee.FeatureCollection([
-        ee.Feature(ee.Geometry(f["geometry"]), {"nome": f["properties"]["nome"]})
-        for f in carica_confini(livello)["features"]
+        ee.Feature(ee.Geometry(f["geometry"]), {"nome": f["properties"]["nome"]}) for f in confini
     ])
 
-    def del_mese(m):
-        inizio = ee.Date.fromYMD(anno, m, 1)
-        immagine = dati.filterDate(inizio, inizio.advance(1, "month")).mean()
+    def del_periodo(d):
+        inizio = ee.Date(d)
+        immagine = dati.filterDate(inizio, inizio.advance(quantita, unita)).mean()
         medie = immagine.reduceRegions(collection=aree, reducer=ee.Reducer.mean(), scale=SCALA_M)
         return medie.map(lambda f: ee.Feature(None, {
-            "nome": f.get("nome"), "mese": inizio.format("YYYY-MM-01"), "valore": f.get("mean"),
+            "nome": f.get("nome"), "inizio": inizio.format("YYYY-MM-dd"), "valore": f.get("mean"),
         }))
 
-    tutte = ee.FeatureCollection(ee.List.sequence(1, 12).map(del_mese)).flatten()
+    per_blocco = max(1, 4000 // len(confini))
     righe = []
-    for f in tutte.getInfo()["features"]:
-        pr = f["properties"]
-        if pr.get("valore") is not None:
-            righe.append({"nome": pr["nome"], "mese": pd.Timestamp(pr["mese"]), "valore": pr["valore"] * g["fattore"]})
-    return pd.DataFrame(righe, columns=["nome", "mese", "valore"])
+    for i in range(0, len(inizi), per_blocco):
+        blocco = ee.List(list(inizi[i:i + per_blocco]))
+        risultato = ee.FeatureCollection(blocco.map(del_periodo)).flatten().getInfo()
+        for f in risultato["features"]:
+            pr = f["properties"]
+            if pr.get("valore") is not None:
+                righe.append({"nome": pr["nome"], "inizio": pd.Timestamp(pr["inizio"]),
+                              "valore": pr["valore"] * g["fattore"]})
+    return pd.DataFrame(righe, columns=["nome", "inizio", "valore"])
 
 
 NOMI_MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 
 
-def raggruppa_tempo(mensili: pd.DataFrame, passo: str) -> pd.DataFrame:
-    """Prepara i fotogrammi: un'etichetta e un ordine per ogni mese o stagione."""
-    d = mensili.copy()
-    if passo == "Mese per mese":
-        d["etichetta"] = d["mese"].apply(lambda t: f"{NOMI_MESI[t.month - 1]} {t.year}")
-        d["ordine"] = d["mese"]
-        return d[["nome", "etichetta", "ordine", "valore"]]
-    # Stagioni: dicembre conta nell'inverno dell'anno successivo
-    nomi = {12: "inverno", 1: "inverno", 2: "inverno", 3: "primavera", 4: "primavera", 5: "primavera",
-            6: "estate", 7: "estate", 8: "estate", 9: "autunno", 10: "autunno", 11: "autunno"}
-    numero = {"inverno": 0, "primavera": 1, "estate": 2, "autunno": 3}
-    d["anno_st"] = d["mese"].dt.year + (d["mese"].dt.month == 12).astype(int)
-    d["stagione"] = d["mese"].dt.month.map(nomi)
-    d = d[d["anno_st"] <= mensili["mese"].dt.year.max()]  # l'ultimo dicembre resta fuori
-    g = d.groupby(["nome", "anno_st", "stagione"], as_index=False)["valore"].mean()
-    g["etichetta"] = g["stagione"] + " " + g["anno_st"].astype(str)
-    g["ordine"] = g["anno_st"] * 10 + g["stagione"].map(numero)
-    return g[["nome", "etichetta", "ordine", "valore"]]
+def raggruppa_tempo(periodici: pd.DataFrame, passo: str) -> pd.DataFrame:
+    """Prepara i fotogrammi: un'etichetta leggibile e una data per ogni periodo."""
+    d = periodici.copy()
+    if passo == "Giorno per giorno":
+        d["etichetta"] = d["inizio"].apply(lambda t: f"{t.day} {NOMI_MESI[t.month - 1]} {t.year}")
+    elif passo == "Settimana per settimana":
+        d["etichetta"] = d["inizio"].apply(lambda t: f"settimana del {t.day} {NOMI_MESI[t.month - 1]} {t.year}")
+    elif passo == "Mese per mese":
+        d["etichetta"] = d["inizio"].apply(lambda t: f"{NOMI_MESI[t.month - 1]} {t.year}")
+    else:
+        # Stagioni: dicembre conta nell'inverno dell'anno successivo
+        nomi = {12: "inverno", 1: "inverno", 2: "inverno", 3: "primavera", 4: "primavera", 5: "primavera",
+                6: "estate", 7: "estate", 8: "estate", 9: "autunno", 10: "autunno", 11: "autunno"}
+        mese_centrale = {"inverno": 1, "primavera": 4, "estate": 7, "autunno": 10}
+        d["anno_st"] = d["inizio"].dt.year + (d["inizio"].dt.month == 12).astype(int)
+        d["stagione"] = d["inizio"].dt.month.map(nomi)
+        d = d[d["anno_st"] <= periodici["inizio"].dt.year.max()]  # l'ultimo dicembre resta fuori
+        d = d.groupby(["nome", "anno_st", "stagione"], as_index=False)["valore"].mean()
+        d["etichetta"] = d["stagione"] + " " + d["anno_st"].astype(str)
+        d["inizio"] = [pd.Timestamp(a, mese_centrale[s], 15) for a, s in zip(d["anno_st"], d["stagione"])]
+    return d[["nome", "etichetta", "inizio", "valore"]]
 
 
 def scala_a_livelli(nome_palette: str, classi: int) -> list:
@@ -489,60 +527,122 @@ def scala_a_livelli(nome_palette: str, classi: int) -> list:
     return scala
 
 
-def figura_mappa(confini: dict, fotogrammi: pd.DataFrame, nome_gas: str, limiti: list[float],
-                 animata: bool = True) -> go.Figure:
-    """Mappa a livelli di colore. Con animata=True ha cursore temporale e pulsante di riproduzione. La scala dei colori è la stessa
-    per tutti i fotogrammi, così un cambio di colore è un cambio reale di concentrazione."""
-    gas = GAS[nome_gas]
-    nomi = [f["properties"]["nome"] for f in confini["features"]]
-    ordine = fotogrammi.drop_duplicates("etichetta").sort_values("ordine")["etichetta"].tolist()
-    tabella = fotogrammi.pivot_table(index="nome", columns="etichetta", values="valore").reindex(nomi)
+def _livelli(valori: pd.Series, limiti: list[float]) -> np.ndarray:
+    """Numero della classe di colore (0, 1, 2…) di ogni valore; NaN dove manca il dato."""
     classi = len(limiti) - 1
-    scala = scala_a_livelli(PALETTE.get(nome_gas.split()[0], "YlOrRd"), classi)
+    livelli = np.clip(np.digitize(valori, limiti[1:-1]), 0, classi - 1).astype(float)
+    livelli[valori.isna().to_numpy()] = np.nan
+    return livelli
 
-    def strato(etichetta):
-        valori = tabella[etichetta]
-        # il colore dipende dalla classe (0, 1, 2…), il valore vero resta nel tooltip
-        livelli = np.clip(np.digitize(valori, limiti[1:-1]), 0, classi - 1).astype(float)
-        livelli[valori.isna().to_numpy()] = np.nan
-        return go.Choroplethmap(
-            geojson=confini, locations=nomi, featureidkey="properties.nome",
-            z=livelli, zmin=-0.5, zmax=classi - 0.5, colorscale=scala, customdata=valori.to_numpy(),
-            marker_line_width=0.5, marker_line_color="white", marker_opacity=0.9,
-            colorbar=dict(title=gas["unita"], tickvals=[i - 0.5 for i in range(classi + 1)],
-                          ticktext=[f"{x:,.1f}" for x in limiti], len=0.8),
-            hovertemplate="<b>%{location}</b><br>%{customdata:,.1f} " + gas["unita"] + "<extra></extra>",
+
+def _strato_completo(confini: dict, nomi: list, valori: pd.Series, nome_gas: str, limiti: list[float], **extra):
+    gas = GAS[nome_gas]
+    classi = len(limiti) - 1
+    return go.Choroplethmap(
+        geojson=confini, locations=nomi, featureidkey="properties.nome",
+        z=_livelli(valori, limiti), zmin=-0.5, zmax=classi - 0.5,
+        colorscale=scala_a_livelli(PALETTE.get(nome_gas.split()[0], "YlOrRd"), classi),
+        customdata=valori.to_numpy(), marker_line_width=0.5, marker_line_color="white", marker_opacity=0.9,
+        colorbar=dict(title=gas["unita"], tickvals=[i - 0.5 for i in range(classi + 1)],
+                      ticktext=[f"{x:,.1f}" for x in limiti], **extra),
+        hovertemplate="<b>%{location}</b><br>%{customdata:,.1f} " + gas["unita"] + "<extra></extra>",
+    )
+
+
+# sfondo neutro: non serve scaricare cartine, i colori delle aree sono il contenuto
+VISTA_ITALIA = dict(style="white-bg", center=dict(lat=41.9, lon=12.5), zoom=4.7)
+
+
+def figura_statica(confini: dict, valori: pd.DataFrame, nome_gas: str, limiti: list[float]) -> go.Figure:
+    """Mappa a livelli di colore di un solo periodo."""
+    nomi = [f["properties"]["nome"] for f in confini["features"]]
+    serie = valori.set_index("nome")["valore"].reindex(nomi)
+    figura = go.Figure(data=[_strato_completo(confini, nomi, serie, nome_gas, limiti, len=0.8)])
+    figura.update_layout(map=VISTA_ITALIA, height=640, margin=dict(l=0, r=0, t=10, b=0))
+    return figura
+
+
+def figura_animata(confini: dict, fotogrammi: pd.DataFrame, nome_gas: str, limiti: list[float],
+                   durata_ms: int) -> go.Figure:
+    """Mappa animata con cursore temporale, pulsante di riproduzione, etichetta grande del periodo
+    e, sotto, la media nazionale con un punto che avanza: si vede sempre a che punto è l'animazione.
+    La scala dei colori è la stessa per tutti i fotogrammi, quindi i colori sono confrontabili."""
+    gas = GAS[nome_gas]
+    INCHIOSTRO, ACCENTO = "#1a1a1a", "#c0392b"
+    nomi = [f["properties"]["nome"] for f in confini["features"]]
+    tabella = fotogrammi.pivot_table(index="nome", columns="etichetta", values="valore").reindex(nomi)
+    ordine = fotogrammi.drop_duplicates("etichetta").sort_values("inizio")[["etichetta", "inizio"]]
+    etichette = ordine["etichetta"].tolist()
+    giorni = ordine["inizio"].tolist()
+    media = tabella.mean()[etichette]
+    ogni = max(1, math.ceil(len(etichette) / 6))
+
+    def corta(d):  # etichetta breve sotto il cursore, in italiano
+        return f"{NOMI_MESI[d.month - 1]} {d.year}" if (giorni[-1] - giorni[0]).days > 120 else f"{d.day} {NOMI_MESI[d.month - 1]}"
+
+    def titolo(e):
+        # i fotogrammi sostituiscono tutte le annotazioni, quindi anche la didascalia del grafico va qui
+        return [
+            dict(text=f"<b>{e}</b>", x=0.01, y=0.995, xref="paper", yref="paper", xanchor="left",
+                 yanchor="top", showarrow=False, font=dict(size=24, color=INCHIOSTRO),
+                 bgcolor="rgba(255,255,255,0.85)", borderpad=6),
+            dict(text="Media di tutte le aree · il punto rosso è il periodo mostrato", x=0, y=0.215,
+                 xref="paper", yref="paper", xanchor="left", showarrow=False, font=dict(size=12, color="#555")),
+        ]
+
+    figura = make_subplots(rows=2, cols=1, row_heights=[0.8, 0.2], vertical_spacing=0.06,
+                           specs=[[{"type": "map"}], [{"type": "xy"}]])
+    figura.add_trace(_strato_completo(confini, nomi, tabella[etichette[0]], nome_gas, limiti,
+                                      len=0.62, y=0.62, title_font=dict(color=INCHIOSTRO),
+                                      tickfont=dict(color=INCHIOSTRO)), row=1, col=1)
+    figura.add_trace(go.Scatter(x=giorni, y=media.values, mode="lines", line=dict(color="#7f8c8d", width=2),
+                                hovertemplate="%{x|%d/%m/%Y}: %{y:,.1f}<extra>media</extra>"), row=2, col=1)
+    figura.add_trace(go.Scatter(x=[giorni[0]], y=[media.iloc[0]], mode="markers",
+                                marker=dict(size=13, color=ACCENTO, line=dict(color="white", width=2)),
+                                hoverinfo="skip"), row=2, col=1)
+
+    # Ogni fotogramma aggiorna solo i colori, il punto sulla linea e l'etichetta: niente confini ripetuti
+    figura.frames = [
+        go.Frame(
+            name=e,
+            data=[go.Choroplethmap(z=_livelli(tabella[e], limiti), customdata=tabella[e].to_numpy()),
+                  go.Scatter(x=[d], y=[media[e]])],
+            traces=[0, 2],
+            layout=dict(annotations=titolo(e)),
         )
+        for e, d in zip(etichette, giorni)
+    ]
 
-    # sfondo neutro: non serve scaricare cartine, i colori delle aree sono il contenuto
-    vista = dict(style="white-bg", center=dict(lat=41.9, lon=12.5), zoom=4.7)
-    if not animata:
-        figura = go.Figure(data=[strato(ordine[0])])
-        figura.update_layout(map=vista, height=640, margin=dict(l=0, r=0, t=10, b=0))
-        return figura
-
-    figura = go.Figure(data=[strato(ordine[0])], frames=[go.Frame(data=[strato(e)], name=e) for e in ordine])
     figura.update_layout(
-        map=vista,
-        height=680, margin=dict(l=0, r=0, t=10, b=0),
+        map=VISTA_ITALIA, height=860, showlegend=False, annotations=titolo(etichette[0]),
+        paper_bgcolor="white", plot_bgcolor="white", font=dict(color=INCHIOSTRO, size=13),
+        margin=dict(l=70, r=10, t=10, b=120),
         updatemenus=[dict(
-            type="buttons", direction="left", x=0.02, y=0.02, xanchor="left", yanchor="bottom", showactive=False,
+            type="buttons", direction="left", x=0.0, y=-0.05, xanchor="left", yanchor="top", showactive=False,
+            bgcolor="#f2f2f2", bordercolor="#999", font=dict(color=INCHIOSTRO, size=14),
             buttons=[
                 dict(label="▶ Avvia", method="animate",
-                     args=[None, {"frame": {"duration": 700, "redraw": True}, "fromcurrent": True,
+                     args=[None, {"frame": {"duration": durata_ms, "redraw": True}, "fromcurrent": True,
                                   "transition": {"duration": 0}}]),
                 dict(label="⏸ Pausa", method="animate",
                      args=[[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}]),
             ],
         )],
         sliders=[dict(
-            active=0, x=0.2, len=0.78, y=0.02, yanchor="bottom", pad=dict(t=0, b=0),
-            currentvalue=dict(prefix="Periodo: ", font=dict(size=15)),
-            steps=[dict(label=e, method="animate",
+            active=0, x=0.24, len=0.76, y=-0.04, yanchor="top", pad=dict(t=0, b=0),
+            bgcolor="#dddddd", activebgcolor=ACCENTO, bordercolor="#999",
+            font=dict(color=INCHIOSTRO, size=11), tickcolor="#666",
+            currentvalue=dict(visible=False),
+            # con tanti fotogrammi si scrive l'etichetta solo ogni tanto, per non affollare il cursore
+            steps=[dict(label=corta(d) if i % ogni == 0 else "", method="animate",
                         args=[[e], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}])
-                   for e in ordine],
+                   for i, (e, d) in enumerate(zip(etichette, giorni))],
         )],
     )
+    figura.update_yaxes(title_text=gas["unita"], row=2, col=1, gridcolor="#e5e5e5", color=INCHIOSTRO)
+    tacche = giorni[::ogni]
+    figura.update_xaxes(row=2, col=1, gridcolor="#e5e5e5", color=INCHIOSTRO,
+                        tickvals=tacche, ticktext=[corta(d) for d in tacche])
     return figura
 
 
@@ -621,10 +721,7 @@ with scheda_mappa:
         limiti = soglie_colori(valori["valore"], metodo, classi)
         col_mappa, col_classifica = st.columns([3, 1])
         with col_mappa:
-            singolo = valori.assign(etichetta="periodo", ordine=0)
-            st.plotly_chart(
-                figura_mappa(carica_confini(livello), singolo, nome_gas, limiti, animata=False), width="stretch",
-            )
+            st.plotly_chart(figura_statica(carica_confini(livello), valori, nome_gas, limiti), width="stretch")
             inizio, fine = intervallo_date(anno_mappa, stagione)
             st.caption(
                 f"Media di {nome_gas} dal {inizio} al {pd.Timestamp(fine) - pd.Timedelta(days=1):%Y-%m-%d}. "
@@ -643,40 +740,56 @@ with scheda_mappa:
 
     st.markdown("### Evoluzione nel tempo")
     st.caption(
-        "Premi ▶ Avvia o trascina il cursore sotto la mappa: i colori cambiano con la concentrazione. "
-        "La scala dei colori è la stessa per tutto il periodo, quindi i colori sono confrontabili tra loro."
+        "Premi ▶ Avvia o trascina il cursore: i colori cambiano con la concentrazione, la data in alto a "
+        "sinistra e il punto rosso sul grafico mostrano a che punto sei. La scala dei colori è la stessa per "
+        "tutto il periodo, quindi i colori sono confrontabili tra loro."
     )
-    a1, a2 = st.columns([2, 1])
-    anni_anim = a1.slider("Anni da animare", 2019, 2025, (2024, 2025), key="anni_anim")
-    passo = a2.radio("Passo", ["Mese per mese", "Stagione per stagione"], horizontal=True)
-
-    tabelle_anim = []
-    if reale:
-        with st.spinner("Calcolo delle medie mensili per area su Earth Engine (circa un minuto per anno)…"):
-            for anno in range(anni_anim[0], anni_anim[1] + 1):
-                try:
-                    tabelle_anim.append(mensili_gee(nome_gas, livello, anno, progetto))
-                except Exception as e:  # noqa: BLE001
-                    st.error(f"{anno}: errore nel calcolo ({e})")
+    a1, a2 = st.columns([1, 2])
+    passo = a1.selectbox("Passo dell'animazione", list(PASSI.keys()), index=1)
+    limiti_passo = {"Giorno per giorno": 92, "Settimana per settimana": 730}
+    if passo in limiti_passo:
+        predefinito = {"Giorno per giorno": (date(2025, 1, 1), date(2025, 2, 28)),
+                       "Settimana per settimana": (date(2025, 1, 1), date(2025, 12, 31))}[passo]
+        scelta = a2.date_input("Dal … al …", value=predefinito, min_value=date(2018, 7, 1),
+                               max_value=date.today(), format="DD/MM/YYYY")
+        if not isinstance(scelta, (list, tuple)) or len(scelta) != 2:
+            st.info("Scegli la data di inizio e quella di fine.")
+            st.stop()
+        inizio_anim, fine_anim = pd.Timestamp(scelta[0]), pd.Timestamp(scelta[1])
+        massimo = limiti_passo[passo]
+        if (fine_anim - inizio_anim).days > massimo:
+            fine_anim = inizio_anim + pd.Timedelta(days=massimo)
+            st.caption(f"Periodo ridotto a {massimo} giorni per non appesantire l'animazione: "
+                       f"fino al {fine_anim:%d/%m/%Y}.")
     else:
-        tabelle_anim = [mensili_demo(nome_gas, livello, anno) for anno in range(anni_anim[0], anni_anim[1] + 1)]
-    mensili = pd.concat(tabelle_anim, ignore_index=True) if tabelle_anim else pd.DataFrame()
+        anni_anim = a2.slider("Anni da animare", 2019, 2025, (2024, 2025), key="anni_anim")
+        inizio_anim, fine_anim = pd.Timestamp(anni_anim[0], 1, 1), pd.Timestamp(anni_anim[1], 12, 31)
 
-    if mensili.empty:
+    if passo == "Giorno per giorno":
+        st.caption("Attenzione: un singolo giorno ha molti buchi, perché con nuvole o neve il satellite non misura. "
+                   "Le aree senza colore sono quelle senza dato quel giorno.")
+
+    inizi = inizi_periodi(inizio_anim, fine_anim, passo)
+    if reale:
+        with st.spinner(f"Calcolo di {len(inizi)} periodi per area su Earth Engine: può richiedere qualche minuto…"):
+            try:
+                periodici = periodici_gee(nome_gas, livello, tuple(d.strftime("%Y-%m-%d") for d in inizi),
+                                          passo, progetto)
+            except Exception as e:  # noqa: BLE001
+                st.error(f"Errore nel calcolo: {e}")
+                periodici = pd.DataFrame()
+    else:
+        periodici = periodici_demo(nome_gas, livello, inizi, passo)
+
+    if periodici.empty:
         st.error("Nessun dato per l'animazione in questo periodo.")
     else:
-        fotogrammi = raggruppa_tempo(mensili, passo)
+        fotogrammi = raggruppa_tempo(periodici, passo)
         limiti_anim = soglie_colori(fotogrammi["valore"], metodo, classi)
-        st.plotly_chart(figura_mappa(carica_confini(livello), fotogrammi, nome_gas, limiti_anim), width="stretch")
-
-        media = (fotogrammi.groupby(["ordine", "etichetta"], as_index=False)["valore"].mean()
-                 .sort_values("ordine"))
-        andamento = px.line(media, x="etichetta", y="valore", markers=True,
-                            labels={"etichetta": "", "valore": gas["unita"]})
-        andamento.update_layout(height=260, margin=dict(l=10, r=10, t=36, b=10),
-                                title=dict(text=f"Media delle {livello.lower()} nel periodo", font=dict(size=14)))
-        andamento.update_xaxes(type="category")
-        st.plotly_chart(andamento, width="stretch")
+        st.plotly_chart(
+            figura_animata(carica_confini(livello), fotogrammi, nome_gas, limiti_anim, PASSI[passo][2]),
+            width="stretch", theme=None,
+        )
 
     with st.expander("Cosa stai guardando", expanded=True):
         st.markdown(gas["spiegazione"])
