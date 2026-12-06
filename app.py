@@ -18,13 +18,11 @@ from pathlib import Path
 import math
 import zlib
 
-import folium
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from streamlit_folium import st_folium
 
 # ---------------------------------------------------------------------------
 # Configurazione
@@ -293,7 +291,7 @@ def url_mappa_gee(nome_gas: str, anno_inizio: int, anno_fine: int, progetto: str
 CARTELLA = Path(__file__).parent / "confini"
 FILE_CONFINI = {"Regioni": CARTELLA / "regioni.geojson", "Province": CARTELLA / "province.geojson"}
 
-# Scala di colori per gas (nomi delle scale di ColorBrewer usate da folium)
+# Scala di colori per gas (scale sequenziali di plotly)
 PALETTE = {"NO₂": "YlOrRd", "CH₄": "OrRd", "O₃": "PuBu", "SO₂": "YlOrBr", "CO": "RdPu", "HCHO": "YlGn"}
 
 STAGIONI = {
@@ -428,35 +426,6 @@ def soglie_colori(valori: pd.Series, metodo: str, classi: int) -> list[float]:
     return limiti
 
 
-def mappa_livelli(confini: dict, valori: pd.DataFrame, nome_gas: str, limiti: list[float]) -> folium.Map:
-    gas = GAS[nome_gas]
-    tabella = valori.set_index("nome")["valore"]
-    geo = json.loads(json.dumps(confini))  # copia, per aggiungere i valori ai tooltip
-    for f in geo["features"]:
-        v = tabella.get(f["properties"]["nome"])
-        f["properties"]["valore_testo"] = "nessun dato" if v is None or pd.isna(v) else f"{v:,.1f} {gas['unita']}"
-
-    cartina = folium.Map(location=[41.9, 12.5], zoom_start=6, tiles="CartoDB positron")
-    strato = folium.Choropleth(
-        geo_data=geo,
-        data=valori,
-        columns=["nome", "valore"],
-        key_on="feature.properties.nome",
-        bins=limiti,
-        fill_color=PALETTE.get(nome_gas.split()[0], "YlOrRd"),
-        fill_opacity=0.8,
-        line_opacity=0.4,
-        line_weight=0.6,
-        nan_fill_color="#dddddd",
-        legend_name=f"{nome_gas} ({gas['unita']})",
-        highlight=True,
-    ).add_to(cartina)
-    strato.geojson.add_child(
-        folium.features.GeoJsonTooltip(fields=["nome", "valore_testo"], aliases=["", ""], labels=False)
-    )
-    return cartina
-
-
 @st.cache_data(show_spinner=False, ttl=24 * 3600)
 def mensili_gee(nome_gas: str, livello: str, anno: int, progetto: str) -> pd.DataFrame:
     """Media di ogni mese dell'anno per ogni area, calcolata sui server di Earth Engine.
@@ -520,8 +489,9 @@ def scala_a_livelli(nome_palette: str, classi: int) -> list:
     return scala
 
 
-def figura_animata(confini: dict, fotogrammi: pd.DataFrame, nome_gas: str, limiti: list[float]) -> go.Figure:
-    """Mappa con cursore temporale e pulsante di riproduzione. La scala dei colori è la stessa
+def figura_mappa(confini: dict, fotogrammi: pd.DataFrame, nome_gas: str, limiti: list[float],
+                 animata: bool = True) -> go.Figure:
+    """Mappa a livelli di colore. Con animata=True ha cursore temporale e pulsante di riproduzione. La scala dei colori è la stessa
     per tutti i fotogrammi, così un cambio di colore è un cambio reale di concentrazione."""
     gas = GAS[nome_gas]
     nomi = [f["properties"]["nome"] for f in confini["features"]]
@@ -544,10 +514,16 @@ def figura_animata(confini: dict, fotogrammi: pd.DataFrame, nome_gas: str, limit
             hovertemplate="<b>%{location}</b><br>%{customdata:,.1f} " + gas["unita"] + "<extra></extra>",
         )
 
+    # sfondo neutro: non serve scaricare cartine, i colori delle aree sono il contenuto
+    vista = dict(style="white-bg", center=dict(lat=41.9, lon=12.5), zoom=4.7)
+    if not animata:
+        figura = go.Figure(data=[strato(ordine[0])])
+        figura.update_layout(map=vista, height=640, margin=dict(l=0, r=0, t=10, b=0))
+        return figura
+
     figura = go.Figure(data=[strato(ordine[0])], frames=[go.Frame(data=[strato(e)], name=e) for e in ordine])
     figura.update_layout(
-        # sfondo neutro: non serve scaricare cartine, i colori delle aree sono il contenuto
-        map=dict(style="white-bg", center=dict(lat=41.9, lon=12.5), zoom=4.7),
+        map=vista,
         height=680, margin=dict(l=0, r=0, t=10, b=0),
         updatemenus=[dict(
             type="buttons", direction="left", x=0.02, y=0.02, xanchor="left", yanchor="bottom", showactive=False,
@@ -645,14 +621,14 @@ with scheda_mappa:
         limiti = soglie_colori(valori["valore"], metodo, classi)
         col_mappa, col_classifica = st.columns([3, 1])
         with col_mappa:
-            st_folium(
-                mappa_livelli(carica_confini(livello), valori, nome_gas, limiti),
-                height=620, use_container_width=True, returned_objects=[],
+            singolo = valori.assign(etichetta="periodo", ordine=0)
+            st.plotly_chart(
+                figura_mappa(carica_confini(livello), singolo, nome_gas, limiti, animata=False), width="stretch",
             )
             inizio, fine = intervallo_date(anno_mappa, stagione)
             st.caption(
                 f"Media di {nome_gas} dal {inizio} al {pd.Timestamp(fine) - pd.Timedelta(days=1):%Y-%m-%d}. "
-                "Passa il mouse su un'area per leggere il valore. Grigio = nessun dato."
+                "Passa il mouse su un'area per leggere il valore. Aree senza colore = nessun dato."
             )
         with col_classifica:
             ordinati = valori.sort_values("valore", ascending=False)
@@ -691,7 +667,7 @@ with scheda_mappa:
     else:
         fotogrammi = raggruppa_tempo(mensili, passo)
         limiti_anim = soglie_colori(fotogrammi["valore"], metodo, classi)
-        st.plotly_chart(figura_animata(carica_confini(livello), fotogrammi, nome_gas, limiti_anim), width="stretch")
+        st.plotly_chart(figura_mappa(carica_confini(livello), fotogrammi, nome_gas, limiti_anim), width="stretch")
 
         media = (fotogrammi.groupby(["ordine", "etichetta"], as_index=False)["valore"].mean()
                  .sort_values("ordine"))
