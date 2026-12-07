@@ -263,11 +263,17 @@ def normali(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], luoghi: dict
 @st.cache_data(show_spinner=False)
 def comuni() -> dict:
     """Tutti i comuni italiani: 'Nome (PR)' -> (lat, lon, regione). Vuoto se il file manca."""
-    percorso = Path(__file__).parent / "confini" / "comuni.csv"
-    if not percorso.exists():
+    cartella = Path(__file__).parent
+    # di solito sta in confini/, ma va bene anche nella cartella principale
+    percorso = next((p for p in (cartella / "confini" / "comuni.csv", cartella / "comuni.csv") if p.exists()), None)
+    if percorso is None:
         return {}
     d = pd.read_csv(percorso, keep_default_na=False)
     return {f"{r.nome} ({r.provincia})": (r.lat, r.lon, r.regione) for r in d.itertuples()}
+
+
+MESSAGGIO_COMUNI = ("Manca l'elenco dei comuni: carica il file comuni.csv nella cartella «confini» del repository "
+                    "GitHub (Add file → Upload files), poi riavvia l'app.")
 
 
 # ---------------------------------------------------------------------------
@@ -667,7 +673,7 @@ def pagina_modulo(modulo: dict) -> None:
         preimpostati = modulo["luoghi"]
         tutti_comuni = comuni()
         if not tutti_comuni:
-            st.caption("⚠️ confini/comuni.csv")
+            st.caption("⚠️ " + MESSAGGIO_COMUNI)
         opzioni = [f"★ {k}" for k in preimpostati] + list(tutti_comuni)
         c1, c2, c3 = st.columns([3, 1, 1])
         scelti = c1.multiselect(t("Cerca un comune o scegli un luogo ★"), opzioni,

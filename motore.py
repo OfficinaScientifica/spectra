@@ -298,7 +298,8 @@ def calcola_gee(ind_id: str, aree: list[dict], inizi: list[str], unita: str, qua
 
     # Pochi periodi per richiesta: Earth Engine rifiuta troppi calcoli in parallelo
     # ("Too many concurrent aggregations"). In caso di rifiuto si aspetta e si riprova.
-    per_blocco = max(1, min(3, 4000 // len(aree)))
+    # con poche aree (regioni, mari, luoghi) si possono chiedere più periodi insieme; con le province meno
+    per_blocco = max(1, min(6 if len(aree) <= 30 else 3, 4000 // len(aree)))
     righe = []
     blocchi = [inizi[i:i + per_blocco] for i in range(0, len(inizi), per_blocco)]
     for n, blocco in enumerate(blocchi):

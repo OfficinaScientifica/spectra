@@ -40,7 +40,8 @@ def periodi(ind_id: str, ultimi_mesi: int | None) -> list[pd.Timestamp]:
     a0, _ = m.anni(ind_id)
     fine = m.ultimo_completo(ind_id)  # il mese in corso si salva solo quando è finito
     freq = "YS" if ind["base"] == "year" else "MS"
-    tutti = list(pd.date_range(f"{a0}-01-01", fine, freq=freq))
+    # dal più recente al più vecchio: i dati che si guardano di più arrivano per primi
+    tutti = list(pd.date_range(f"{a0}-01-01", fine, freq=freq))[::-1]
     if ultimi_mesi:
         limite = pd.Timestamp.today().normalize() - pd.DateOffset(months=ultimi_mesi + ind.get("ritardo", 1))
         tutti = [t for t in tutti if t >= limite]
@@ -72,7 +73,7 @@ def calcola(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], ricalcola: b
         t0 = time.time()
         nuovi = m.calcola_gee(ind_id, aree, [t.strftime("%Y-%m-%d") for t in blocco], unita, 1)
         m.scrivi_precalcolati(ind_id, bersaglio, nuovi)
-        print(f"  {bersaglio}: {blocco[0]:%Y-%m} → {blocco[-1]:%Y-%m}  {len(nuovi)} valori  ({time.time() - t0:.0f} s)")
+        print(f"  {bersaglio}: {min(blocco):%Y-%m} → {max(blocco):%Y-%m}  {len(nuovi)} valori  ({time.time() - t0:.0f} s)")
 
 
 def verifica() -> int:
@@ -87,6 +88,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Precalcola i dati reali di SPECTRA")
     p.add_argument("--progetto", default=os.environ.get("GEE_PROJECT", ""), help="progetto Google Cloud")
     p.add_argument("--indicatori", nargs="*", default=list(INDICATORI), help="quali indicatori (predefinito: tutti)")
+    p.add_argument("--modulo", default=None, help="solo gli indicatori di una sezione (es. aria, acqua, mare…)")
     p.add_argument("--ultimi-mesi", type=int, default=None, help="ricalcola solo gli ultimi N mesi")
     p.add_argument("--ricalcola", action="store_true", help="ricalcola anche i periodi già presenti")
     p.add_argument("--verifica", action="store_true", help="prova ogni dataset su un solo mese e basta")
@@ -101,6 +103,8 @@ def main() -> None:
     if a.verifica:
         sys.exit(1 if verifica() else 0)
 
+    if a.modulo:
+        a.indicatori = next(mod["indicatori"] for mod in MODULI if mod["id"] == a.modulo)
     for ind_id in a.indicatori:
         ind = INDICATORI[ind_id]
         inizi = periodi(ind_id, a.ultimi_mesi)

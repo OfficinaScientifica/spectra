@@ -12,7 +12,7 @@ import streamlit as st
 
 import esporta
 import motore as m
-from interfaccia import (AMBRA, ACCENTO, comuni, etichetta, figura_linee, fmt, hero, kpi, mese, nome_ind, normali,
+from interfaccia import (AMBRA, ACCENTO, MESSAGGIO_COMUNI, comuni, etichetta, figura_linee, fmt, hero, kpi, mese, nome_ind, normali,
                          ottieni, reale, t, testo_modulo, testo_storia, unita, valori_aggregati, variazione_html, lingua)
 from moduli import INDICATORI, MODULI, STORIE
 
@@ -54,7 +54,7 @@ def _scheda_indicatore(ind_id: str, comune: str, luogo: tuple) -> dict | None:
 def pagina_comune() -> None:
     elenco = comuni()
     if not elenco:
-        st.error("confini/comuni.csv")
+        st.error(MESSAGGIO_COMUNI)
         return
     nomi = sorted(elenco)
     dal_link = st.query_params.get("nome")
