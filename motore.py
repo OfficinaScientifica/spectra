@@ -21,11 +21,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from moduli import INDICATORI
+from moduli import ANNI_NORMALE, INDICATORI
 
 CARTELLA = Path(__file__).parent
 FILE_CONFINI = {"Regioni": CARTELLA / "confini" / "regioni.geojson",
-                "Province": CARTELLA / "confini" / "province.geojson"}
+                "Province": CARTELLA / "confini" / "province.geojson",
+                "Mari": CARTELLA / "confini" / "mari.geojson"}  # zone di mare disegnate a mano, approssimate
 CARTELLA_DATI = CARTELLA / "dati"
 
 NOMI_MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
@@ -97,12 +98,21 @@ def bersagli(livello_o_luoghi, luoghi: dict | None = None) -> list[dict]:
 def ultimo_periodo(ind_id: str) -> pd.Timestamp:
     """Primo giorno dell'ultimo mese (o anno) per cui i dati dovrebbero essere già pubblicati."""
     ind = INDICATORI[ind_id]
-    if ind["base"] == "year":
-        return pd.Timestamp(ind["anni"][1], 1, 1)
     oggi = pd.Timestamp.today().normalize()
+    if ind["base"] == "year":  # dati annuali: l'ultimo anno indicato, oppure l'ultimo anno concluso
+        return pd.Timestamp(ind["anni"][1] or (oggi.year - 1), 1, 1)
     if ind.get("ritardo", 1) == 0:
         return oggi.replace(day=1)
     return (oggi.replace(day=1) - pd.DateOffset(months=ind["ritardo"])).normalize()
+
+
+def ultimo_completo(ind_id: str) -> pd.Timestamp:
+    """L'ultimo periodo completo: per i dati quasi in tempo reale il mese in corso non conta ancora."""
+    ultimo = ultimo_periodo(ind_id)
+    oggi = pd.Timestamp.today().normalize()
+    if INDICATORI[ind_id]["base"] != "year" and ultimo.year == oggi.year and ultimo.month == oggi.month:
+        return ultimo - pd.DateOffset(months=1)
+    return ultimo
 
 
 def anni(ind_id: str) -> tuple[int, int]:
@@ -147,15 +157,18 @@ def aggrega(valori: pd.Series, modo: str) -> float:
     return float(v.sum() if modo == "somma" else v.mean())
 
 
-def raggruppa_tempo(dati: pd.DataFrame, passo: str, modo: str) -> pd.DataFrame:
+def raggruppa_tempo(dati: pd.DataFrame, passo: str, modo: str, lingua: str = "it") -> pd.DataFrame:
     """Prepara i fotogrammi: un'etichetta leggibile e una data per ogni periodo."""
+    from traduzioni import MESI, STAGIONI_EN
+    mesi = MESI[lingua]
     d = dati.copy()
     if passo == "Giorno per giorno":
-        d["etichetta"] = d["inizio"].apply(lambda t: f"{t.day} {NOMI_MESI[t.month - 1]} {t.year}")
+        d["etichetta"] = d["inizio"].apply(lambda t: f"{t.day} {mesi[t.month - 1]} {t.year}")
     elif passo == "Settimana per settimana":
-        d["etichetta"] = d["inizio"].apply(lambda t: f"settimana del {t.day} {NOMI_MESI[t.month - 1]} {t.year}")
+        prefisso = "week of" if lingua == "en" else "settimana del"
+        d["etichetta"] = d["inizio"].apply(lambda t: f"{prefisso} {t.day} {mesi[t.month - 1]} {t.year}")
     elif passo == "Mese per mese":
-        d["etichetta"] = d["inizio"].apply(lambda t: f"{NOMI_MESI[t.month - 1]} {t.year}")
+        d["etichetta"] = d["inizio"].apply(lambda t: f"{mesi[t.month - 1]} {t.year}")
     elif passo == "Anno per anno":
         d["anno"] = d["inizio"].dt.year
         d = d.groupby(["nome", "anno"], as_index=False)["valore"].agg(lambda s: aggrega(s, modo))
@@ -169,7 +182,8 @@ def raggruppa_tempo(dati: pd.DataFrame, passo: str, modo: str) -> pd.DataFrame:
         d["stagione"] = d["inizio"].dt.month.map(nomi)
         d = d[d["anno_st"] <= dati["inizio"].dt.year.max()]  # l'ultimo dicembre resta fuori
         d = d.groupby(["nome", "anno_st", "stagione"], as_index=False)["valore"].agg(lambda s: aggrega(s, modo))
-        d["etichetta"] = d["stagione"] + " " + d["anno_st"].astype(str)
+        nome_st = d["stagione"].map(STAGIONI_EN) if lingua == "en" else d["stagione"]
+        d["etichetta"] = nome_st + " " + d["anno_st"].astype(str)
         d["inizio"] = [pd.Timestamp(a, centrale[s], 15) for a, s in zip(d["anno_st"], d["stagione"])]
     return d[["nome", "etichetta", "inizio", "valore"]]
 
@@ -363,3 +377,51 @@ def scrivi_precalcolati(ind_id: str, bersaglio: str, nuovi: pd.DataFrame) -> Non
         nuovi = pd.concat([vecchi, nuovi], ignore_index=True)
     nuovi = nuovi.sort_values(["inizio", "nome"])
     nuovi.to_csv(file_dati(ind_id, bersaglio), index=False, float_format="%.5g", date_format="%Y-%m-%d")
+
+
+# ---------------------------------------------------------------------------
+# Confronto con il "normale" (media dello stesso periodo negli anni di riferimento)
+# ---------------------------------------------------------------------------
+
+def periodi_normale(ind_id: str, inizi: list[pd.Timestamp]) -> dict[int, list[pd.Timestamp]]:
+    """Per ogni anno di riferimento, gli stessi mesi (o lo stesso anno) del periodo scelto, spostati in quell'anno.
+    Es. estate 2024 → estate 2019, 2020, … 2023."""
+    a0 = max(ANNI_NORMALE[0], anni(ind_id)[0])
+    riferimento = max(t.year for t in inizi)
+    risultato = {}
+    for anno in range(a0, ANNI_NORMALE[1] + 1):
+        spostamento = riferimento - anno
+        risultato[anno] = [t.replace(year=t.year - spostamento) for t in inizi]
+    return risultato
+
+
+def normale(dati: pd.DataFrame, periodi: dict[int, list[pd.Timestamp]], modo: str) -> pd.Series:
+    """Valore normale per ogni area: il periodo aggregato (media o somma) in ogni anno di riferimento,
+    poi la media tra gli anni. Serve almeno la metà degli anni con dati."""
+    per_anno = []
+    for anno, inizi in periodi.items():
+        d = dati[dati["inizio"].isin(inizi)]
+        if not d.empty:
+            per_anno.append(d.groupby("nome")["valore"].agg(lambda s: aggrega(s, modo)).rename(anno))
+    if not per_anno:
+        return pd.Series(dtype=float)
+    tabella = pd.concat(per_anno, axis=1)
+    minimo = max(1, len(periodi) // 2)
+    return tabella.mean(axis=1).where(tabella.notna().sum(axis=1) >= minimo)
+
+
+def anomalia(valori: pd.Series, normali: pd.Series, tipo: str) -> pd.Series:
+    """Differenza dal normale: in percentuale o nella stessa unità di misura."""
+    normali = normali.reindex(valori.index)
+    if tipo == "%":
+        return (valori / normali.where(normali.abs() > 1e-9) - 1) * 100
+    return valori - normali
+
+
+def soglie_simmetriche(valori: pd.Series, classi: int) -> list[float]:
+    """Classi simmetriche intorno allo zero, per le mappe di differenza dal normale."""
+    v = valori.dropna()
+    massimo = float(np.nanquantile(v.abs(), 0.95)) if not v.empty else 1.0
+    massimo = massimo if massimo > 0 else 1.0
+    classi = classi + (classi % 2)  # numero pari: lo zero cade sempre su un confine
+    return list(np.linspace(-massimo, massimo, classi + 1))

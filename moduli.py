@@ -111,6 +111,13 @@ MONTAGNE = {
     "Gran Sasso": (42.45, 13.56, 10), "Majella": (42.08, 14.10, 8), "Sila": (39.30, 16.50, 12), "Etna": (37.75, 14.99, 10),
 }
 
+MARI = {
+    "Golfo di Genova": (44.20, 9.00, 25), "Arcipelago Toscano": (42.75, 10.40, 25), "Golfo di Napoli": (40.65, 14.15, 20),
+    "Stretto di Messina": (38.20, 15.55, 15), "Canale di Sicilia": (36.90, 12.50, 40), "Golfo di Taranto": (39.90, 17.20, 30),
+    "Alto Adriatico (Venezia–Trieste)": (45.30, 13.00, 30), "Medio Adriatico (Ancona)": (43.80, 13.90, 30),
+    "Basso Adriatico (Bari)": (41.50, 17.20, 30), "Bocche di Bonifacio": (41.35, 9.30, 15),
+}
+
 # ---------------------------------------------------------------------------
 # Indicatori
 # ---------------------------------------------------------------------------
@@ -420,16 +427,128 @@ Nel tempo mostra l'espansione urbana, il passaggio ai LED e l'inquinamento lumin
     ),
 })
 
+
+# ---------------------------------------------------------------------------
+# Indicatori aggiunti: polveri sottili, mare, laghi, superficie costruita
+# ---------------------------------------------------------------------------
+
+
+def _ndci_laghi(ee, inizio, fine):
+    """Indice di clorofilla (NDCI) calcolato solo sui pixel d'acqua di Sentinel-2, senza nuvole."""
+    col = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterDate(inizio, fine)
+           .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 40)))
+
+    def indice(img):
+        acqua = img.select("SCL").eq(6)
+        return img.normalizedDifference(["B5", "B4"]).updateMask(acqua).rename("ndci")
+
+    vuota = ee.Image.constant(0).updateMask(ee.Image.constant(0)).rename("ndci")
+    return ee.Image(ee.Algorithms.If(col.size().gt(0), col.map(indice).mean(), vuota)).rename("valore")
+
+
+INDICATORI.update({
+    "aria_pm25": dict(
+        nome="PM2.5 – polveri sottili", ritardo=0, unita="µg/m³", palette="YlOrBr", anni=(2017, None), base="month",
+        modo="media", passi=["Mese per mese", "Stagione per stagione", "Anno per anno"], scala=44528, vis=(0, 40),
+        fonte="Copernicus CAMS (servizio di monitoraggio dell'atmosfera), analisi quasi in tempo reale",
+        immagine=lambda ee, i, f: media_collezione(ee, "ECMWF/CAMS/NRT", "particulate_matter_d_less_than_25_um_surface",
+                                                   i, f, 1e9),
+        demo=dict(base=14, ampiezza=0.45, picco=1, rumore=0.08, trend=-0.02,
+                  geo=lambda la, lo: 0.55 + 1.4 * padana(la, lo) + 0.3 * citta(la, lo)),
+        spiegazione="""
+**Che cosa misura.** La concentrazione di particelle sospese con diametro inferiore a 2,5 millesimi di millimetro,
+in microgrammi per metro cubo, vicino al suolo. Sono le polveri più pericolose per la salute perché arrivano
+fino agli alveoli polmonari.
+
+**Da dove vengono.** Riscaldamento (soprattutto a legna), traffico, industria, agricoltura e allevamenti: l'ammoniaca
+dei campi reagisce in aria con gli ossidi di azoto e forma particelle "secondarie".
+
+**Da dove viene il dato.** Dal servizio Copernicus per l'atmosfera (CAMS), che unisce misure da satellite e un
+modello chimico. La risoluzione è di circa 40 km: mostra le grandi aree, non la singola strada.
+""",
+    ),
+    "mare_temperatura": dict(
+        nome="Temperatura del mare in superficie", ritardo=0, unita="°C", palette="Inferno", anni=(2017, None),
+        base="month", modo="media", passi=["Mese per mese", "Stagione per stagione", "Anno per anno"], scala=27830,
+        vis=(12, 30), livelli=["Mari"], fonte="NOAA OISST v2.1 (satelliti e boe, 25 km)",
+        immagine=lambda ee, i, f: media_collezione(ee, "NOAA/CDR/OISST/V2_1", "sst", i, f, 0.01),
+        demo=dict(modello="additivo", base=19.5, ampiezza=5.5, picco=8.3, rumore=0.35, trend=0.12,
+                  geo=lambda la, lo: 2.2 * sud(la, lo) - 1.5 * (1 if la > 44.5 else 0),
+                  eventi=lambda la, lo, t: 1 + 2.2 if tra(t, "2024-06-15", "2024-09-15") or tra(t, "2023-07-01", "2023-08-31") else 1.0),
+        spiegazione="""
+**Che cosa misura.** La temperatura dei primi centimetri d'acqua del mare, combinando satelliti a infrarossi,
+navi e boe.
+
+**Perché conta.** Il Mediterraneo si sta scaldando più in fretta della media degli oceani. Le "ondate di calore marine"
+mettono in crisi praterie di posidonia, pesci e coralli, e un mare più caldo alimenta piogge più intense in autunno.
+
+**Da cercare.** Le estati 2023 e 2024, con il mare oltre i 28–30 °C in molte zone.
+""",
+    ),
+    "acqua_laghi_ndci": dict(
+        nome="Clorofilla nei laghi (NDCI, sperimentale)", ritardo=0, unita="indice", palette="Greens", anni=(2018, None),
+        base="month", modo="media", passi=["Mese per mese", "Stagione per stagione", "Anno per anno"], scala=100,
+        vis=(-0.2, 0.3), livelli=["Province"], fonte="Copernicus Sentinel-2 (10–20 m), solo pixel d'acqua senza nuvole",
+        immagine=_ndci_laghi,
+        demo=dict(base=0.03, ampiezza=1.5, picco=7.5, rumore=0.6,
+                  geo=lambda la, lo: 0.4 + 3 * sum(_gauss(la, lo, a, b, 0.02, 0.03) for a, b, r in LAGHI.values())),
+        spiegazione="""
+**Che cosa misura.** Un indice di quanta clorofilla, cioè quante alghe, c'è nell'acqua di laghi e lagune.
+Confronta la luce rossa, assorbita dalla clorofilla, con quella del "red edge" a 705 nm, riflessa dalle alghe.
+
+**Come leggerlo.** Valori più alti significano più alghe: d'estate, con caldo e nutrienti dall'agricoltura, alcuni
+laghi "fioriscono" e l'acqua diventa verde. È un indice relativo, non una concentrazione in mg/m³.
+
+**Attenzione: sperimentale.** Funziona solo dove c'è abbastanza acqua visibile, quindi le province senza laghi
+restano vuote. Su fiumi stretti e acque basse può essere disturbato dal fondale.
+""",
+    ),
+    "territorio_costruito": dict(
+        nome="Superficie costruita", ritardo=0, unita="% dell'area", palette="Purples", anni=(2017, None), base="year",
+        modo="media", passi=["Anno per anno"], scala=300, vis=(0, 40),
+        fonte="Dynamic World (Google, da Copernicus Sentinel-2, 10 m)",
+        immagine=lambda ee, i, f: media_collezione(ee, "GOOGLE/DYNAMICWORLD/V1", "label", i, f, 100,
+                                                   trasforma=lambda img: img.eq(6)),
+        demo=dict(base=6, rumore=0.03, trend=0.01, minimo=0,
+                  geo=lambda la, lo: 0.4 + 1.6 * padana(la, lo) + 5 * citta(la, lo, 0.05)),
+        spiegazione="""
+**Che cosa misura.** La percentuale di territorio occupata da edifici, strade e altre superfici costruite,
+riconosciuta automaticamente nelle immagini Sentinel-2 da un modello di intelligenza artificiale.
+
+**Perché conta.** Il suolo coperto dal cemento non assorbe più la pioggia, non produce cibo e non ospita vita:
+è il "consumo di suolo". Cresce poco ogni anno, ma quasi mai torna indietro.
+
+**Attenzione.** È una stima automatica: serre, cave e suoli nudi possono essere confusi con il costruito.
+Per i dati ufficiali italiani il riferimento è il rapporto annuale di ISPRA.
+""",
+    ),
+})
+
+# Come confrontare con il "normale" (media dello stesso periodo nel 2019–2023):
+# "%" = variazione percentuale, "assoluta" = differenza nella stessa unità (es. °C)
+ANNI_NORMALE = (2019, 2023)
+for _id, _ind in INDICATORI.items():
+    _ind.setdefault("livelli", ["Regioni", "Province"])
+    _ind.setdefault("anomalia", "assoluta" if (_ind["demo"].get("modello") == "additivo"
+                                               or _id in ("fuoco_bruciato", "foreste_ndvi", "foreste_perdita",
+                                                          "neve_copertura", "acqua_laghi_ndci", "acqua_superficie",
+                                                          "territorio_costruito", "aria_o3", "aria_ch4", "aria_so2")) else "%")
+    _ind.setdefault("palette_anomalia", "BrBG" if _id.startswith(("acqua", "neve")) or _id == "foreste_ndvi" else "RdBu_r")
+
 # ---------------------------------------------------------------------------
 # Moduli (pagine dell'app)
 # ---------------------------------------------------------------------------
 
 MODULI = [
-    dict(id="aria", nome="Aria", icona="🌫️", indicatori=[f"aria_{g}" for g in _ARIA_GAS], luoghi=CITTA,
-         titolo="La chimica dell'aria", descrizione="Biossido di azoto, metano, ozono e altri gas misurati da Sentinel-5P."),
-    dict(id="acqua", nome="Acqua", icona="💧", indicatori=["acqua_superficie", "acqua_pioggia", "acqua_suolo"],
+    dict(id="aria", nome="Aria", icona="🌫️", indicatori=[f"aria_{g}" for g in _ARIA_GAS] + ["aria_pm25"], luoghi=CITTA,
+         titolo="La chimica dell'aria",
+         descrizione="Biossido di azoto, polveri sottili, metano, ozono e altri gas misurati dai satelliti."),
+    dict(id="acqua", nome="Acqua", icona="💧",
+         indicatori=["acqua_superficie", "acqua_pioggia", "acqua_suolo", "acqua_laghi_ndci"],
          luoghi=LAGHI, titolo="Laghi, fiumi e siccità",
-         descrizione="Acqua in superficie, piogge e umidità del suolo: dove manca e dove abbonda."),
+         descrizione="Acqua in superficie, piogge, umidità del suolo e alghe nei laghi: dove manca e dove abbonda."),
+    dict(id="mare", nome="Mare", icona="🌊", indicatori=["mare_temperatura"], luoghi=MARI,
+         titolo="Il Mediterraneo che si scalda", descrizione="La temperatura dei mari italiani, mese per mese."),
     dict(id="fuoco", nome="Fuoco e foreste", icona="🔥", indicatori=["fuoco_bruciato", "foreste_ndvi", "foreste_perdita"],
          luoghi=FORESTE, titolo="Incendi e boschi", descrizione="Aree bruciate, salute della vegetazione e boschi perduti."),
     dict(id="calore", nome="Calore", icona="🌡️", indicatori=["calore_giorno", "calore_notte", "calore_aria"],
@@ -437,8 +556,9 @@ MODULI = [
          descrizione="Temperature del suolo e dell'aria, isole di calore e ondate di caldo."),
     dict(id="neve", nome="Neve", icona="❄️", indicatori=["neve_copertura", "neve_acqua"], luoghi=MONTAGNE,
          titolo="Neve e riserve d'acqua", descrizione="Quanta neve copre le montagne e quanta acqua contiene."),
-    dict(id="luci", nome="Luci notturne", icona="🌃", indicatori=["luci_notte"], luoghi=CITTA,
-         titolo="L'Italia di notte", descrizione="La luce artificiale vista dallo spazio: città, strade, porti."),
+    dict(id="luci", nome="Città e territorio", icona="🌃", indicatori=["luci_notte", "territorio_costruito"], luoghi=CITTA,
+         titolo="L'Italia costruita e illuminata",
+         descrizione="Le luci della notte e il suolo coperto da edifici e strade, visti dallo spazio."),
 ]
 
 # ---------------------------------------------------------------------------
@@ -449,38 +569,153 @@ MODULI = [
 STORIE = {
     "aria": [
         dict(titolo="Il lockdown del 2020", indicatore="aria_no2", anno=2020, stagione="Primavera (mar–mag)",
-             testo="Nella primavera 2020 il traffico crolla: confronta la Pianura Padana con la stessa stagione del 2019."),
+             testo="Nella primavera 2020 il traffico crolla: confronta la Pianura Padana con la stessa stagione del 2019.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, chimica, educazione civica",
+                         obiettivi="Collegare le attività umane alla qualità dell'aria; leggere una mappa a colori.",
+                         domande=["Che cosa succede al traffico durante un lockdown?",
+                                  "Perché l'NO₂ cala subito, mentre la CO₂ nell'atmosfera no?",
+                                  "Quali regioni cambiano di più? Perché proprio quelle?"],
+                         attivita=["Apri la mappa della primavera 2020 e poi quella del 2019: annota tre differenze.",
+                                   "Attiva «Differenza dal normale» e trova le tre province con il calo maggiore.",
+                                   "Scrivi la reazione chimica che forma l'NO₂ e indica da dove arriva l'azoto."])),
         dict(titolo="L'inverno in Pianura Padana", indicatore="aria_no2", anno=2024, stagione="Inverno (dic–feb)",
-             testo="D'inverno l'aria ferma e i riscaldamenti intrappolano l'NO₂ nella valle del Po."),
+             testo="D'inverno l'aria ferma e i riscaldamenti intrappolano l'NO₂ nella valle del Po.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, geografia",
+                         obiettivi="Capire l'inversione termica e il ruolo della geografia nell'inquinamento.",
+                         domande=["Perché la Pianura Padana è tra le aree più inquinate d'Europa?",
+                                  "Che cos'è l'inversione termica?", "Perché d'estate i valori scendono?"],
+                         attivita=["Confronta inverno ed estate dello stesso anno con l'animazione «Stagione per stagione».",
+                                   "Disegna la Pianura Padana circondata da Alpi e Appennino e indica dove ristagna l'aria.",
+                                   "Cerca il tuo comune nella scheda «Città e luoghi» e descrivi il suo andamento."])),
         dict(titolo="Lo zolfo dell'Etna", indicatore="aria_so2", anno=2021, stagione="Primavera (mar–mag)",
-             testo="Nel 2021 l'Etna ha avuto decine di fontane di lava: l'SO₂ vulcanico domina la Sicilia."),
+             testo="Nel 2021 l'Etna ha avuto decine di fontane di lava: l'SO₂ vulcanico domina la Sicilia.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze della Terra, chimica",
+                         obiettivi="Riconoscere le fonti naturali di inquinanti; conoscere i gas vulcanici.",
+                         domande=["Quali gas emette un vulcano?", "Che cosa diventa l'SO₂ quando incontra l'acqua?",
+                                  "Perché il segnale si vede anche lontano dal vulcano?"],
+                         attivita=["Trova sulla mappa la provincia con il valore più alto.",
+                                   "Scrivi la reazione dell'SO₂ con acqua e ossigeno che porta alle piogge acide.",
+                                   "Confronta la primavera 2021 con quella del 2019."])),
+        dict(titolo="Le polveri dell'inverno", indicatore="aria_pm25", anno=2024, stagione="Inverno (dic–feb)",
+             testo="Stufe a legna, traffico e aria ferma: d'inverno le polveri sottili si accumulano in Pianura Padana.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, educazione alla salute, educazione civica",
+                         obiettivi="Conoscere il particolato e i suoi effetti sulla salute.",
+                         domande=["Quanto è piccola una particella di 2,5 micrometri rispetto a un capello?",
+                                  "Da quali attività quotidiane vengono le polveri?", "Che cosa possiamo fare noi?"],
+                         attivita=["Confronta il tuo comune con la media italiana nella carta d'identità ambientale.",
+                                   "Calcola quante particelle da 2,5 µm stanno affiancate nello spessore di un capello (70 µm).",
+                                   "Prepara un cartellone con tre azioni per ridurre le polveri."])),
     ],
     "acqua": [
         dict(titolo="La grande siccità del 2022", indicatore="acqua_pioggia", anno=2022, stagione="Tutto l'anno",
-             testo="Il 2022 è stato uno degli anni più secchi mai registrati al Nord: il Po ha toccato minimi storici."),
+             testo="Il 2022 è stato uno degli anni più secchi mai registrati al Nord: il Po ha toccato minimi storici.",
+             scuola=dict(eta="11–18 anni", durata="1–2 ore", materie="Geografia, scienze, educazione civica",
+                         obiettivi="Capire il ciclo dell'acqua e gli effetti di una siccità su agricoltura ed energia.",
+                         domande=["Da dove arriva l'acqua del Po d'estate?", "Che legame c'è tra neve d'inverno e fiumi d'estate?",
+                                  "Chi ha sofferto di più per la siccità?"],
+                         attivita=["Attiva «Differenza dal normale»: di quanto è mancata la pioggia nella tua regione?",
+                                   "Apri la sezione Neve, inverno 2022, e collega i due fenomeni.",
+                                   "Guarda il Delta del Po nella scheda «Città e luoghi»."])),
         dict(titolo="L'alluvione in Emilia-Romagna", indicatore="acqua_pioggia", anno=2023, stagione="Primavera (mar–mag)",
-             testo="A maggio 2023 piogge eccezionali hanno fatto esondare decine di fiumi in Romagna."),
+             testo="A maggio 2023 piogge eccezionali hanno fatto esondare decine di fiumi in Romagna.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Geografia, scienze, educazione civica",
+                         obiettivi="Collegare eventi estremi, suolo e territorio; conoscere la protezione civile.",
+                         domande=["Perché un suolo molto secco assorbe male la pioggia?",
+                                  "Che ruolo ha il cemento nelle alluvioni?", "Che cosa fa la protezione civile?"],
+                         attivita=["Confronta la primavera 2023 con il normale.",
+                                   "Apri la superficie costruita della stessa regione.",
+                                   "Prepara il piano di emergenza della tua classe."])),
         dict(titolo="Il suolo assetato", indicatore="acqua_suolo", anno=2022, stagione="Estate (giu–ago)",
-             testo="L'umidità del suolo nell'estate 2022: il serbatoio da cui bevono le piante era quasi vuoto."),
+             testo="L'umidità del suolo nell'estate 2022: il serbatoio da cui bevono le piante era quasi vuoto.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, agraria",
+                         obiettivi="Capire il suolo come serbatoio d'acqua per le piante.",
+                         domande=["Dove va l'acqua della pioggia dopo che cade?", "Perché d'estate il suolo si secca?",
+                                  "Che cosa succede alle colture?"],
+                         attivita=["Esperimento: misura quanta acqua assorbono terriccio, sabbia e argilla.",
+                                   "Confronta l'estate 2022 con il normale sulla mappa.",
+                                   "Apri l'NDVI della stessa estate nella sezione Fuoco e foreste."])),
+    ],
+    "mare": [
+        dict(titolo="Il Mediterraneo che scotta", indicatore="mare_temperatura", anno=2024, stagione="Estate (giu–ago)",
+             testo="Nell'estate 2024 molti mari italiani hanno superato i 28 °C per settimane: un'ondata di calore marina.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, geografia",
+                         obiettivi="Capire il riscaldamento del mare e le sue conseguenze sugli ecosistemi.",
+                         domande=["Perché il mare si scalda più lentamente della terra?",
+                                  "Che cosa succede alla posidonia e ai pesci con l'acqua troppo calda?",
+                                  "Che legame c'è tra mare caldo e piogge intense?"],
+                         attivita=["Attiva «Differenza dal normale» e trova il mare più caldo del solito.",
+                                   "Con l'animazione «Anno per anno» osserva la tendenza dal 2017 a oggi.",
+                                   "Confronta il Golfo di Napoli con l'Alto Adriatico nella scheda dei luoghi."])),
     ],
     "fuoco": [
         dict(titolo="L'estate di fuoco 2021", indicatore="fuoco_bruciato", anno=2021, stagione="Estate (giu–ago)",
-             testo="Montiferru in Sardegna, Sicilia, Aspromonte: una delle peggiori stagioni di incendi degli ultimi anni."),
+             testo="Montiferru in Sardegna, Sicilia, Aspromonte: una delle peggiori stagioni di incendi degli ultimi anni.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, educazione civica",
+                         obiettivi="Capire il triangolo del fuoco e i fattori che favoriscono gli incendi.",
+                         domande=["Quali sono i tre elementi del triangolo del fuoco?",
+                                  "Perché caldo e siccità aumentano il rischio?", "Quanti incendi sono causati dall'uomo?"],
+                         attivita=["Trova le tre province con più territorio bruciato.",
+                                   "Apri l'umidità del suolo della stessa estate e cerca un collegamento.",
+                                   "Guarda Montiferru nella scheda «Città e luoghi»."])),
         dict(titolo="La tempesta Vaia", indicatore="foreste_perdita", anno=2018, stagione="Tutto l'anno",
-             testo="A fine ottobre 2018 venti fino a 200 km/h abbattono milioni di alberi tra Veneto, Trentino e Friuli."),
+             testo="A fine ottobre 2018 venti fino a 200 km/h abbattono milioni di alberi tra Veneto, Trentino e Friuli.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, geografia",
+                         obiettivi="Capire gli eventi estremi e il ruolo dei boschi di montagna.",
+                         domande=["Che cosa protegge un bosco di montagna?", "Che cosa succede dopo uno schianto di alberi?",
+                                  "Quanto tempo serve perché un bosco ricresca?"],
+                         attivita=["Confronta la mappa del 2018 con quella del 2017.",
+                                   "Guarda l'Altopiano di Asiago nella scheda dei luoghi.",
+                                   "Ricerca: che cos'è il bostrico e perché è arrivato dopo Vaia?"])),
     ],
     "calore": [
         dict(titolo="Luglio 2023", indicatore="calore_aria", anno=2023, stagione="Estate (giu–ago)",
-             testo="L'ondata di caldo di luglio 2023 ha battuto record in mezza Italia."),
+             testo="L'ondata di caldo di luglio 2023 ha battuto record in mezza Italia.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, geografia, educazione alla salute",
+                         obiettivi="Distinguere meteo e clima; leggere una differenza dal normale.",
+                         domande=["Che differenza c'è tra un'estate calda e il riscaldamento globale?",
+                                  "Perché il caldo è pericoloso per la salute?", "Quali zone soffrono di più?"],
+                         attivita=["Attiva «Differenza dal normale» e trova la regione più calda del solito.",
+                                   "Con l'animazione «Anno per anno» osserva le estati dal 2017.",
+                                   "Prepara tre consigli per proteggersi dal caldo."])),
         dict(titolo="Le notti calde delle città", indicatore="calore_notte", anno=2024, stagione="Estate (giu–ago)",
-             testo="Di notte asfalto e cemento restituiscono il calore: l'isola di calore urbana si vede meglio."),
+             testo="Di notte asfalto e cemento restituiscono il calore: l'isola di calore urbana si vede meglio.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, tecnologia, educazione civica",
+                         obiettivi="Capire l'isola di calore urbana e le soluzioni (verde, materiali chiari).",
+                         domande=["Perché la città resta calda di notte?", "Che cosa fa un albero per rinfrescare?",
+                                  "Come si potrebbe raffreddare la tua città?"],
+                         attivita=["Confronta Milano con un comune di campagna vicino nella scheda dei luoghi.",
+                                   "Esperimento: misura con un termometro superfici chiare e scure al sole.",
+                                   "Disegna una piazza della tua città ripensata contro il caldo."])),
     ],
     "neve": [
         dict(titolo="L'inverno senza neve", indicatore="neve_copertura", anno=2022, stagione="Inverno (dic–feb)",
-             testo="L'inverno 2021-2022 è stato avarissimo di neve sulle Alpi: la siccità del 2022 è iniziata qui."),
+             testo="L'inverno 2021-2022 è stato avarissimo di neve sulle Alpi: la siccità del 2022 è iniziata qui.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Scienze, geografia",
+                         obiettivi="Capire la neve come riserva d'acqua.",
+                         domande=["Perché la neve è una riserva d'acqua?", "Che cosa succede ai fiumi se nevica poco?",
+                                  "Come distingue il satellite la neve dalle nuvole?"],
+                         attivita=["Confronta l'inverno 2022 con il normale.",
+                                   "Segui il Monte Rosa nella scheda dei luoghi dal 2017 a oggi.",
+                                   "Collega questa storia con la siccità del 2022 nella sezione Acqua."])),
     ],
     "luci": [
         dict(titolo="L'Italia di notte", indicatore="luci_notte", anno=2024, stagione="Tutto l'anno",
-             testo="Città, autostrade e porti disegnano la mappa di dove viviamo e lavoriamo."),
+             testo="Città, autostrade e porti disegnano la mappa di dove viviamo e lavoriamo.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Geografia, scienze, educazione civica",
+                         obiettivi="Leggere la distribuzione della popolazione; conoscere l'inquinamento luminoso.",
+                         domande=["Perché alcune zone sono buie?", "Che cos'è l'inquinamento luminoso?",
+                                  "Da dove puoi vedere la Via Lattea vicino a te?"],
+                         attivita=["Trova le cinque province più luminose e confrontale con quelle più popolose.",
+                                   "Cerca il tuo comune e confrontalo con un comune di montagna.",
+                                   "Osservazione: conta le stelle visibili dal cortile della scuola."])),
+        dict(titolo="Il cemento che avanza", indicatore="territorio_costruito", anno=2024, stagione="Tutto l'anno",
+             testo="La superficie costruita cresce poco ogni anno, soprattutto intorno alle città e lungo le coste.",
+             scuola=dict(eta="11–18 anni", durata="1 ora", materie="Geografia, educazione civica",
+                         obiettivi="Capire il consumo di suolo e le sue conseguenze.",
+                         domande=["Perché il suolo è una risorsa non rinnovabile?", "Che cosa succede alla pioggia sul cemento?",
+                                  "Dove si costruisce di più?"],
+                         attivita=["Trova le tre province con la percentuale costruita più alta.",
+                                   "Con l'animazione «Anno per anno» osserva dal 2017 a oggi.",
+                                   "Leggi il rapporto ISPRA sul consumo di suolo del tuo comune."])),
     ],
 }

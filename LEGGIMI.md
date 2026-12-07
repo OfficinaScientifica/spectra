@@ -1,104 +1,93 @@
 # 🛰️ SPECTRA
 
 **S**atellite **P**latform for **E**nvironmental **C**hemistry, **T**racking and **R**egional **A**nalysis
-un progetto Officina Scientifica
+un progetto Officina Scientifica · in italiano e in inglese
 
-L'Italia vista dai satelliti, regione per regione e mese per mese. Sei sezioni:
+L'Italia vista dai satelliti, regione per regione, comune per comune, mese per mese.
+
+## Che cosa contiene
 
 | Sezione | Indicatori | Dati |
 | --- | --- | --- |
-| 🌫️ Aria | NO₂, metano, ozono, SO₂, CO, formaldeide | Copernicus Sentinel-5P |
-| 💧 Acqua | acqua in superficie, precipitazioni, umidità del suolo | Dynamic World (Sentinel-2), Copernicus ERA5-Land |
+| 🌫️ Aria | NO₂, PM2.5, metano, ozono, SO₂, CO, formaldeide | Copernicus Sentinel-5P, Copernicus CAMS |
+| 💧 Acqua | acqua in superficie, precipitazioni, umidità del suolo, clorofilla nei laghi (sperimentale) | Dynamic World, Copernicus ERA5-Land, Sentinel-2 |
+| 🌊 Mare | temperatura del mare in superficie (9 zone di mare) | NOAA OISST |
 | 🔥 Fuoco e foreste | area bruciata, vigore della vegetazione (NDVI), bosco perso | NASA MODIS, Global Forest Change |
 | 🌡️ Calore | temperatura del suolo di giorno e di notte, temperatura dell'aria | NASA MODIS, Copernicus ERA5-Land |
 | ❄️ Neve | copertura nevosa, neve al suolo in equivalente d'acqua | NASA MODIS, Copernicus ERA5-Land |
-| 🌃 Luci notturne | luminosità notturna | NOAA VIIRS |
+| 🌃 Città e territorio | luminosità notturna, superficie costruita | NOAA VIIRS, Dynamic World |
 
-Ogni sezione ha: i **numeri chiave** dell'ultimo mese, le **storie** da esplorare con un clic e quattro schede:
-**Mappa** (regioni o province a livelli di colore), **Animazione** (giorno, settimana, mese, stagione o anno),
-**Città e luoghi** (cerca uno qualsiasi dei 7.896 comuni) e **La scienza** (la spiegazione).
+Ogni sezione ha: numeri chiave dell'ultimo mese completo, storie con un clic e cinque schede:
+**Mappa** (valori o differenza dal normale 2019–2023), **Animazione**, **Città e luoghi** (7.896 comuni),
+**Condividi** (immagini PNG e GIF animate per i social) e **La scienza**.
 
-## File del progetto
+Pagine speciali:
+- **🏘️ Il tuo comune**: la carta d'identità ambientale di ogni comune, con link condivisibile
+  (es. `.../comune?nome=Bergamo%20(BG)`) e immagine scaricabile.
+- **🎒 Per la scuola**: 15 schede didattiche, una per storia, stampabili.
+- **⚙️ Area tecnica** (icona in fondo alla barra laterale): fonte dei dati, collegamento a Earth Engine, verifica dei dataset,
+  dati precalcolati. Si può proteggere con `admin_password` nei Secrets.
+
+## File
 
 | File | A cosa serve |
 | --- | --- |
-| `app.py` | Avvio dell'app, pagina iniziale e menu |
-| `interfaccia.py` | Mappe, grafici e pagina di ogni sezione |
-| `moduli.py` | **Le sezioni e gli indicatori**: dati usati, colori, spiegazioni. È il file da modificare per aggiungere o cambiare contenuti |
-| `motore.py` | Calcoli: periodi, dati dimostrativi, Earth Engine, file precalcolati |
-| `prepara_dati.py` | Precalcola i dati reali e li salva in `dati/` |
-| `confini/` | Confini di regioni e province e elenco dei comuni con coordinate (ISTAT, tramite openpolis/geojson-italy, licenza CC BY) |
-| `.streamlit/config.toml` | Colori del tema scuro |
-| `dati/` | Dati reali precalcolati (creati da `prepara_dati.py`) |
-| `.github/workflows/aggiorna-dati.yml` | Aggiornamento automatico mensile dei dati su GitHub |
+| `app.py` | Avvio, menu, pagina iniziale, area tecnica |
+| `interfaccia.py` | Stile, lingua, mappe, grafici, pagina di ogni sezione |
+| `pagine.py` | Carta d'identità del comune e kit per le scuole |
+| `moduli.py` | **Sezioni, indicatori, dataset, colori, spiegazioni, storie e schede didattiche** |
+| `traduzioni.py` | Testi in inglese |
+| `motore.py` | Calcoli: periodi, normale, dati dimostrativi, Earth Engine, file precalcolati |
+| `esporta.py` | Immagini e GIF per i social |
+| `prepara_dati.py` | Precalcola i dati reali in `dati/` |
+| `confini/` | Regioni, province, comuni (ISTAT via openpolis/geojson-italy, CC BY) e zone di mare (approssimate) |
+| `dati/` | Dati reali precalcolati |
+| `.streamlit/config.toml` | Tema scuro |
+| `.github/workflows/aggiorna-dati.yml` | Calcolo automatico dei dati su GitHub |
 
-## Le tre fonti di dati
+## Collegare Earth Engine (app online)
 
-1. **Dimostrativa**: valori inventati ma plausibili, per provare l'interfaccia senza alcun account.
-2. **Precalcolati**: i file in `dati/`. L'app li legge per primi: è veloce anche con molti visitatori
-   e non consuma le quote di Earth Engine. Funziona anche senza Earth Engine collegato.
-3. **Earth Engine al momento**: per ciò che manca nei file (e per i passi giornalieri e settimanali dell'aria).
-
-## Provarla sul tuo computer
-
-```
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## Collegare Earth Engine
-
-1. Registra un progetto Google Cloud per uso non commerciale: https://code.earthengine.google.com/register
-2. Crea un account di servizio con i ruoli *Earth Engine Resource Viewer* e *Service Usage Consumer*,
-   e scarica la sua chiave JSON. **Non caricare mai la chiave su GitHub.**
-3. Nei *Secrets* dell'app su Streamlit Community Cloud (⋮ → Settings → Secrets):
+Nei Secrets dell'app su Streamlit Community Cloud:
 
 ```toml
-gee_project = "id-del-progetto"
 gee_service_account_json = '''
 { ...tutto il contenuto del file JSON della chiave... }
 '''
+# facoltativo: password per l'area tecnica
+admin_password = "scegli-una-password"
 ```
 
-## Prima prova dei dati reali: la verifica
+L'ID del progetto viene letto dalla chiave. **Non caricare mai la chiave su GitHub.**
 
-Alcuni dataset di Earth Engine cambiano nome quando escono nuove versioni (soprattutto Global Forest Change,
-in `moduli.py` alla voce `HANSEN`). Sul tuo computer, dopo `earthengine authenticate`:
+## Dati precalcolati e aggiornamento automatico
+
+1. Nel repository GitHub: *Settings → Secrets and variables → Actions → New repository secret*:
+   `GEE_PROJECT` (l'ID del progetto) e `GEE_SERVICE_ACCOUNT_JSON` (il contenuto del file JSON).
+2. Scheda *Actions* → "Aggiorna dati" → *Run workflow*.
+3. Ogni avvio lavora al massimo 5 ore e salva quello che ha calcolato; quello dopo riprende da lì.
+   Ogni notte riparte da solo: dopo alcune notti i dati sono completi e da allora l'aggiornamento dura pochi minuti.
+   Il giorno 5 di ogni mese ricalcola anche gli ultimi mesi.
+
+Dal tuo computer, dopo `earthengine authenticate`:
 
 ```
-python prepara_dati.py --progetto id-del-progetto --verifica
+python prepara_dati.py --progetto ID-PROGETTO --verifica                  # prova tutti i dataset
+python prepara_dati.py --progetto ID-PROGETTO --indicatori aria_no2       # un indicatore
 ```
 
-Per ogni indicatore stampa ✅ con i valori minimi e massimi, oppure ❌ con l'errore.
+## Modificare i contenuti
 
-## Precalcolare i dati
+- **Indicatore nuovo**: in `moduli.py` copia un indicatore simile e cambia dataset, unità, colori e spiegazione;
+  aggiungi la traduzione in `traduzioni.py` (`INDICATORI_EN`).
+- **Storia o scheda didattica**: in `moduli.py`, elenco `STORIE`; titolo e testo inglese in `traduzioni.py` (`STORIE_EN`).
+- **Testi dell'interfaccia in inglese**: dizionario `UI` in `traduzioni.py`.
 
-```
-python prepara_dati.py --progetto id-del-progetto                         # tutto (richiede ore)
-python prepara_dati.py --progetto id-del-progetto --indicatori aria_no2    # un solo indicatore
-```
+## Limiti
 
-Poi carica la cartella `dati/` su GitHub.
-
-**In automatico:** nel repository GitHub, *Settings → Secrets and variables → Actions*, aggiungi
-`GEE_PROJECT` e `GEE_SERVICE_ACCOUNT_JSON`. Il giorno 5 di ogni mese GitHub calcola i dati nuovi e li salva
-in `dati/`; l'app si aggiorna da sola. Puoi avviarlo anche a mano dalla scheda *Actions*.
-
-## Aggiungere una storia
-
-In `moduli.py`, nell'elenco `STORIE`, aggiungi una voce con titolo, indicatore, anno, periodo e testo.
-
-## Aggiungere un indicatore
-
-In `moduli.py` copia un indicatore simile, cambia dataset, banda, unità, colori e spiegazione,
-e aggiungi il suo nome all'elenco `indicatori` della sezione. Per una nuova sezione aggiungi una voce a `MODULI`.
-
-## Limiti dei dati
-
-- Le risoluzioni vanno da 10 metri (Sentinel-2) a circa 11 km (ERA5-Land): le mappe mostrano regioni,
-  province e grandi luoghi, non singoli edifici.
+- Risoluzioni da 10 m (Sentinel-2) a circa 40 km (CAMS): regioni, province e grandi luoghi, non singoli edifici.
 - Con nuvole o neve i satelliti ottici non misurano: alcuni periodi possono mancare.
-- L'ozono è la colonna totale, quasi tutta stratosferica: non è l'ozono che respiriamo.
-- Earth Engine è gratuito per uso non commerciale. Per un uso commerciale serve una licenza.
+- L'ozono è la colonna totale, quasi tutta stratosferica. La clorofilla nei laghi è sperimentale.
+- Le zone di mare sono disegnate a mano e approssimate.
+- Earth Engine è gratuito per uso non commerciale.
 
 Dati: Copernicus (Unione europea / ESA / ECMWF), NASA, NOAA, Università del Maryland, Google.

@@ -10,7 +10,8 @@ import json
 import streamlit as st
 
 import motore as m
-from interfaccia import applica_stile, hero, kpi, pagina_modulo
+from interfaccia import applica_stile, hero, kpi, pagina_modulo, t, testo_modulo, nome_ind
+from pagine import pagina_comune, pagina_scuola
 from moduli import INDICATORI, MODULI
 
 st.set_page_config(page_title="SPECTRA · L'Italia vista dai satelliti", page_icon="🛰️", layout="wide")
@@ -68,31 +69,44 @@ if st.session_state["modalita"] == MODALITA[0]:
 
 def home():
     hero("SPECTRA",
-         "L'Italia vista dai satelliti. Aria, acqua, fuoco, calore, neve e luci: regione per regione, "
-         "comune per comune, mese per mese. Dati aperti di Copernicus (Unione europea ed ESA), NASA e NOAA.",
+         t("L'Italia vista dai satelliti. Aria, acqua, mare, fuoco, calore, neve e città: regione per regione, comune per "
+           "comune, mese per mese. Dati aperti di Copernicus (Unione europea ed ESA), NASA e NOAA."),
          ["Satellite Platform for Environmental Chemistry, Tracking and Regional Analysis",
-          "un progetto Officina Scientifica"])
+          t("un progetto Officina Scientifica")])
     numeri = st.columns(4)
-    numeri[0].markdown(kpi("Temi", str(len(MODULI)), "aria, acqua, fuoco, calore, neve, luci"), unsafe_allow_html=True)
-    numeri[1].markdown(kpi("Indicatori", str(len(INDICATORI)), "dai gas in atmosfera alle luci notturne"),
+    numeri[0].markdown(kpi(t("Temi"), str(len(MODULI)), t("aria, acqua, mare, fuoco, calore, neve, città")),
                        unsafe_allow_html=True)
-    numeri[2].markdown(kpi("Luoghi", "7.896", "comuni italiani da cercare"), unsafe_allow_html=True)
-    numeri[3].markdown(kpi("Dati", "dal 2017", "fino all'ultimo mese pubblicato"), unsafe_allow_html=True)
-    st.markdown('<div class="spectra-sezione">Esplora</div>', unsafe_allow_html=True)
+    numeri[1].markdown(kpi(t("Indicatori"), str(len(INDICATORI)), t("dai gas in atmosfera alle luci notturne")),
+                       unsafe_allow_html=True)
+    numeri[2].markdown(kpi(t("Luoghi"), "7.896", t("comuni italiani da cercare")), unsafe_allow_html=True)
+    numeri[3].markdown(kpi(t("Dati"), t("dal 2017"), t("fino all'ultimo mese pubblicato")), unsafe_allow_html=True)
+
+    speciali = st.columns(2)
+    with speciali[0].container(border=True):
+        st.markdown(f"#### 🏘️ {t('Il tuo comune')}")
+        st.markdown(t("La carta d'identità ambientale di ogni comune, da condividere"))
+        st.page_link(PAGINA_COMUNE, label=t("Cerca il tuo comune"), icon="🔎")
+    with speciali[1].container(border=True):
+        st.markdown(f"#### 🎒 {t('Per la scuola')}")
+        st.markdown(t("Schede pronte per la classe: ogni storia diventa una lezione di scienze, geografia o "
+                      "educazione civica, con domande guida e attività da fare con la mappa."))
+        st.page_link(PAGINA_SCUOLA, label=t("Per la scuola"), icon="📚")
+
+    st.markdown(f'<div class="spectra-sezione">{t("Esplora")}</div>', unsafe_allow_html=True)
     colonne = st.columns(3)
     for i, modulo in enumerate(MODULI):
         with colonne[i % 3].container(border=True):
-            st.markdown(f"#### {modulo['icona']} {modulo['nome']}")
-            st.markdown(modulo["descrizione"])
-            st.caption(" · ".join(INDICATORI[x]["nome"] for x in modulo["indicatori"]))
-            st.page_link(PAGINE[modulo["id"]], label=f"Apri {modulo['nome']}", icon="🚀")
-    st.markdown('<div class="spectra-sezione">Come funziona</div>', unsafe_allow_html=True)
+            st.markdown(f"#### {modulo['icona']} {testo_modulo(modulo, 'nome')}")
+            st.markdown(testo_modulo(modulo, "descrizione"))
+            st.caption(" · ".join(nome_ind(x) for x in modulo["indicatori"]))
+            st.page_link(PAGINE[modulo["id"]], label=f"{t('Apri')} {testo_modulo(modulo, 'nome')}", icon="🚀")
+    st.markdown(f'<div class="spectra-sezione">{t("Come funziona")}</div>', unsafe_allow_html=True)
     passi = st.columns(3)
-    passi[0].markdown(kpi("1 · Scegli un tema", "🗺️", "Mappa dell'Italia a livelli di colore, per regioni o province"),
+    passi[0].markdown(kpi(t("1 · Scegli un tema"), "🗺️", t("Mappa dell'Italia a livelli di colore, per regioni o province")),
                       unsafe_allow_html=True)
-    passi[1].markdown(kpi("2 · Muovi il tempo", "🎞️", "Animazione giorno per giorno, mese per mese o anno per anno"),
+    passi[1].markdown(kpi(t("2 · Muovi il tempo"), "🎞️", t("Animazione giorno per giorno, mese per mese o anno per anno")),
                       unsafe_allow_html=True)
-    passi[2].markdown(kpi("3 · Cerca il tuo comune", "📍", "Confronta città, laghi, foreste e montagne nel tempo"),
+    passi[2].markdown(kpi(t("3 · Cerca il tuo comune"), "📍", t("La carta d'identità ambientale di ogni comune, da condividere")),
                       unsafe_allow_html=True)
 
 
@@ -174,7 +188,7 @@ def area_tecnica():
 def _pagina(modulo):
     def mostra():
         if errore_ee:
-            st.caption("ℹ️ Mostro i dati già precalcolati.")
+            st.caption("ℹ️ " + t("Mostro i dati già precalcolati."))
         pagina_modulo(modulo)
     mostra.__name__ = f"pagina_{modulo['id']}"
     return mostra
@@ -185,19 +199,25 @@ def _apri_area_tecnica():
     st.session_state["vai_area_tecnica"] = True
 
 
-PAGINA_HOME = st.Page(home, title="Home", icon="🛰️", default=True)
-PAGINE = {mod["id"]: st.Page(_pagina(mod), title=mod["nome"], icon=mod["icona"], url_path=mod["id"]) for mod in MODULI}
-PAGINA_TECNICA = st.Page(area_tecnica, title="Area tecnica", icon="⚙️", url_path="area-tecnica")
+st.session_state.setdefault("lingua", "it")
+PAGINA_HOME = st.Page(home, title=t("Home"), icon="🛰️", default=True)
+PAGINE = {mod["id"]: st.Page(_pagina(mod), title=testo_modulo(mod, "nome"), icon=mod["icona"], url_path=mod["id"])
+          for mod in MODULI}
+PAGINA_COMUNE = st.Page(pagina_comune, title=t("Il tuo comune"), icon="🏘️", url_path="comune")
+PAGINA_SCUOLA = st.Page(lambda: pagina_scuola(PAGINE), title=t("Per la scuola"), icon="🎒", url_path="scuola")
+PAGINA_TECNICA = st.Page(area_tecnica, title=t("Area tecnica"), icon="⚙️", url_path="area-tecnica")
 
-menu = {"SPECTRA": [PAGINA_HOME], "Esplora": list(PAGINE.values())}
+menu = {"SPECTRA": [PAGINA_HOME, PAGINA_COMUNE, PAGINA_SCUOLA], t("Esplora"): list(PAGINE.values())}
 if st.session_state.get("area_tecnica"):
-    menu["Riservato"] = [PAGINA_TECNICA]
+    menu[t("Riservato")] = [PAGINA_TECNICA]
 navigazione = st.navigation(menu)
 
 with st.sidebar:
-    st.caption("Dati: Copernicus (UE/ESA/ECMWF), NASA, NOAA, Google Earth Engine. "
-               "Confini: ISTAT tramite openpolis (CC BY). Un progetto Officina Scientifica.")
-    st.button("⚙️", key="btn_area_tecnica", help="Area tecnica", type="tertiary", on_click=_apri_area_tecnica)
+    st.segmented_control(t("Lingua"), ["it", "en"], key="lingua", format_func=lambda x: "🇮🇹 Italiano" if x == "it"
+                         else "🇬🇧 English", label_visibility="collapsed")
+    st.caption(t("Dati: Copernicus (UE/ESA/ECMWF), NASA, NOAA, Google Earth Engine. Confini: ISTAT tramite openpolis "
+                 "(CC BY). Un progetto Officina Scientifica."))
+    st.button("⚙️", key="btn_area_tecnica", help=t("Area tecnica"), type="tertiary", on_click=_apri_area_tecnica)
 
 if st.session_state.pop("vai_area_tecnica", False):
     st.switch_page(PAGINA_TECNICA)

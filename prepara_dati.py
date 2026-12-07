@@ -38,7 +38,7 @@ def luoghi_di(ind_id: str) -> dict:
 def periodi(ind_id: str, ultimi_mesi: int | None) -> list[pd.Timestamp]:
     ind = INDICATORI[ind_id]
     a0, _ = m.anni(ind_id)
-    fine = m.ultimo_periodo(ind_id)
+    fine = m.ultimo_completo(ind_id)  # il mese in corso si salva solo quando è finito
     freq = "YS" if ind["base"] == "year" else "MS"
     tutti = list(pd.date_range(f"{a0}-01-01", fine, freq=freq))
     if ultimi_mesi:
@@ -47,7 +47,14 @@ def periodi(ind_id: str, ultimi_mesi: int | None) -> list[pd.Timestamp]:
     return tutti
 
 
-def calcola(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], ricalcola: bool) -> None:
+AVVIO = time.time()
+
+
+def tempo_scaduto(minuti: float | None) -> bool:
+    return bool(minuti) and (time.time() - AVVIO) / 60 > minuti
+
+
+def calcola(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], ricalcola: bool, minuti: float | None = None) -> None:
     ind = INDICATORI[ind_id]
     esistenti = m.leggi_precalcolati(ind_id, bersaglio)
     if esistenti is not None and not ricalcola:
@@ -59,6 +66,8 @@ def calcola(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], ricalcola: b
     unita = "year" if ind["base"] == "year" else "month"
     # a blocchi di 12 periodi, salvando ogni volta: se si interrompe, non si perde il lavoro fatto
     for i in range(0, len(inizi), 12):
+        if tempo_scaduto(minuti):
+            return
         blocco = inizi[i:i + 12]
         t0 = time.time()
         nuovi = m.calcola_gee(ind_id, aree, [t.strftime("%Y-%m-%d") for t in blocco], unita, 1)
@@ -81,6 +90,8 @@ def main() -> None:
     p.add_argument("--ultimi-mesi", type=int, default=None, help="ricalcola solo gli ultimi N mesi")
     p.add_argument("--ricalcola", action="store_true", help="ricalcola anche i periodi già presenti")
     p.add_argument("--verifica", action="store_true", help="prova ogni dataset su un solo mese e basta")
+    p.add_argument("--minuti", type=float, default=None,
+                   help="si ferma dopo questi minuti (i dati salvati restano: il prossimo avvio riprende da lì)")
     a = p.parse_args()
 
     errore = m.inizializza_earth_engine(a.progetto, os.environ.get("GEE_SERVICE_ACCOUNT_JSON") or None)
@@ -94,9 +105,12 @@ def main() -> None:
         ind = INDICATORI[ind_id]
         inizi = periodi(ind_id, a.ultimi_mesi)
         print(f"\n{ind_id} – {ind['nome']} ({len(inizi)} periodi)")
-        for bersaglio in ("Regioni", "Province", "luoghi"):
+        for bersaglio in [*ind["livelli"], "luoghi"]:
+            if tempo_scaduto(a.minuti):
+                print("\nTempo a disposizione finito: il prossimo avvio riprende da qui.")
+                return
             try:
-                calcola(ind_id, bersaglio, inizi, a.ricalcola or bool(a.ultimi_mesi))
+                calcola(ind_id, bersaglio, inizi, a.ricalcola or bool(a.ultimi_mesi), a.minuti)
             except Exception as e:  # noqa: BLE001
                 print(f"  {bersaglio}: ERRORE {str(e)[:300]}")
 

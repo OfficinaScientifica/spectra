@@ -1,38 +1,53 @@
-# Aggiorna ogni mese i dati reali di SPECTRA nella cartella dati/
-# Richiede due "secrets" del repository (Settings → Secrets and variables → Actions):
-#   GEE_PROJECT               nome del progetto Google Cloud
-#   GEE_SERVICE_ACCOUNT_JSON  contenuto del file JSON della chiave dell'account di servizio
+# Calcola e aggiorna i dati reali di SPECTRA nella cartella dati/.
+#
+# Richiede due "secrets" del repository (Settings → Secrets and variables → Actions → New repository secret):
+#   GEE_PROJECT               ID del progetto Google Cloud (es. graphic-boulder-517008-h7)
+#   GEE_SERVICE_ACCOUNT_JSON  contenuto completo del file JSON della chiave dell'account di servizio
+#
+# - Ogni notte calcola ciò che manca (all'inizio ci vorranno alcune notti; poi dura pochi minuti).
+# - Il giorno 5 di ogni mese ricalcola anche gli ultimi mesi, per i dati pubblicati in ritardo.
+# - Si può avviare a mano dalla scheda Actions → "Aggiorna dati" → "Run workflow".
 name: Aggiorna dati
 
 on:
   schedule:
-    - cron: "17 3 5 * *"   # il giorno 5 di ogni mese alle 03:17 UTC
-  workflow_dispatch:        # permette anche di avviarlo a mano dalla scheda Actions
+    - cron: "23 2 * * *"   # ogni notte alle 02:23 UTC
+    - cron: "17 4 5 * *"   # il giorno 5 di ogni mese alle 04:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: aggiorna-dati
+  cancel-in-progress: false
+
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Calcola i dati mancanti e gli ultimi mesi
+      - name: Calcola i dati mancanti (si ferma da solo dopo 5 ore)
         env:
           GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
           GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          python prepara_dati.py
-          python prepara_dati.py --ultimi-mesi 4
+        run: python prepara_dati.py --minuti 300
+      - name: Il giorno 5 ricalcola gli ultimi mesi
+        if: github.event.schedule == '17 4 5 * *'
+        env:
+          GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
+          GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
+        run: python prepara_dati.py --ultimi-mesi 4 --minuti 60
       - name: Salva i dati nel repository
+        if: always()
         run: |
           git config user.name "spectra-bot"
           git config user.email "spectra-bot@users.noreply.github.com"
           git add dati/
-          git diff --cached --quiet || git commit -m "Aggiornamento mensile dei dati"
+          git diff --cached --quiet || git commit -m "Aggiornamento dei dati"
           git push
