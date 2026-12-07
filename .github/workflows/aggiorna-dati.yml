@@ -4,15 +4,16 @@
 #   GEE_PROJECT               ID del progetto Google Cloud (es. graphic-boulder-517008-h7)
 #   GEE_SERVICE_ACCOUNT_JSON  contenuto completo del file JSON della chiave dell'account di servizio
 #
-# - Ogni notte calcola ciò che manca (all'inizio ci vorranno alcune notti; poi dura pochi minuti).
-# - Il giorno 5 di ogni mese ricalcola anche gli ultimi mesi, per i dati pubblicati in ritardo.
+# - Le 7 sezioni si calcolano in parallelo (7 lavori contemporanei): molto più veloce.
+# - Si parte dai mesi più recenti, così l'app diventa utile subito.
+# - Ogni notte calcola ciò che manca; il giorno 5 di ogni mese ricalcola anche gli ultimi mesi.
 # - Si può avviare a mano dalla scheda Actions → "Aggiorna dati" → "Run workflow".
 name: Aggiorna dati
 
 on:
   schedule:
-    - cron: "23 2 * * *"   # ogni notte alle 02:23 UTC
-    - cron: "17 4 5 * *"   # il giorno 5 di ogni mese alle 04:17 UTC
+    - cron: "23 2 * * *"
+    - cron: "17 4 5 * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,10 @@ jobs:
   aggiorna:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        modulo: [aria, acqua, mare, fuoco, calore, neve, luci]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,18 +41,24 @@ jobs:
         env:
           GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
           GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
-        run: python prepara_dati.py --minuti 300
+        run: python prepara_dati.py --modulo ${{ matrix.modulo }} --minuti 300
       - name: Il giorno 5 ricalcola gli ultimi mesi
         if: github.event.schedule == '17 4 5 * *'
         env:
           GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
           GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
-        run: python prepara_dati.py --ultimi-mesi 4 --minuti 60
+        run: python prepara_dati.py --modulo ${{ matrix.modulo }} --ultimi-mesi 4 --minuti 60
       - name: Salva i dati nel repository
         if: always()
         run: |
           git config user.name "spectra-bot"
           git config user.email "spectra-bot@users.noreply.github.com"
           git add dati/
-          git diff --cached --quiet || git commit -m "Aggiornamento dei dati"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Dati aggiornati: ${{ matrix.modulo }}"
+          # i 7 lavori salvano file diversi: se un altro ha salvato prima, si riallinea e si riprova
+          for tentativo in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((RANDOM % 30 + 10))
+          done
+          exit 1
