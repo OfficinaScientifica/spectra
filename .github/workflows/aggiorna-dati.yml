@@ -37,6 +37,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Controlla che i secrets ci siano
+        env:
+          GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
+          GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GEE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Manca il secret GEE_SERVICE_ACCOUNT_JSON: Settings → Secrets and variables → Actions → New repository secret"
+            exit 1
+          fi
+          if [ -z "$GEE_PROJECT" ]; then
+            echo "::warning::Manca il secret GEE_PROJECT: uso il progetto scritto nella chiave"
+          fi
+          mkdir -p dati
       - name: Calcola i dati mancanti (si ferma da solo dopo 5 ore)
         env:
           GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
@@ -53,6 +66,7 @@ jobs:
         run: |
           git config user.name "spectra-bot"
           git config user.email "spectra-bot@users.noreply.github.com"
+          mkdir -p dati
           git add dati/
           git diff --cached --quiet && exit 0
           git commit -m "Dati aggiornati: ${{ matrix.modulo }}"
