@@ -16,6 +16,8 @@ from moduli import INDICATORI, MODULI
 st.set_page_config(page_title="SPECTRA · L'Italia vista dai satelliti", page_icon="🛰️", layout="wide")
 applica_stile()
 
+MODALITA = ["Dati reali (Earth Engine)", "Dimostrativa (dati di esempio)"]
+
 
 def segreto(chiave: str, predefinito=None):
     """Legge un valore dai Secrets di Streamlit senza errori se non esistono."""
@@ -25,78 +27,39 @@ def segreto(chiave: str, predefinito=None):
         return predefinito
 
 
+def _dalla_chiave(chiave, campo: str, se_errore: str = "") -> str:
+    try:
+        info = json.loads(chiave) if isinstance(chiave, str) else dict(chiave)
+        return info.get(campo, se_errore)
+    except Exception:  # noqa: BLE001
+        return se_errore
+
+
 # ---------------------------------------------------------------------------
-# Barra laterale comune a tutte le pagine
+# Collegamento a Earth Engine (invisibile al pubblico)
 # ---------------------------------------------------------------------------
 
 chiave_json = segreto("gee_service_account_json") or segreto("gee_service_account")
-
-
-def _progetto_della_chiave(chiave) -> str:
-    """L'ID del progetto scritto dentro la chiave JSON: è sempre quello giusto per l'account di servizio."""
-    try:
-        info = json.loads(chiave) if isinstance(chiave, str) else dict(chiave)
-        return info.get("project_id", "")
-    except Exception:  # noqa: BLE001
-        return ""
-
-
 # Il progetto si prende dalla chiave; gee_project nei Secrets serve solo se la chiave non c'è
-PROGETTO_PREDEFINITO = (_progetto_della_chiave(chiave_json) if chiave_json else "") or segreto("gee_project", "")
-with st.sidebar:
-    st.markdown("### 🛰️ SPECTRA")
-    st.caption("L'Italia vista dai satelliti")
-    st.radio("Fonte dei dati", ["Dimostrativa (dati di esempio)", "Dati reali (Earth Engine)"],
-             index=1 if chiave_json else 0, key="modalita",
-             help="La modalità dimostrativa serve a provare l'interfaccia: i numeri sono inventati.")
-    if st.session_state["modalita"].startswith("Dati reali"):
-        st.session_state.setdefault("progetto", PROGETTO_PREDEFINITO)
-        st.text_input("Progetto Google Cloud", key="progetto",
-                      help="L'ID del progetto registrato su Earth Engine. Viene letto in automatico dalla chiave.")
+PROGETTO_PREDEFINITO = (_dalla_chiave(chiave_json, "project_id") if chiave_json else "") or segreto("gee_project", "")
+
+st.session_state.setdefault("modalita", MODALITA[0] if chiave_json else MODALITA[1])
+st.session_state.setdefault("progetto", PROGETTO_PREDEFINITO)
 
 errore_ee = None
-if st.session_state["modalita"].startswith("Dati reali"):
+if st.session_state["modalita"] == MODALITA[0]:
     if not st.session_state.get("progetto"):
-        errore_ee = "manca il nome del progetto Google Cloud"
+        errore_ee = "manca l'ID del progetto Google Cloud"
     elif not st.session_state.get("ee_pronto"):
         errore_ee = m.inizializza_earth_engine(st.session_state["progetto"], chiave_json)
-        # se il progetto scritto a mano è sbagliato, riprova con quello della chiave
         if errore_ee and PROGETTO_PREDEFINITO and st.session_state["progetto"] != PROGETTO_PREDEFINITO:
             if m.inizializza_earth_engine(PROGETTO_PREDEFINITO, chiave_json) is None:
                 errore_ee = None
-                st.session_state["progetto_usato"] = PROGETTO_PREDEFINITO
+                st.session_state["progetto"] = PROGETTO_PREDEFINITO
         st.session_state["ee_pronto"] = errore_ee is None
-
-def _email_account(chiave) -> str:
-    """Solo l'indirizzo dell'account di servizio (non è un dato segreto)."""
-    try:
-        info = json.loads(chiave) if isinstance(chiave, str) else dict(chiave)
-        return info.get("client_email", "non trovato nella chiave")
-    except Exception:  # noqa: BLE001
-        return "la chiave non è un JSON valido"
-
-
-with st.sidebar.expander("🔧 Collegamento e verifica dei dati reali", expanded=bool(errore_ee)):
-    st.markdown(f"**Chiave nei Secrets:** {'trovata ✅' if chiave_json else 'non trovata ❌'}")
-    if chiave_json:
-        st.markdown(f"**Account di servizio:** `{_email_account(chiave_json)}`")
-    st.markdown(f"**Progetto:** `{st.session_state.get('progetto_usato') or st.session_state.get('progetto') or PROGETTO_PREDEFINITO or '—'}`")
-    if not st.session_state["modalita"].startswith("Dati reali"):
-        st.info("Per collegarti scegli «Dati reali (Earth Engine)» qui sopra.")
-    elif st.session_state.get("ee_pronto"):
-        st.success("Earth Engine collegato ✅")
-        st.caption("Prova ogni indicatore su un mese e su tutte le regioni. Richiede uno o due minuti.")
-        if st.button("Avvia la verifica"):
-            with st.spinner("Verifica in corso…"):
-                st.session_state["verifica"] = m.verifica_indicatori()
-        if "verifica" in st.session_state:
-            st.dataframe(st.session_state["verifica"], hide_index=True,
-                         column_order=["esito", "indicatore", "dettaglio"])
+        st.session_state["errore_ee"] = errore_ee
     else:
-        st.error(f"Earth Engine non collegato: {errore_ee}")
-        if st.button("Riprova il collegamento"):
-            st.session_state.pop("ee_pronto", None)
-            st.rerun()
+        errore_ee = None
 
 
 # ---------------------------------------------------------------------------
@@ -115,8 +78,7 @@ def home():
                        unsafe_allow_html=True)
     numeri[2].markdown(kpi("Luoghi", "7.896", "comuni italiani da cercare"), unsafe_allow_html=True)
     numeri[3].markdown(kpi("Dati", "dal 2017", "fino all'ultimo mese pubblicato"), unsafe_allow_html=True)
-    st.write("")
-    st.markdown("### Esplora")
+    st.markdown('<div class="spectra-sezione">Esplora</div>', unsafe_allow_html=True)
     colonne = st.columns(3)
     for i, modulo in enumerate(MODULI):
         with colonne[i % 3].container(border=True):
@@ -124,8 +86,7 @@ def home():
             st.markdown(modulo["descrizione"])
             st.caption(" · ".join(INDICATORI[x]["nome"] for x in modulo["indicatori"]))
             st.page_link(PAGINE[modulo["id"]], label=f"Apri {modulo['nome']}", icon="🚀")
-    st.write("")
-    st.markdown("### Come funziona")
+    st.markdown('<div class="spectra-sezione">Come funziona</div>', unsafe_allow_html=True)
     passi = st.columns(3)
     passi[0].markdown(kpi("1 · Scegli un tema", "🗺️", "Mappa dell'Italia a livelli di colore, per regioni o province"),
                       unsafe_allow_html=True)
@@ -135,19 +96,110 @@ def home():
                       unsafe_allow_html=True)
 
 
+def area_tecnica():
+    """Pagina riservata: fonte dei dati, collegamento a Earth Engine, verifica dei dataset."""
+    password = segreto("admin_password")
+    if password and not st.session_state.get("admin_ok"):
+        st.markdown("### ⚙️ Area tecnica")
+        tentativo = st.text_input("Password", type="password")
+        if tentativo:
+            if tentativo == password:
+                st.session_state["admin_ok"] = True
+                st.rerun()
+            st.error("Password sbagliata.")
+        return
+
+    st.markdown("### ⚙️ Area tecnica")
+    st.caption("Questa pagina non compare nel menu pubblico. Le impostazioni valgono solo per la tua sessione.")
+
+    c1, c2 = st.columns(2)
+    with c1.container(border=True):
+        st.markdown("**Fonte dei dati**")
+        scelta = st.radio("Fonte dei dati", MODALITA, index=MODALITA.index(st.session_state["modalita"]),
+                          label_visibility="collapsed")
+        progetto = st.text_input("ID del progetto Google Cloud", value=st.session_state["progetto"],
+                                 help="Viene letto in automatico dalla chiave JSON.")
+        if scelta != st.session_state["modalita"] or progetto != st.session_state["progetto"]:
+            st.session_state["modalita"], st.session_state["progetto"] = scelta, progetto
+            st.session_state.pop("ee_pronto", None)
+            st.rerun()
+
+    with c2.container(border=True):
+        st.markdown("**Collegamento a Earth Engine**")
+        st.markdown(f"Chiave nei Secrets: {'trovata ✅' if chiave_json else 'non trovata ❌'}")
+        if chiave_json:
+            st.markdown(f"Account di servizio: `{_dalla_chiave(chiave_json, 'client_email', 'chiave non valida')}`")
+        st.markdown(f"Progetto: `{st.session_state['progetto'] or '—'}`")
+        if st.session_state["modalita"] != MODALITA[0]:
+            st.info("Stai usando i dati dimostrativi.")
+        elif st.session_state.get("ee_pronto"):
+            st.success("Earth Engine collegato ✅")
+        else:
+            st.error(f"Earth Engine non collegato: {st.session_state.get('errore_ee') or errore_ee}")
+            if st.button("Riprova il collegamento"):
+                st.session_state.pop("ee_pronto", None)
+                st.rerun()
+
+    with st.container(border=True):
+        st.markdown("**Verifica dei dataset**")
+        st.caption("Prova ogni indicatore su un mese e su tutte le regioni. Richiede uno o due minuti.")
+        if st.button("Avvia la verifica", disabled=not st.session_state.get("ee_pronto"), type="primary"):
+            with st.spinner("Verifica in corso…"):
+                st.session_state["verifica"] = m.verifica_indicatori()
+        if "verifica" in st.session_state:
+            st.dataframe(st.session_state["verifica"], hide_index=True, width="stretch",
+                         column_order=["esito", "indicatore", "dettaglio"])
+
+    with st.container(border=True):
+        st.markdown("**Dati precalcolati** (cartella `dati/`)")
+        file = sorted(m.CARTELLA_DATI.glob("*.csv"))
+        if not file:
+            st.caption("Nessun file ancora: l'app calcola tutto al momento con Earth Engine.")
+        else:
+            righe = []
+            for f in file:
+                d = m.leggi_precalcolati(*f.stem.split("__"))
+                righe.append({"file": f.name, "periodi": d["inizio"].nunique(),
+                              "dal": f"{d['inizio'].min():%Y-%m}", "al": f"{d['inizio'].max():%Y-%m}"})
+            st.dataframe(righe, hide_index=True, width="stretch")
+        if st.button("Svuota la memoria dei calcoli"):
+            st.cache_data.clear()
+            st.success("Memoria svuotata: i dati verranno ricalcolati o riletti dai file.")
+
+    if st.button("← Chiudi l'area tecnica"):
+        st.session_state["area_tecnica"] = False
+        st.switch_page(PAGINA_HOME)
+
+
 def _pagina(modulo):
     def mostra():
         if errore_ee:
-            st.info(f"Earth Engine non collegato ({errore_ee}): uso solo i dati già precalcolati nella cartella dati/.")
+            st.caption("ℹ️ Mostro i dati già precalcolati.")
         pagina_modulo(modulo)
     mostra.__name__ = f"pagina_{modulo['id']}"
     return mostra
 
 
-PAGINE = {mod["id"]: st.Page(_pagina(mod), title=mod["nome"], icon=mod["icona"], url_path=mod["id"]) for mod in MODULI}
-navigazione = st.navigation([st.Page(home, title="SPECTRA", icon="🛰️", default=True), *PAGINE.values()])
-navigazione.run()
+def _apri_area_tecnica():
+    st.session_state["area_tecnica"] = True
+    st.session_state["vai_area_tecnica"] = True
 
-st.sidebar.divider()
-st.sidebar.caption("Dati: Copernicus (UE/ESA), NASA, NOAA, Google Earth Engine. "
-                   "Confini: ISTAT tramite openpolis (CC BY).")
+
+PAGINA_HOME = st.Page(home, title="Home", icon="🛰️", default=True)
+PAGINE = {mod["id"]: st.Page(_pagina(mod), title=mod["nome"], icon=mod["icona"], url_path=mod["id"]) for mod in MODULI}
+PAGINA_TECNICA = st.Page(area_tecnica, title="Area tecnica", icon="⚙️", url_path="area-tecnica")
+
+menu = {"SPECTRA": [PAGINA_HOME], "Esplora": list(PAGINE.values())}
+if st.session_state.get("area_tecnica"):
+    menu["Riservato"] = [PAGINA_TECNICA]
+navigazione = st.navigation(menu)
+
+with st.sidebar:
+    st.caption("Dati: Copernicus (UE/ESA/ECMWF), NASA, NOAA, Google Earth Engine. "
+               "Confini: ISTAT tramite openpolis (CC BY). Un progetto Officina Scientifica.")
+    st.button("⚙️", key="btn_area_tecnica", help="Area tecnica", type="tertiary", on_click=_apri_area_tecnica)
+
+if st.session_state.pop("vai_area_tecnica", False):
+    st.switch_page(PAGINA_TECNICA)
+
+navigazione.run()

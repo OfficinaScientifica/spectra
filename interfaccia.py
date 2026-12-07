@@ -54,6 +54,17 @@ h1, h2, h3, h4 {{ font-family: 'Space Grotesk', sans-serif !important; letter-sp
 .spectra-storia {{ border-left: 3px solid {ACCENTO}; background: rgba(61,220,255,.07); padding: 10px 14px;
   border-radius: 0 10px 10px 0; margin: 6px 0 10px 0; color: {TESTO}; }}
 [data-testid="stSidebar"] {{ background: #0A1022; }}
+.spectra-hero.compatto {{ padding: 18px 24px; }}
+.spectra-hero.compatto .titolo {{ font-size: 1.9rem; }}
+.spectra-hero.compatto .sotto {{ font-size: .98rem; margin-top: 4px; }}
+.spectra-kpi {{ min-height: 112px; }}
+.spectra-sezione {{ font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; color: {TESTO};
+  margin: 22px 0 10px 0; padding-left: 10px; border-left: 3px solid {ACCENTO}; }}
+.spectra-etichetta {{ color: {TENUE}; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+  margin: 2px 0 6px 0; }}
+[data-testid="stVerticalBlockBorderWrapper"] {{ border-color: rgba(255,255,255,.08) !important; border-radius: 14px; }}
+div[data-testid="stTabs"] button p {{ font-size: 1rem; }}
+.block-container {{ padding-top: 3.2rem; max-width: 1400px; }}
 </style>
 """
 
@@ -62,10 +73,11 @@ def applica_stile() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
 
 
-def hero(titolo: str, sottotitolo: str, chips: list[str], icona: str = "") -> None:
+def hero(titolo: str, sottotitolo: str, chips: list[str], icona: str = "", compatto: bool = False) -> None:
     chip_html = "".join(f'<span class="spectra-chip">{c}</span>' for c in chips)
-    icona_html = f'<span style="font-size:2.2rem;margin-right:10px">{icona}</span>' if icona else ""
-    st.markdown(f'<div class="spectra-hero">{icona_html}<span class="titolo">{titolo}</span>'
+    icona_html = f'<span style="font-size:{1.7 if compatto else 2.2}rem;margin-right:10px">{icona}</span>' if icona else ""
+    classe = "spectra-hero compatto" if compatto else "spectra-hero"
+    st.markdown(f'<div class="{classe}">{icona_html}<span class="titolo">{titolo}</span>'
                 f'<div class="sotto">{sottotitolo}</div>{chip_html}</div>', unsafe_allow_html=True)
 
 
@@ -162,8 +174,11 @@ def ottieni(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], passo: str, 
 
 @st.cache_data(show_spinner=False)
 def comuni() -> dict:
-    """Tutti i comuni italiani: 'Nome (PR)' -> (lat, lon)."""
-    d = pd.read_csv(Path(__file__).parent / "confini" / "comuni.csv", keep_default_na=False)
+    """Tutti i comuni italiani: 'Nome (PR)' -> (lat, lon). Vuoto se il file manca."""
+    percorso = Path(__file__).parent / "confini" / "comuni.csv"
+    if not percorso.exists():
+        return {}
+    d = pd.read_csv(percorso, keep_default_na=False)
     return {f"{r.nome} ({r.provincia})": (r.lat, r.lon) for r in d.itertuples()}
 
 
@@ -215,7 +230,7 @@ def figura_statica(confini: dict, valori: pd.DataFrame, ind: dict, limiti: list[
     nomi = [f["properties"]["nome"] for f in confini["features"]]
     serie = valori.set_index("nome")["valore"].reindex(nomi)
     figura = go.Figure(data=[_strato(confini, nomi, serie, ind, limiti, len=0.75)])
-    _layout_scuro(figura, 620)
+    _layout_scuro(figura, 560)
     return figura
 
 
@@ -228,7 +243,7 @@ def figura_classifica(valori: pd.DataFrame, ind: dict, limiti: list[float], quan
         x=ordinati["valore"], y=ordinati["nome"], orientation="h", marker_color=[colori[c] for c in classe],
         text=[_fmt(v) for v in ordinati["valore"]], textposition="outside", textfont=dict(color=TESTO),
         hovertemplate="%{y}: %{x:,.2f}<extra></extra>", cliponaxis=False))
-    figura.update_layout(height=max(260, 34 * len(ordinati) + 40), paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO,
+    figura.update_layout(height=470, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO,
                          font=dict(color=TESTO, size=12), margin=dict(l=10, r=50, t=10, b=10),
                          xaxis=dict(visible=False), yaxis=dict(tickfont=dict(color=TESTO), automargin=True))
     return figura
@@ -370,36 +385,38 @@ def pagina_modulo(modulo: dict) -> None:
 
     hero(modulo["titolo"], modulo["descrizione"],
          [f"{len(nomi_ind)} indicatori", "regioni · province · comuni", "dati satellitari aperti"]
-         + ([] if reale() else ["⚠️ dati dimostrativi"]), icona=modulo["icona"])
+         + ([] if reale() else ["⚠️ dati dimostrativi"]), icona=modulo["icona"], compatto=True)
 
-    # indicatore
-    if len(nomi_ind) > 1:
-        scelto = st.segmented_control("Che cosa vuoi vedere?", list(nomi_ind), key=f"ind_{mod_id}")
-        scelto = scelto or list(nomi_ind)[0]
-    else:
-        scelto = list(nomi_ind)[0]
+    pannello = st.container(border=True)
+    with pannello:
+        if len(nomi_ind) > 1:
+            st.markdown('<div class="spectra-etichetta">Che cosa vuoi vedere</div>', unsafe_allow_html=True)
+            scelto = st.segmented_control("Indicatore", list(nomi_ind), key=f"ind_{mod_id}",
+                                          label_visibility="collapsed") or list(nomi_ind)[0]
+        else:
+            scelto = list(nomi_ind)[0]
     ind_id = nomi_ind[scelto]
     ind = INDICATORI[ind_id]
     chiave = f"{mod_id}_{ind_id}"
     a0, a1 = m.anni(ind_id)
     annuale = ind["base"] == "year"
 
-    # storie
     storie = STORIE.get(mod_id, [])
     if storie:
-        st.caption("📖 Storie da esplorare: un clic e la mappa va al punto giusto")
-        colonne = st.columns(len(storie) + 1)
-        for col, storia in zip(colonne, storie):
-            col.button(storia["titolo"], key=f"btn_{mod_id}_{storia['titolo']}", use_container_width=True,
-                       on_click=_applica_storia, args=(mod_id, storia))
-        attiva = st.session_state.get(f"storia_{mod_id}")
-        storia = next((s for s in storie if s["titolo"] == attiva and s["indicatore"] == ind_id), None)
-        if storia:
-            st.markdown(f'<div class="spectra-storia"><b>{storia["titolo"]}.</b> {storia["testo"]}</div>',
+        with pannello:
+            st.markdown('<div class="spectra-etichetta">📖 Storie da esplorare · un clic e la mappa va al punto giusto</div>',
                         unsafe_allow_html=True)
+            colonne = st.columns(4)
+            for col, storia in zip(colonne, storie):
+                col.button(storia["titolo"], key=f"btn_{mod_id}_{storia['titolo']}", use_container_width=True,
+                           on_click=_applica_storia, args=(mod_id, storia))
+            attiva = st.session_state.get(f"storia_{mod_id}")
+            storia = next((x for x in storie if x["titolo"] == attiva and x["indicatore"] == ind_id), None)
+            if storia:
+                st.markdown(f'<div class="spectra-storia"><b>{storia["titolo"]}.</b> {storia["testo"]}</div>',
+                            unsafe_allow_html=True)
 
     _numeri_chiave(ind_id, ind)
-    st.write("")
 
     scheda_mappa, scheda_anim, scheda_luoghi, scheda_scienza = st.tabs(
         ["🗺️ Mappa", "🎞️ Animazione", "📍 Città e luoghi", "🔬 La scienza"])
@@ -408,18 +425,16 @@ def pagina_modulo(modulo: dict) -> None:
     with scheda_mappa:
         st.session_state.setdefault(f"anno_{chiave}", a1)
         st.session_state.setdefault(f"st_{chiave}", "Tutto l'anno")
-        c1, c2, c3 = st.columns([1, 1, 1])
+        c1, c2, c3, c4 = st.columns([1.2, 1, 1.3, 0.8], vertical_alignment="bottom")
         livello = c1.segmented_control("Suddivisione", ["Regioni", "Province"], default="Regioni",
                                        key=f"liv_{chiave}") or "Regioni"
         anno = c2.selectbox("Anno", list(range(a1, a0 - 1, -1)), key=f"anno_{chiave}")
         stagione = "Tutto l'anno" if annuale else c3.selectbox("Periodo", list(m.STAGIONI), key=f"st_{chiave}")
-        with st.expander("⚙️ Opzioni dei colori"):
-            o1, o2 = st.columns(2)
-            metodo = o1.radio("Come dividere i colori", ["Quantili", "Intervalli uguali"], horizontal=True,
-                              key=f"met_{chiave}",
+        with c4.popover("🎨 Colori", use_container_width=True):
+            metodo = st.radio("Come dividere i colori", ["Quantili", "Intervalli uguali"], key=f"met_{chiave}",
                               help="Quantili: ogni colore ha lo stesso numero di aree (utile per confrontare). "
                                    "Intervalli uguali: ogni colore copre la stessa fascia di valori (utile per vedere i salti).")
-            classi = o2.slider("Numero di livelli di colore", 3, 9, 6, key=f"cl_{chiave}")
+            classi = st.slider("Numero di livelli di colore", 3, 9, 6, key=f"cl_{chiave}")
 
         inizi = [pd.Timestamp(anno, 1, 1)] if annuale else m.mesi_del_periodo(anno, stagione)
         try:
@@ -440,7 +455,9 @@ def pagina_modulo(modulo: dict) -> None:
                 st.plotly_chart(figura_statica(m.carica_confini(livello), valori, ind, limiti), width="stretch",
                                 theme=None)
             with col_classifica:
-                st.markdown(f"**I valori più alti** · {ind['unita']}")
+                st.markdown(f'<div class="spectra-etichetta">I 10 valori più alti · '
+                            f'<span style="text-transform:none">{ind["unita"]}</span></div>',
+                            unsafe_allow_html=True)
                 st.plotly_chart(figura_classifica(valori, ind, limiti), width="stretch", theme=None)
                 st.download_button("⬇️ Scarica i dati (CSV)",
                                    valori.dropna().sort_values("valore", ascending=False).round(4)
@@ -500,6 +517,8 @@ def pagina_modulo(modulo: dict) -> None:
     with scheda_luoghi:
         preimpostati = modulo["luoghi"]
         tutti_comuni = comuni()
+        if not tutti_comuni:
+            st.caption("⚠️ Elenco dei comuni non trovato: carica il file confini/comuni.csv nel repository.")
         opzioni = [f"★ {k}" for k in preimpostati] + list(tutti_comuni)
         c1, c2, c3 = st.columns([3, 1, 1])
         scelti = c1.multiselect("Cerca un comune o scegli un luogo ★", opzioni,
