@@ -11,10 +11,19 @@ import math
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.backends.backend_agg import FigureCanvasAgg  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
 from matplotlib.collections import PatchCollection  # noqa: E402
 from matplotlib.patches import Polygon, Rectangle  # noqa: E402
 from PIL import Image  # noqa: E402
+
+
+def _figura(larghezza, altezza):
+    """Figura indipendente da pyplot: sicura anche con più utenti che esportano insieme."""
+    fig = Figure(figsize=(larghezza / 100, altezza / 100), dpi=100, facecolor=SFONDO)
+    FigureCanvasAgg(fig)
+    return fig
+
 
 SFONDO, PANNELLO, TESTO, TENUE, ACCENTO = "#070B18", "#0E1630", "#E8EEF9", "#8FA3C7", "#3DDCFF"
 VUOTO = "#2A3555"
@@ -54,7 +63,7 @@ def _fmt(x: float) -> str:
 def _impagina(formato: str, scala: float = 1.0):
     larghezza, altezza = FORMATI[formato]
     larghezza, altezza = int(larghezza * scala), int(altezza * scala)
-    fig = plt.figure(figsize=(larghezza / 100, altezza / 100), dpi=100, facecolor=SFONDO)
+    fig = _figura(larghezza, altezza)
     orizzontale = larghezza > altezza
     if orizzontale:
         mappa = fig.add_axes([0.03, 0.08, 0.55, 0.74])
@@ -142,7 +151,7 @@ def immagine_mappa(confini: dict, valori: dict, colori: list[str], limiti: list[
     _legenda(legenda, colori, limiti, unita, scala)
     buffer = io.BytesIO()
     fig.savefig(buffer, format="png", facecolor=SFONDO)
-    plt.close(fig)
+    pass  # figura senza pyplot: la libera il garbage collector
     return buffer.getvalue()
 
 
@@ -166,7 +175,7 @@ def gif_animazione(confini: dict, fotogrammi: list[tuple[str, dict]], colori: li
         larghezza, altezza = fig.canvas.get_width_height()
         immagini.append(Image.frombuffer("RGBA", (larghezza, altezza), fig.canvas.buffer_rgba()).convert("RGB")
                         .convert("P", palette=Image.ADAPTIVE, colors=128))
-    plt.close(fig)
+    pass  # figura senza pyplot: la libera il garbage collector
     buffer = io.BytesIO()
     durate = [durata_ms] * (len(immagini) - 1) + [max(durata_ms, 2000)]  # pausa sull'ultimo fotogramma
     immagini[0].save(buffer, format="GIF", save_all=True, append_images=immagini[1:], duration=durate, loop=0,
@@ -178,7 +187,7 @@ def immagine_carta(comune: str, sottotitolo: str, righe: list[dict], formato: st
     """La carta d'identità ambientale di un comune come immagine.
     righe: dizionari con icona, nome, valore, nota, confronto, colore_confronto."""
     larghezza, altezza = FORMATI[formato]
-    fig = plt.figure(figsize=(larghezza / 100, altezza / 100), dpi=100, facecolor=SFONDO)
+    fig = _figura(larghezza, altezza)
     scala = larghezza / 1080 if larghezza <= altezza else altezza / 1080
     fig.text(0.06, 0.955, "SPECTRA · Carta d'identità ambientale", color=ACCENTO, fontsize=20 * scala,
              fontweight="bold", va="top")
@@ -204,5 +213,5 @@ def immagine_carta(comune: str, sottotitolo: str, righe: list[dict], formato: st
              fontweight="bold")
     buffer = io.BytesIO()
     fig.savefig(buffer, format="png", facecolor=SFONDO)
-    plt.close(fig)
+    pass  # figura senza pyplot: la libera il garbage collector
     return buffer.getvalue()

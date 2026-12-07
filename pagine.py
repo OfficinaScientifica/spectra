@@ -12,7 +12,7 @@ import streamlit as st
 
 import esporta
 import motore as m
-from interfaccia import (AMBRA, ACCENTO, MESSAGGIO_COMUNI, comuni, etichetta, figura_linee, fmt, hero, kpi, mese, nome_ind, normali,
+from interfaccia import (AMBRA, ACCENTO, CONFIG_GRAFICI, MESSAGGIO_COMUNI, comuni, griglia, etichetta, figura_linee, fmt, hero, kpi, mese, nome_ind, normali,
                          ottieni, reale, t, testo_modulo, testo_storia, unita, valori_aggregati, variazione_html, lingua)
 from moduli import INDICATORI, MODULI, STORIE
 
@@ -63,12 +63,12 @@ def pagina_comune() -> None:
     hero(t("Carta d'identità ambientale"),
          t("La carta d'identità ambientale di ogni comune, da condividere"), ["7.896", "SPECTRA"], icona="🏘️",
          compatto=True)
-    c1, c2, c3 = st.columns([2.2, 1, 2])
+    c1, c2 = st.columns([2, 1])
     comune = c1.selectbox(t("Cerca il tuo comune"), nomi, index=nomi.index(predefinito) if predefinito else None,
                           placeholder=t("Scrivi il nome di un comune…"), key="comune_scelto")
     raggio = c2.slider(t("Raggio intorno al comune (km)"), 2, 30, 10, key="comune_raggio")
     temi = ["panoramica"] + [mod["id"] for mod in MODULI]
-    tema = c3.segmented_control(t("Tema"), temi, default="panoramica", key="comune_tema",
+    tema = st.segmented_control(t("Tema"), temi, default="panoramica", key="comune_tema",
                                 format_func=lambda x: t("Panoramica") if x == "panoramica"
                                 else next(f"{mod['icona']} {testo_modulo(mod, 'nome')}" for mod in MODULI if mod["id"] == x)
                                 ) or "panoramica"
@@ -113,15 +113,15 @@ def pagina_comune() -> None:
         u = unita(ind)
         quando = str(scheda["quando"].year) if ind["base"] == "year" else mese(scheda["quando"])
         with st.container(border=True):
-            a, b, c, d = st.columns([1.3, 1, 1, 2.2], vertical_alignment="center")
-            a.markdown(kpi(nome_ind(ind_id), f"{fmt(scheda['valore'])}", f"{u} · {quando}"), unsafe_allow_html=True)
-            b.markdown(kpi(t("Rispetto al normale"), variazione_html(scheda["diff"], ind["anomalia"], u),
-                           f"{m.ANNI_NORMALE[0]}–{m.ANNI_NORMALE[1]}"), unsafe_allow_html=True)
-            c.markdown(kpi(t("Italia"), fmt(scheda["italia"]), u), unsafe_allow_html=True)
-            with d:
-                etichetta(t("Ultimi 24 mesi") if ind["base"] != "year" else t("Anni"))
-                st.plotly_chart(figura_linee(scheda["serie"], u, altezza=130, legenda=False), width="stretch",
-                                theme=None, key=f"spark_{ind_id}")
+            griglia([
+                kpi(nome_ind(ind_id), f"{fmt(scheda['valore'])}", f"{u} · {quando}"),
+                kpi(t("Rispetto al normale"), variazione_html(scheda["diff"], ind["anomalia"], u),
+                    f"{m.ANNI_NORMALE[0]}–{m.ANNI_NORMALE[1]}"),
+                kpi(t("Italia"), fmt(scheda["italia"]), u),
+            ])
+            etichetta(t("Ultimi 24 mesi") if ind["base"] != "year" else t("Anni"))
+            st.plotly_chart(figura_linee(scheda["serie"], u, altezza=150, legenda=False), width="stretch",
+                            theme=None, key=f"spark_{ind_id}", config=CONFIG_GRAFICI)
         diff = scheda["diff"]
         if pd.isna(diff):
             confronto, colore = "", ACCENTO

@@ -67,6 +67,33 @@ h1, h2, h3, h4 {{ font-family: 'Space Grotesk', sans-serif !important; letter-sp
 .spectra-etichetta .unita {{ text-transform: none; }}
 [data-testid="stVerticalBlockBorderWrapper"] {{ border-color: rgba(255,255,255,.08) !important; border-radius: 14px; }}
 div[data-testid="stTabs"] button p {{ font-size: 1rem; }}
+/* griglie che si adattano alla larghezza dello schermo */
+.spectra-griglia {{ display: grid; gap: 12px; margin: 4px 0 14px 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }}
+.spectra-griglia.tre {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+@media (max-width: 900px) {{ .spectra-griglia, .spectra-griglia.tre {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  .spectra-griglia.tre > :last-child {{ grid-column: 1 / -1; }} }}
+.spectra-griglia .spectra-kpi {{ min-height: 0; }}
+.spectra-kpi .valore {{ overflow-wrap: anywhere; }}
+/* collegamenti alle pagine come pulsanti grandi, facili da toccare */
+[data-testid="stPageLink"] a {{ display: flex; justify-content: center; padding: 10px 14px; border-radius: 12px;
+  background: rgba(61,220,255,.10); border: 1px solid rgba(61,220,255,.35); }}
+[data-testid="stPageLink"] a:hover {{ background: rgba(61,220,255,.22); }}
+[data-testid="stPageLink"] a p {{ font-weight: 600; font-size: 1rem; }}
+/* titoli e spazi più piccoli sugli schermi stretti */
+.spectra-hero .titolo {{ font-size: clamp(1.7rem, 5vw, 2.5rem); }}
+.spectra-hero.compatto .titolo {{ font-size: clamp(1.4rem, 4.2vw, 1.9rem); }}
+@media (max-width: 640px) {{
+  .block-container {{ padding: 3.2rem .8rem 2rem .8rem; }}
+  .spectra-hero {{ padding: 16px 16px; border-radius: 14px; }}
+  .spectra-hero .sotto {{ font-size: .95rem; }}
+  .spectra-chip {{ font-size: .75rem; margin-top: 6px; }}
+  .spectra-griglia, .spectra-griglia.tre {{ gap: 8px; }}
+  .spectra-kpi {{ padding: 10px 12px; border-radius: 12px; }}
+  .spectra-kpi .valore {{ font-size: 1.25rem; }}
+  .spectra-kpi .etichetta {{ font-size: .66rem; }}
+  .spectra-kpi .nota {{ font-size: .78rem; }}
+  div[data-testid="stTabs"] button p {{ font-size: .9rem; }}
+}}
 </style>
 """
 
@@ -145,6 +172,26 @@ def hero(titolo: str, sottotitolo: str, chips: list[str], icona: str = "", compa
     classe = "spectra-hero compatto" if compatto else "spectra-hero"
     st.markdown(f'<div class="{classe}">{icona_html}<span class="titolo">{titolo}</span>'
                 f'<div class="sotto">{sottotitolo}</div>{chip_html}</div>', unsafe_allow_html=True)
+
+
+def da_telefono() -> bool:
+    """Riconosce telefoni e tablet dal browser, per regolare zoom e altezza delle mappe."""
+    try:
+        agente = st.context.headers.get("user-agent", "")
+    except Exception:  # noqa: BLE001
+        return False
+    return any(k in agente for k in ("Mobi", "Android", "iPhone", "iPad"))
+
+
+# Grafici: niente barra degli strumenti e niente zoom con la rotella o con le dita,
+# così sul telefono la pagina scorre normalmente anche passando sopra la mappa
+CONFIG_GRAFICI = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False}
+
+
+def griglia(riquadri: list[str]) -> None:
+    """Riquadri affiancati che si dispongono da soli: 3 o 4 per riga sul computer, 2 su tablet e telefono."""
+    classe = "spectra-griglia tre" if len(riquadri) == 3 else "spectra-griglia"
+    st.markdown(f'<div class="{classe}">{"".join(riquadri)}</div>', unsafe_allow_html=True)
 
 
 def kpi(etichetta: str, valore: str, nota: str = "") -> str:
@@ -324,7 +371,8 @@ def _strato(confini: dict, nomi: list, valori: pd.Series, palette: str, unita_tx
 
 
 def _layout_scuro(figura: go.Figure, altezza: int) -> None:
-    figura.update_layout(map=VISTA_ITALIA, height=altezza, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO,
+    vista = dict(VISTA_ITALIA, zoom=4.0 if da_telefono() else 4.75)
+    figura.update_layout(map=vista, height=altezza, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO, dragmode=False,
                          font=dict(color=TESTO, size=13), margin=dict(l=0, r=0, t=0, b=0),
                          hoverlabel=dict(bgcolor=SFONDO, font_color=TESTO, bordercolor=ACCENTO))
 
@@ -344,7 +392,7 @@ def figura_statica(confini: dict, valori: pd.Series, palette: str, unita_txt: st
     figura = go.Figure(data=[_strato(confini, nomi, valori.reindex(nomi), palette, unita_txt, limiti, len=0.75)])
     if mare:
         figura.add_trace(_terraferma())
-    _layout_scuro(figura, 560)
+    _layout_scuro(figura, 480 if da_telefono() else 620)
     return figura
 
 
@@ -358,8 +406,8 @@ def figura_classifica(valori: pd.Series, palette: str, limiti: list[float], quan
         hovertemplate="%{y}: %{x:,.2f}<extra></extra>", cliponaxis=False))
     basso, alto = min(0.0, float(ordinati.min())), max(0.0, float(ordinati.max()))
     margine = (alto - basso) * 0.28 or 1.0  # spazio per le etichette, anche con valori negativi
-    figura.update_layout(height=470, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO, font=dict(color=TESTO, size=12),
-                         margin=dict(l=10, r=20, t=10, b=10),
+    figura.update_layout(height=34 * len(ordinati) + 30, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO,
+                         font=dict(color=TESTO, size=12), margin=dict(l=10, r=20, t=10, b=10), dragmode=False,
                          xaxis=dict(visible=False, range=[basso - (margine if basso < 0 else 0), alto + (margine if alto > 0 else 0)]),
                          yaxis=dict(tickfont=dict(color=TESTO), automargin=True))
     return figura
@@ -410,7 +458,7 @@ def figura_animata(confini: dict, fotogrammi: pd.DataFrame, palette: str, unita_
         for e, d in zip(etichette, giorni)
     ]
     avvia, pausa = ("▶ Play", "⏸ Pause") if lingua() == "en" else ("▶ Avvia", "⏸ Pausa")
-    _layout_scuro(figura, 880)
+    _layout_scuro(figura, 700 if da_telefono() else 880)
     figura.update_layout(
         showlegend=False, annotations=titolo(etichette[0]), margin=dict(l=70, r=10, t=10, b=120),
         updatemenus=[dict(
@@ -448,6 +496,7 @@ def figura_linee(serie: pd.DataFrame, unita_txt: str, altezza: int = 460, legend
                                     hovertemplate=f"<b>{nome}</b><br>%{{x|%m/%Y}}: %{{y:,.2f}} {unita_txt}<extra></extra>"))
     figura.update_layout(height=altezza, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO, font=dict(color=TESTO),
                          margin=dict(l=10 if legenda else 34, r=10, t=40 if legenda else 10, b=10), hovermode="x unified",
+                         dragmode=False,
                          showlegend=legenda, legend=dict(orientation="h", y=1.12, font=dict(color=TESTO)),
                          yaxis=dict(title=unita_txt if legenda else None, gridcolor=GRIGLIA, zeroline=False),
                          xaxis=dict(gridcolor=GRIGLIA, tickformat="%m/%Y"))
@@ -488,13 +537,14 @@ def _numeri_chiave(ind_id: str, ind: dict, livello: str) -> None:
     else:
         diff = media_ora - norm_media
     alta, bassa = ora.idxmax(), ora.idxmin()
-    colonne = st.columns(4)
-    colonne[0].markdown(kpi(f"{t('Media delle aree')} · {quando}", fmt(media_ora), u), unsafe_allow_html=True)
-    colonne[1].markdown(kpi(t("Rispetto al normale"), variazione_html(diff, ind["anomalia"], u),
-                            t("media 2019–2023 dello stesso mese") if not math.isnan(norm_media)
-                            else t("nessun dato del periodo di riferimento")), unsafe_allow_html=True)
-    colonne[2].markdown(kpi(t("Valore più alto"), alta, f"{fmt(ora[alta])} {u}"), unsafe_allow_html=True)
-    colonne[3].markdown(kpi(t("Valore più basso"), bassa, f"{fmt(ora[bassa])} {u}"), unsafe_allow_html=True)
+    griglia([
+        kpi(f"{t('Media delle aree')} · {quando}", fmt(media_ora), u),
+        kpi(t("Rispetto al normale"), variazione_html(diff, ind["anomalia"], u),
+            t("media 2019–2023 dello stesso mese") if not math.isnan(norm_media)
+            else t("nessun dato del periodo di riferimento")),
+        kpi(t("Valore più alto"), alta, f"{fmt(ora[alta])} {u}"),
+        kpi(t("Valore più basso"), bassa, f"{fmt(ora[bassa])} {u}"),
+    ])
 
 
 def _scegli_periodo_animazione(ind_id: str, passo: str, chiave: str):
@@ -545,10 +595,15 @@ def pagina_modulo(modulo: dict) -> None:
     if storie:
         with pannello:
             etichetta(t("📖 Storie da esplorare · un clic e la mappa va al punto giusto"))
-            colonne = st.columns(4)
-            for i, storia in enumerate(storie):
-                colonne[i % 4].button(testo_storia(storia, "titolo"), key=f"btn_{mod_id}_{storia['titolo']}",
-                                      use_container_width=True, on_click=applica_storia, args=(mod_id, storia))
+            titoli = {storia["titolo"]: storia for storia in storie}
+
+            def _scegli_storia():
+                scelta = st.session_state.get(f"pill_{mod_id}")
+                if scelta:
+                    applica_storia(mod_id, titoli[scelta])
+
+            st.pills("Storie", list(titoli), key=f"pill_{mod_id}", label_visibility="collapsed",
+                     format_func=lambda x: "📖 " + testo_storia(titoli[x], "titolo"), on_change=_scegli_storia)
             attiva = st.session_state.get(f"storia_{mod_id}")
             storia = next((x for x in storie if x["titolo"] == attiva and x["indicatore"] == ind_id), None)
             if storia:
@@ -566,12 +621,13 @@ def pagina_modulo(modulo: dict) -> None:
     with scheda_mappa:
         st.session_state.setdefault(f"anno_{chiave}", a1)
         st.session_state.setdefault(f"st_{chiave}", "Tutto l'anno")
-        c1, c2, c3, c4, c5 = st.columns([1.1, 0.7, 1.1, 1.9, 0.7], vertical_alignment="bottom")
+        c1, c2, c3 = st.columns([1, 1, 1.2], vertical_alignment="bottom")
         livello = c1.segmented_control(t("Suddivisione"), livelli, default=livelli[0], key=f"liv_{chiave}",
                                        format_func=fmt_livello) or livelli[0]
         anno = c2.selectbox(t("Anno"), list(range(a1, a0 - 1, -1)), key=f"anno_{chiave}")
         stagione = "Tutto l'anno" if annuale else c3.selectbox(t("Periodo"), list(m.STAGIONI), key=f"st_{chiave}",
                                                                 format_func=fmt_stagione)
+        c4, c5 = st.columns([3, 1], vertical_alignment="bottom")
         vista = c4.segmented_control(t("Mostra"), ["Valori", "Differenza dal normale"], default="Valori",
                                      key=f"vista_{chiave}", format_func=t) or "Valori"
         with c5.popover(t("🎨 Colori"), use_container_width=True):
@@ -602,19 +658,20 @@ def pagina_modulo(modulo: dict) -> None:
                 unita_vista = f"{unita_vista} {t('sul normale')}"
                 limiti = m.soglie_simmetriche(valori, classi)
                 titolo_classifica = t("I più sopra il normale")
-            col_mappa, col_classifica = st.columns([3, 2])
             confini = m.carica_confini(livello)
-            with col_mappa:
-                st.plotly_chart(figura_statica(confini, valori, palette, unita_vista, limiti, mare=livello == "Mari"),
-                                width="stretch", theme=None)
+            st.plotly_chart(figura_statica(confini, valori, palette, unita_vista, limiti, mare=livello == "Mari"),
+                            width="stretch", theme=None, config=CONFIG_GRAFICI)
+            col_classifica, col_dati = st.columns([3, 1])
             with col_classifica:
                 etichetta(titolo_classifica, unita_vista)
-                st.plotly_chart(figura_classifica(valori, palette, limiti), width="stretch", theme=None)
+                st.plotly_chart(figura_classifica(valori, palette, limiti), width="stretch", theme=None,
+                                config=CONFIG_GRAFICI)
+            with col_dati:
                 st.download_button(t("⬇️ Scarica i dati (CSV)"),
                                    valori.dropna().sort_values(ascending=False).round(4).rename("valore")
                                    .to_csv(index_label="nome").encode("utf-8"),
                                    file_name=f"spectra_{ind_id}_{livello.lower()}_{anno}.csv", mime="text/csv",
-                                   key=f"csv_{chiave}")
+                                   key=f"csv_{chiave}", use_container_width=True)
             periodo = str(anno) if stagione == "Tutto l'anno" else f"{fmt_stagione(stagione).split(' (')[0].lower()} {anno}"
             somma = f" ({t('somma dei mesi')})" if ind["modo"] == "somma" and not annuale and vista == "Valori" else ""
             nota_normale = f" {t('Normale = media dello stesso periodo negli anni')} {ANNI_NORMALE[0]}–{ANNI_NORMALE[1]}." \
@@ -664,7 +721,7 @@ def pagina_modulo(modulo: dict) -> None:
                     limiti_anim = m.soglie_colori(fotogrammi["valore"], st.session_state.get(f"met_{chiave}", "Quantili"),
                                                   st.session_state.get(f"cl_{chiave}", 6))
                     st.plotly_chart(figura_animata(m.carica_confini(livello_a), fotogrammi, ind["palette"], u, limiti_anim,
-                                                   m.PASSI[passo][2], mare=livello_a == "Mari"), width="stretch", theme=None)
+                                                   m.PASSI[passo][2], mare=livello_a == "Mari"), width="stretch", theme=None, config=CONFIG_GRAFICI)
                     animazione_corrente = dict(confini=m.carica_confini(livello_a), fotogrammi=fotogrammi,
                                                limiti=limiti_anim, durata=m.PASSI[passo][2], livello=livello_a)
 
@@ -675,10 +732,10 @@ def pagina_modulo(modulo: dict) -> None:
         if not tutti_comuni:
             st.caption("⚠️ " + MESSAGGIO_COMUNI)
         opzioni = [f"★ {k}" for k in preimpostati] + list(tutti_comuni)
-        c1, c2, c3 = st.columns([3, 1, 1])
-        scelti = c1.multiselect(t("Cerca un comune o scegli un luogo ★"), opzioni,
+        scelti = st.multiselect(t("Cerca un comune o scegli un luogo ★"), opzioni,
                                 default=[f"★ {k}" for k in list(preimpostati)[:2]], key=f"luo_{chiave}",
                                 placeholder=t("Scrivi il nome di un comune…"))
+        c2, c3 = st.columns(2)
         raggio = c2.slider(t("Raggio per i comuni (km)"), 2, 30, 10, key=f"rag_{chiave}")
         anni_l = c3.slider(t("Anni"), a0, a1, (max(a0, a1 - 3), a1), key=f"anniluo_{chiave}")
         if not scelti:
@@ -707,13 +764,10 @@ def pagina_modulo(modulo: dict) -> None:
                 if not d0.empty:
                     alto, basso = d0.loc[d0["valore"].idxmax()], d0.loc[d0["valore"].idxmin()]
                     quando = (lambda x: str(x.year)) if annuale else mese
-                    k = st.columns(3)
-                    k[0].markdown(kpi(f"{t('Media')} · {principale}", fmt(d0["valore"].mean()), u), unsafe_allow_html=True)
-                    k[1].markdown(kpi(t("Il più alto"), quando(alto["inizio"]), f"{fmt(alto['valore'])} {u}"),
-                                  unsafe_allow_html=True)
-                    k[2].markdown(kpi(t("Il più basso"), quando(basso["inizio"]), f"{fmt(basso['valore'])} {u}"),
-                                  unsafe_allow_html=True)
-                st.plotly_chart(figura_linee(serie, u), width="stretch", theme=None)
+                    griglia([kpi(f"{t('Media')} · {principale}", fmt(d0["valore"].mean()), u),
+                             kpi(t("Il più alto"), quando(alto["inizio"]), f"{fmt(alto['valore'])} {u}"),
+                             kpi(t("Il più basso"), quando(basso["inizio"]), f"{fmt(basso['valore'])} {u}")])
+                st.plotly_chart(figura_linee(serie, u), width="stretch", theme=None, config=CONFIG_GRAFICI)
                 st.caption(f"{t('Ogni valore è la media su un cerchio intorno al luogo.')} {t('Fonte')}: {ind['fonte']}.")
                 with st.expander(t("Tabella dei dati")):
                     tabella = serie.pivot_table(index="inizio", columns="nome", values="valore").round(3)
@@ -725,7 +779,7 @@ def pagina_modulo(modulo: dict) -> None:
     # ------------------------------------------------------------- condividi
     with scheda_condividi:
         st.markdown(t("Scarica questa mappa come immagine o animazione, con titolo, legenda e fonte, pronta per i social."))
-        formato = st.radio(t("Formato"), list(esporta.FORMATI), horizontal=True, key=f"fmt_{chiave}")
+        formato = st.selectbox(t("Formato"), list(esporta.FORMATI), key=f"fmt_{chiave}")
         c1, c2 = st.columns(2)
         with c1.container(border=True):
             if mappa_corrente is None:
