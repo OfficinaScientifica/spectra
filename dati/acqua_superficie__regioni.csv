@@ -1,0 +1,2381 @@
+nome,inizio,valore
+Abruzzo,2017-01-01,3.9973
+Basilicata,2017-01-01,1.0233
+Calabria,2017-01-01,4.7766
+Campania,2017-01-01,3.833
+Emilia-Romagna,2017-01-01,7.8962
+Friuli-Venezia Giulia,2017-01-01,14.796
+Lazio,2017-01-01,5.3265
+Liguria,2017-01-01,13.329
+Lombardia,2017-01-01,9.6259
+Marche,2017-01-01,6.0088
+Molise,2017-01-01,3.0151
+Piemonte,2017-01-01,7.2208
+Puglia,2017-01-01,0.89698
+Sardegna,2017-01-01,2.575
+Sicilia,2017-01-01,1.9051
+Toscana,2017-01-01,5.8507
+Trentino-Alto Adige/Südtirol,2017-01-01,13.995
+Umbria,2017-01-01,6.3704
+Valle d'Aosta/Vallée d'Aoste,2017-01-01,14.686
+Veneto,2017-01-01,9.9839
+Abruzzo,2017-02-01,1.0125
+Basilicata,2017-02-01,0.72159
+Calabria,2017-02-01,1.3994
+Campania,2017-02-01,1.3837
+Emilia-Romagna,2017-02-01,1.4951
+Friuli-Venezia Giulia,2017-02-01,5.7321
+Lazio,2017-02-01,1.9562
+Liguria,2017-02-01,2.2855
+Lombardia,2017-02-01,5.5139
+Marche,2017-02-01,2.1212
+Molise,2017-02-01,0.87176
+Piemonte,2017-02-01,2.1471
+Puglia,2017-02-01,1.7299
+Sardegna,2017-02-01,2.2017
+Sicilia,2017-02-01,1.7423
+Toscana,2017-02-01,2.2141
+Trentino-Alto Adige/Südtirol,2017-02-01,4.0059
+Umbria,2017-02-01,0.60995
+Valle d'Aosta/Vallée d'Aoste,2017-02-01,3.404
+Veneto,2017-02-01,14.658
+Abruzzo,2017-03-01,0.59161
+Basilicata,2017-03-01,0.61894
+Calabria,2017-03-01,1.2707
+Campania,2017-03-01,0.94968
+Emilia-Romagna,2017-03-01,1.9958
+Friuli-Venezia Giulia,2017-03-01,3.1703
+Lazio,2017-03-01,2.3441
+Liguria,2017-03-01,1.0584
+Lombardia,2017-03-01,3.7516
+Marche,2017-03-01,0.82458
+Molise,2017-03-01,0.65388
+Piemonte,2017-03-01,1.5269
+Puglia,2017-03-01,2.0526
+Sardegna,2017-03-01,1.9699
+Sicilia,2017-03-01,1.341
+Toscana,2017-03-01,1.2273
+Trentino-Alto Adige/Südtirol,2017-03-01,1.0101
+Umbria,2017-03-01,2.0519
+Valle d'Aosta/Vallée d'Aoste,2017-03-01,1.0431
+Veneto,2017-03-01,6.0492
+Abruzzo,2017-04-01,0.51674
+Basilicata,2017-04-01,0.4808
+Calabria,2017-04-01,1.2013
+Campania,2017-04-01,0.84797
+Emilia-Romagna,2017-04-01,1.9419
+Friuli-Venezia Giulia,2017-04-01,3.4409
+Lazio,2017-04-01,2.1183
+Liguria,2017-04-01,1.157
+Lombardia,2017-04-01,5.6603
+Marche,2017-04-01,0.63369
+Molise,2017-04-01,0.56479
+Piemonte,2017-04-01,2.0138
+Puglia,2017-04-01,1.8134
+Sardegna,2017-04-01,1.9535
+Sicilia,2017-04-01,1.3472
+Toscana,2017-04-01,1.3829
+Trentino-Alto Adige/Südtirol,2017-04-01,0.74436
+Umbria,2017-04-01,1.8358
+Valle d'Aosta/Vallée d'Aoste,2017-04-01,0.43853
+Veneto,2017-04-01,10.077
+Abruzzo,2017-05-01,0.43916
+Basilicata,2017-05-01,0.51129
+Calabria,2017-05-01,1.2858
+Campania,2017-05-01,0.95083
+Emilia-Romagna,2017-05-01,1.9625
+Friuli-Venezia Giulia,2017-05-01,7.3297
+Lazio,2017-05-01,2.0118
+Liguria,2017-05-01,0.91801
+Lombardia,2017-05-01,4.8106
+Marche,2017-05-01,0.5115
+Molise,2017-05-01,0.5127
+Piemonte,2017-05-01,5.1856
+Puglia,2017-05-01,1.9042
+Sardegna,2017-05-01,1.9837
+Sicilia,2017-05-01,1.2349
+Toscana,2017-05-01,1.7289
+Trentino-Alto Adige/Südtirol,2017-05-01,0.77612
+Umbria,2017-05-01,1.8495
+Valle d'Aosta/Vallée d'Aoste,2017-05-01,0.60196
+Veneto,2017-05-01,11.095
+Abruzzo,2017-06-01,0.47325
+Basilicata,2017-06-01,0.45898
+Calabria,2017-06-01,1.1155
+Campania,2017-06-01,0.9046
+Emilia-Romagna,2017-06-01,1.7896
+Friuli-Venezia Giulia,2017-06-01,2.6072
+Lazio,2017-06-01,2.0446
+Liguria,2017-06-01,1.1761
+Lombardia,2017-06-01,4.1062
+Marche,2017-06-01,0.50239
+Molise,2017-06-01,0.40028
+Piemonte,2017-06-01,1.2182
+Puglia,2017-06-01,1.9531
+Sardegna,2017-06-01,1.9061
+Sicilia,2017-06-01,1.2442
+Toscana,2017-06-01,1.015
+Trentino-Alto Adige/Südtirol,2017-06-01,0.70023
+Umbria,2017-06-01,1.8867
+Valle d'Aosta/Vallée d'Aoste,2017-06-01,0.58078
+Veneto,2017-06-01,5.9373
+Abruzzo,2017-07-01,0.39785
+Basilicata,2017-07-01,0.41089
+Calabria,2017-07-01,1.0908
+Campania,2017-07-01,0.89653
+Emilia-Romagna,2017-07-01,1.5654
+Friuli-Venezia Giulia,2017-07-01,2.7151
+Lazio,2017-07-01,1.9024
+Liguria,2017-07-01,0.88011
+Lombardia,2017-07-01,3.2485
+Marche,2017-07-01,0.46588
+Molise,2017-07-01,0.42767
+Piemonte,2017-07-01,1.0136
+Puglia,2017-07-01,1.808
+Sardegna,2017-07-01,1.8511
+Sicilia,2017-07-01,1.2572
+Toscana,2017-07-01,0.97838
+Trentino-Alto Adige/Südtirol,2017-07-01,0.73699
+Umbria,2017-07-01,1.7309
+Valle d'Aosta/Vallée d'Aoste,2017-07-01,0.61732
+Veneto,2017-07-01,5.9488
+Abruzzo,2017-08-01,0.39138
+Basilicata,2017-08-01,0.36411
+Calabria,2017-08-01,1.1076
+Campania,2017-08-01,0.76619
+Emilia-Romagna,2017-08-01,1.6917
+Friuli-Venezia Giulia,2017-08-01,2.4408
+Lazio,2017-08-01,1.9115
+Liguria,2017-08-01,0.88258
+Lombardia,2017-08-01,3.4212
+Marche,2017-08-01,0.46495
+Molise,2017-08-01,0.42769
+Piemonte,2017-08-01,0.98229
+Puglia,2017-08-01,1.7915
+Sardegna,2017-08-01,1.8505
+Sicilia,2017-08-01,1.2762
+Toscana,2017-08-01,0.98231
+Trentino-Alto Adige/Südtirol,2017-08-01,0.89142
+Umbria,2017-08-01,1.714
+Valle d'Aosta/Vallée d'Aoste,2017-08-01,0.865
+Veneto,2017-08-01,5.4372
+Abruzzo,2017-09-01,0.45266
+Basilicata,2017-09-01,0.37488
+Calabria,2017-09-01,1.0898
+Campania,2017-09-01,0.86402
+Emilia-Romagna,2017-09-01,2.7802
+Friuli-Venezia Giulia,2017-09-01,3.8431
+Lazio,2017-09-01,2.01
+Liguria,2017-09-01,1.2958
+Lombardia,2017-09-01,3.9918
+Marche,2017-09-01,0.67602
+Molise,2017-09-01,0.55508
+Piemonte,2017-09-01,1.1178
+Puglia,2017-09-01,1.8183
+Sardegna,2017-09-01,1.8663
+Sicilia,2017-09-01,1.3234
+Toscana,2017-09-01,1.1668
+Trentino-Alto Adige/Südtirol,2017-09-01,0.86234
+Umbria,2017-09-01,1.8271
+Valle d'Aosta/Vallée d'Aoste,2017-09-01,1.1433
+Veneto,2017-09-01,6.1746
+Abruzzo,2017-10-01,0.60947
+Basilicata,2017-10-01,0.37748
+Calabria,2017-10-01,1.0992
+Campania,2017-10-01,0.86234
+Emilia-Romagna,2017-10-01,2.6072
+Friuli-Venezia Giulia,2017-10-01,4.7897
+Lazio,2017-10-01,1.949
+Liguria,2017-10-01,1.0532
+Lombardia,2017-10-01,5.1166
+Marche,2017-10-01,1.2261
+Molise,2017-10-01,0.63846
+Piemonte,2017-10-01,2.3318
+Puglia,2017-10-01,1.8678
+Sardegna,2017-10-01,1.8713
+Sicilia,2017-10-01,1.4905
+Toscana,2017-10-01,1.0608
+Trentino-Alto Adige/Südtirol,2017-10-01,4.8515
+Umbria,2017-10-01,1.8004
+Valle d'Aosta/Vallée d'Aoste,2017-10-01,5.7704
+Veneto,2017-10-01,7.0762
+Abruzzo,2017-11-01,2.4559
+Basilicata,2017-11-01,0.66798
+Calabria,2017-11-01,1.4271
+Campania,2017-11-01,1.4262
+Emilia-Romagna,2017-11-01,6.4499
+Friuli-Venezia Giulia,2017-11-01,10.432
+Lazio,2017-11-01,3.3182
+Liguria,2017-11-01,6.7882
+Lombardia,2017-11-01,8.5761
+Marche,2017-11-01,4.9557
+Molise,2017-11-01,1.0485
+Piemonte,2017-11-01,5.9209
+Puglia,2017-11-01,2.1924
+Sardegna,2017-11-01,2.3427
+Sicilia,2017-11-01,2.2737
+Toscana,2017-11-01,4.1235
+Trentino-Alto Adige/Südtirol,2017-11-01,8.3642
+Umbria,2017-11-01,4.3819
+Valle d'Aosta/Vallée d'Aoste,2017-11-01,12.475
+Veneto,2017-11-01,9.3026
+Abruzzo,2017-12-01,4.2804
+Basilicata,2017-12-01,2.0003
+Calabria,2017-12-01,3.2614
+Campania,2017-12-01,4.9596
+Emilia-Romagna,2017-12-01,9.7433
+Friuli-Venezia Giulia,2017-12-01,9.8269
+Lazio,2017-12-01,5.4181
+Liguria,2017-12-01,13.331
+Lombardia,2017-12-01,10.998
+Marche,2017-12-01,6.3367
+Molise,2017-12-01,2.9498
+Piemonte,2017-12-01,4.1972
+Puglia,2017-12-01,2.2545
+Sardegna,2017-12-01,3.0717
+Sicilia,2017-12-01,2.7322
+Toscana,2017-12-01,5.355
+Trentino-Alto Adige/Südtirol,2017-12-01,8.3331
+Umbria,2017-12-01,5.0544
+Valle d'Aosta/Vallée d'Aoste,2017-12-01,3.3729
+Veneto,2017-12-01,13.579
+Abruzzo,2018-01-01,3.5003
+Basilicata,2018-01-01,1.406
+Calabria,2018-01-01,2.5327
+Campania,2018-01-01,3.7216
+Emilia-Romagna,2018-01-01,7.9043
+Friuli-Venezia Giulia,2018-01-01,9.8429
+Lazio,2018-01-01,5.2565
+Liguria,2018-01-01,13.237
+Lombardia,2018-01-01,8.9738
+Marche,2018-01-01,5.6493
+Molise,2018-01-01,2.1519
+Piemonte,2018-01-01,4.857
+Puglia,2018-01-01,2.1045
+Sardegna,2018-01-01,2.5851
+Sicilia,2018-01-01,2.2377
+Toscana,2018-01-01,5.2667
+Trentino-Alto Adige/Südtirol,2018-01-01,5.7204
+Umbria,2018-01-01,4.8207
+Valle d'Aosta/Vallée d'Aoste,2018-01-01,8.638
+Veneto,2018-01-01,9.7169
+Abruzzo,2018-02-01,1.0853
+Basilicata,2018-02-01,0.74308
+Calabria,2018-02-01,1.5425
+Campania,2018-02-01,1.6539
+Emilia-Romagna,2018-02-01,3.6519
+Friuli-Venezia Giulia,2018-02-01,6.6117
+Lazio,2018-02-01,2.5926
+Liguria,2018-02-01,4.4712
+Lombardia,2018-02-01,5.8964
+Marche,2018-02-01,2.6416
+Molise,2018-02-01,0.6465
+Piemonte,2018-02-01,2.9837
+Puglia,2018-02-01,1.8052
+Sardegna,2018-02-01,2.1387
+Sicilia,2018-02-01,1.8937
+Toscana,2018-02-01,2.2313
+Trentino-Alto Adige/Südtirol,2018-02-01,2.995
+Umbria,2018-02-01,2.7086
+Valle d'Aosta/Vallée d'Aoste,2018-02-01,6.3074
+Veneto,2018-02-01,16.471
+Abruzzo,2018-03-01,0.89695
+Basilicata,2018-03-01,0.66607
+Calabria,2018-03-01,1.1818
+Campania,2018-03-01,1.4054
+Emilia-Romagna,2018-03-01,3.195
+Friuli-Venezia Giulia,2018-03-01,4.4765
+Lazio,2018-03-01,2.4257
+Liguria,2018-03-01,1.2828
+Lombardia,2018-03-01,4.2794
+Marche,2018-03-01,2.4186
+Molise,2018-03-01,0.78436
+Piemonte,2018-03-01,1.6706
+Puglia,2018-03-01,1.9527
+Sardegna,2018-03-01,3.0194
+Sicilia,2018-03-01,1.3075
+Toscana,2018-03-01,1.4826
+Trentino-Alto Adige/Südtirol,2018-03-01,1.9202
+Umbria,2018-03-01,0.8672
+Valle d'Aosta/Vallée d'Aoste,2018-03-01,1.0949
+Veneto,2018-03-01,14.38
+Abruzzo,2018-04-01,0.58003
+Basilicata,2018-04-01,0.55336
+Calabria,2018-04-01,1.214
+Campania,2018-04-01,0.90691
+Emilia-Romagna,2018-04-01,1.9731
+Friuli-Venezia Giulia,2018-04-01,2.9975
+Lazio,2018-04-01,2.0006
+Liguria,2018-04-01,1.0575
+Lombardia,2018-04-01,4.1016
+Marche,2018-04-01,0.6203
+Molise,2018-04-01,0.50637
+Piemonte,2018-04-01,2.7932
+Puglia,2018-04-01,1.7843
+Sardegna,2018-04-01,1.9431
+Sicilia,2018-04-01,1.2345
+Toscana,2018-04-01,1.159
+Trentino-Alto Adige/Südtirol,2018-04-01,0.61976
+Umbria,2018-04-01,1.8869
+Valle d'Aosta/Vallée d'Aoste,2018-04-01,0.2972
+Veneto,2018-04-01,5.8182
+Abruzzo,2018-05-01,0.51767
+Basilicata,2018-05-01,0.63176
+Calabria,2018-05-01,1.1509
+Campania,2018-05-01,1.5525
+Emilia-Romagna,2018-05-01,3.1568
+Friuli-Venezia Giulia,2018-05-01,3.0206
+Lazio,2018-05-01,2.1085
+Liguria,2018-05-01,1.8142
+Lombardia,2018-05-01,9.1355
+Marche,2018-05-01,0.5862
+Molise,2018-05-01,0.55123
+Piemonte,2018-05-01,5.0248
+Puglia,2018-05-01,1.7583
+Sardegna,2018-05-01,2.3812
+Sicilia,2018-05-01,1.3588
+Toscana,2018-05-01,1.2822
+Trentino-Alto Adige/Südtirol,2018-05-01,0.24067
+Umbria,2018-05-01,1.923
+Valle d'Aosta/Vallée d'Aoste,2018-05-01,0.49529
+Veneto,2018-05-01,11.029
+Abruzzo,2018-06-01,0.4464
+Basilicata,2018-06-01,0.47217
+Calabria,2018-06-01,1.2558
+Campania,2018-06-01,0.79527
+Emilia-Romagna,2018-06-01,1.7637
+Friuli-Venezia Giulia,2018-06-01,2.9353
+Lazio,2018-06-01,1.9762
+Liguria,2018-06-01,0.95804
+Lombardia,2018-06-01,4.3039
+Marche,2018-06-01,0.54701
+Molise,2018-06-01,0.49092
+Piemonte,2018-06-01,2.2531
+Puglia,2018-06-01,1.8217
+Sardegna,2018-06-01,2.0617
+Sicilia,2018-06-01,1.239
+Toscana,2018-06-01,1.0993
+Trentino-Alto Adige/Südtirol,2018-06-01,0.75273
+Umbria,2018-06-01,1.8174
+Valle d'Aosta/Vallée d'Aoste,2018-06-01,0.43935
+Veneto,2018-06-01,7.9793
+Abruzzo,2018-07-01,0.42099
+Basilicata,2018-07-01,0.4919
+Calabria,2018-07-01,1.1331
+Campania,2018-07-01,0.78764
+Emilia-Romagna,2018-07-01,1.6671
+Friuli-Venezia Giulia,2018-07-01,2.7367
+Lazio,2018-07-01,1.9241
+Liguria,2018-07-01,0.89651
+Lombardia,2018-07-01,3.4497
+Marche,2018-07-01,0.49304
+Molise,2018-07-01,0.46185
+Piemonte,2018-07-01,1.1742
+Puglia,2018-07-01,1.8354
+Sardegna,2018-07-01,1.9724
+Sicilia,2018-07-01,1.2593
+Toscana,2018-07-01,1.0312
+Trentino-Alto Adige/Südtirol,2018-07-01,0.79697
+Umbria,2018-07-01,1.7653
+Valle d'Aosta/Vallée d'Aoste,2018-07-01,0.55287
+Veneto,2018-07-01,6.0941
+Abruzzo,2018-08-01,0.41011
+Basilicata,2018-08-01,0.49035
+Calabria,2018-08-01,1.2574
+Campania,2018-08-01,0.8084
+Emilia-Romagna,2018-08-01,1.8316
+Friuli-Venezia Giulia,2018-08-01,2.4391
+Lazio,2018-08-01,1.9539
+Liguria,2018-08-01,0.93296
+Lombardia,2018-08-01,3.4576
+Marche,2018-08-01,0.49608
+Molise,2018-08-01,0.45905
+Piemonte,2018-08-01,1.0245
+Puglia,2018-08-01,1.8648
+Sardegna,2018-08-01,1.9752
+Sicilia,2018-08-01,1.2887
+Toscana,2018-08-01,1.018
+Trentino-Alto Adige/Südtirol,2018-08-01,0.71984
+Umbria,2018-08-01,1.7559
+Valle d'Aosta/Vallée d'Aoste,2018-08-01,0.97064
+Veneto,2018-08-01,5.5475
+Abruzzo,2018-09-01,0.43884
+Basilicata,2018-09-01,0.48883
+Calabria,2018-09-01,1.1525
+Campania,2018-09-01,0.84454
+Emilia-Romagna,2018-09-01,2.1966
+Friuli-Venezia Giulia,2018-09-01,2.7357
+Lazio,2018-09-01,1.9402
+Liguria,2018-09-01,0.89231
+Lombardia,2018-09-01,3.5254
+Marche,2018-09-01,0.64436
+Molise,2018-09-01,0.54718
+Piemonte,2018-09-01,1.1716
+Puglia,2018-09-01,1.8304
+Sardegna,2018-09-01,1.9599
+Sicilia,2018-09-01,1.3481
+Toscana,2018-09-01,1.0198
+Trentino-Alto Adige/Südtirol,2018-09-01,0.95005
+Umbria,2018-09-01,1.7437
+Valle d'Aosta/Vallée d'Aoste,2018-09-01,1.7202
+Veneto,2018-09-01,5.8156
+Abruzzo,2018-10-01,0.68054
+Basilicata,2018-10-01,0.75873
+Calabria,2018-10-01,1.3347
+Campania,2018-10-01,1.0596
+Emilia-Romagna,2018-10-01,4.1584
+Friuli-Venezia Giulia,2018-10-01,3.9804
+Lazio,2018-10-01,2.051
+Liguria,2018-10-01,1.0091
+Lombardia,2018-10-01,4.5998
+Marche,2018-10-01,2.0657
+Molise,2018-10-01,0.8444
+Piemonte,2018-10-01,2.387
+Puglia,2018-10-01,2.0133
+Sardegna,2018-10-01,2.0408
+Sicilia,2018-10-01,1.7007
+Toscana,2018-10-01,1.227
+Trentino-Alto Adige/Südtirol,2018-10-01,3.3725
+Umbria,2018-10-01,1.8753
+Valle d'Aosta/Vallée d'Aoste,2018-10-01,3.8905
+Veneto,2018-10-01,7.7663
+Abruzzo,2018-11-01,2.364
+Basilicata,2018-11-01,0.94039
+Calabria,2018-11-01,1.893
+Campania,2018-11-01,2.1321
+Emilia-Romagna,2018-11-01,7.25
+Friuli-Venezia Giulia,2018-11-01,12.853
+Lazio,2018-11-01,3.3623
+Liguria,2018-11-01,8.65
+Lombardia,2018-11-01,9.092
+Marche,2018-11-01,5.6419
+Molise,2018-11-01,1.3478
+Piemonte,2018-11-01,6.1488
+Puglia,2018-11-01,2.2737
+Sardegna,2018-11-01,3.46
+Sicilia,2018-11-01,1.9597
+Toscana,2018-11-01,2.8728
+Trentino-Alto Adige/Südtirol,2018-11-01,14.14
+Umbria,2018-11-01,3.5826
+Valle d'Aosta/Vallée d'Aoste,2018-11-01,10.897
+Veneto,2018-11-01,15.714
+Abruzzo,2018-12-01,4.6161
+Basilicata,2018-12-01,2.4892
+Calabria,2018-12-01,3.3365
+Campania,2018-12-01,4.5123
+Emilia-Romagna,2018-12-01,8.1131
+Friuli-Venezia Giulia,2018-12-01,15.017
+Lazio,2018-12-01,5.1345
+Liguria,2018-12-01,13.638
+Lombardia,2018-12-01,12.043
+Marche,2018-12-01,6.4097
+Molise,2018-12-01,2.9401
+Piemonte,2018-12-01,7.8855
+Puglia,2018-12-01,2.4362
+Sardegna,2018-12-01,2.9593
+Sicilia,2018-12-01,2.5839
+Toscana,2018-12-01,5.4874
+Trentino-Alto Adige/Südtirol,2018-12-01,12.941
+Umbria,2018-12-01,6.1139
+Valle d'Aosta/Vallée d'Aoste,2018-12-01,11.548
+Veneto,2018-12-01,12.339
+Abruzzo,2019-01-01,3.1498
+Basilicata,2019-01-01,1.9774
+Calabria,2019-01-01,2.927
+Campania,2019-01-01,3.2479
+Emilia-Romagna,2019-01-01,7.6299
+Friuli-Venezia Giulia,2019-01-01,12.189
+Lazio,2019-01-01,4.6206
+Liguria,2019-01-01,13.579
+Lombardia,2019-01-01,11.124
+Marche,2019-01-01,4.8471
+Molise,2019-01-01,2.4272
+Piemonte,2019-01-01,8.3795
+Puglia,2019-01-01,2.3037
+Sardegna,2019-01-01,2.7522
+Sicilia,2019-01-01,2.5184
+Toscana,2019-01-01,4.9954
+Trentino-Alto Adige/Südtirol,2019-01-01,11.351
+Umbria,2019-01-01,4.979
+Valle d'Aosta/Vallée d'Aoste,2019-01-01,13.754
+Veneto,2019-01-01,11.324
+Abruzzo,2019-02-01,1.2665
+Basilicata,2019-02-01,0.74439
+Calabria,2019-02-01,1.4348
+Campania,2019-02-01,1.6275
+Emilia-Romagna,2019-02-01,3.0143
+Friuli-Venezia Giulia,2019-02-01,4.7092
+Lazio,2019-02-01,2.5309
+Liguria,2019-02-01,3.7149
+Lombardia,2019-02-01,5.0797
+Marche,2019-02-01,1.961
+Molise,2019-02-01,0.94225
+Piemonte,2019-02-01,2.5846
+Puglia,2019-02-01,1.8819
+Sardegna,2019-02-01,2.1037
+Sicilia,2019-02-01,1.6331
+Toscana,2019-02-01,1.9136
+Trentino-Alto Adige/Südtirol,2019-02-01,2.1605
+Umbria,2019-02-01,2.5334
+Valle d'Aosta/Vallée d'Aoste,2019-02-01,2.3986
+Veneto,2019-02-01,6.5312
+Abruzzo,2019-03-01,0.75193
+Basilicata,2019-03-01,0.55065
+Calabria,2019-03-01,1.2422
+Campania,2019-03-01,0.93217
+Emilia-Romagna,2019-03-01,1.8232
+Friuli-Venezia Giulia,2019-03-01,3.2014
+Lazio,2019-03-01,2.0812
+Liguria,2019-03-01,1.0138
+Lombardia,2019-03-01,3.7872
+Marche,2019-03-01,0.65309
+Molise,2019-03-01,0.59671
+Piemonte,2019-03-01,1.3965
+Puglia,2019-03-01,1.816
+Sardegna,2019-03-01,2.002
+Sicilia,2019-03-01,1.3373
+Toscana,2019-03-01,1.1329
+Trentino-Alto Adige/Südtirol,2019-03-01,1.1978
+Umbria,2019-03-01,1.9009
+Valle d'Aosta/Vallée d'Aoste,2019-03-01,1.7197
+Veneto,2019-03-01,6.152
+Abruzzo,2019-04-01,0.4662
+Basilicata,2019-04-01,0.54033
+Calabria,2019-04-01,1.2243
+Campania,2019-04-01,0.88049
+Emilia-Romagna,2019-04-01,2.1489
+Friuli-Venezia Giulia,2019-04-01,2.8961
+Lazio,2019-04-01,2.3493
+Liguria,2019-04-01,1.0406
+Lombardia,2019-04-01,4.4643
+Marche,2019-04-01,0.55767
+Molise,2019-04-01,0.53413
+Piemonte,2019-04-01,2.796
+Puglia,2019-04-01,2.0024
+Sardegna,2019-04-01,2.2346
+Sicilia,2019-04-01,1.3292
+Toscana,2019-04-01,1.4599
+Trentino-Alto Adige/Südtirol,2019-04-01,1.3431
+Umbria,2019-04-01,2.1426
+Valle d'Aosta/Vallée d'Aoste,2019-04-01,0.28345
+Veneto,2019-04-01,7.2518
+Abruzzo,2019-05-01,0.67854
+Basilicata,2019-05-01,0.64953
+Calabria,2019-05-01,1.6216
+Campania,2019-05-01,1.5156
+Emilia-Romagna,2019-05-01,2.6145
+Friuli-Venezia Giulia,2019-05-01,3.1615
+Lazio,2019-05-01,3.3199
+Liguria,2019-05-01,1.4496
+Lombardia,2019-05-01,5.8845
+Marche,2019-05-01,1.2966
+Molise,2019-05-01,0.55808
+Piemonte,2019-05-01,3.194
+Puglia,2019-05-01,3.0033
+Sardegna,2019-05-01,2.77
+Sicilia,2019-05-01,1.4376
+Toscana,2019-05-01,1.8714
+Trentino-Alto Adige/Südtirol,2019-05-01,0.70633
+Umbria,2019-05-01,3.0914
+Valle d'Aosta/Vallée d'Aoste,2019-05-01,0.34077
+Veneto,2019-05-01,12.195
+Abruzzo,2019-06-01,0.41915
+Basilicata,2019-06-01,0.45749
+Calabria,2019-06-01,1.1402
+Campania,2019-06-01,0.77509
+Emilia-Romagna,2019-06-01,1.8119
+Friuli-Venezia Giulia,2019-06-01,2.6364
+Lazio,2019-06-01,1.9003
+Liguria,2019-06-01,0.90126
+Lombardia,2019-06-01,3.9011
+Marche,2019-06-01,0.51536
+Molise,2019-06-01,0.4755
+Piemonte,2019-06-01,2.514
+Puglia,2019-06-01,1.806
+Sardegna,2019-06-01,1.9701
+Sicilia,2019-06-01,1.1872
+Toscana,2019-06-01,1.0393
+Trentino-Alto Adige/Südtirol,2019-06-01,0.64386
+Umbria,2019-06-01,1.7798
+Valle d'Aosta/Vallée d'Aoste,2019-06-01,0.43951
+Veneto,2019-06-01,5.8903
+Abruzzo,2019-07-01,0.4095
+Basilicata,2019-07-01,0.44055
+Calabria,2019-07-01,1.1125
+Campania,2019-07-01,0.76436
+Emilia-Romagna,2019-07-01,1.6534
+Friuli-Venezia Giulia,2019-07-01,2.8457
+Lazio,2019-07-01,1.9296
+Liguria,2019-07-01,0.89554
+Lombardia,2019-07-01,3.4687
+Marche,2019-07-01,0.4813
+Molise,2019-07-01,0.46171
+Piemonte,2019-07-01,1.1335
+Puglia,2019-07-01,1.8039
+Sardegna,2019-07-01,1.9163
+Sicilia,2019-07-01,1.2397
+Toscana,2019-07-01,1.0145
+Trentino-Alto Adige/Südtirol,2019-07-01,0.67312
+Umbria,2019-07-01,1.7511
+Valle d'Aosta/Vallée d'Aoste,2019-07-01,0.66464
+Veneto,2019-07-01,6.1059
+Abruzzo,2019-08-01,0.41844
+Basilicata,2019-08-01,0.40173
+Calabria,2019-08-01,1.1324
+Campania,2019-08-01,0.77943
+Emilia-Romagna,2019-08-01,1.9578
+Friuli-Venezia Giulia,2019-08-01,2.7224
+Lazio,2019-08-01,1.9375
+Liguria,2019-08-01,0.9534
+Lombardia,2019-08-01,3.5733
+Marche,2019-08-01,0.52033
+Molise,2019-08-01,0.48601
+Piemonte,2019-08-01,1.0547
+Puglia,2019-08-01,1.7971
+Sardegna,2019-08-01,1.9102
+Sicilia,2019-08-01,1.2497
+Toscana,2019-08-01,1.1703
+Trentino-Alto Adige/Südtirol,2019-08-01,0.93217
+Umbria,2019-08-01,1.7484
+Valle d'Aosta/Vallée d'Aoste,2019-08-01,0.79691
+Veneto,2019-08-01,6.4878
+Abruzzo,2019-09-01,0.43171
+Basilicata,2019-09-01,0.39312
+Calabria,2019-09-01,1.2121
+Campania,2019-09-01,0.82316
+Emilia-Romagna,2019-09-01,2.096
+Friuli-Venezia Giulia,2019-09-01,2.5504
+Lazio,2019-09-01,1.9391
+Liguria,2019-09-01,0.88276
+Lombardia,2019-09-01,3.5236
+Marche,2019-09-01,0.59823
+Molise,2019-09-01,0.5501
+Piemonte,2019-09-01,1.0619
+Puglia,2019-09-01,1.8839
+Sardegna,2019-09-01,1.8907
+Sicilia,2019-09-01,1.3714
+Toscana,2019-09-01,0.99943
+Trentino-Alto Adige/Südtirol,2019-09-01,0.94251
+Umbria,2019-09-01,1.7493
+Valle d'Aosta/Vallée d'Aoste,2019-09-01,1.5822
+Veneto,2019-09-01,5.6276
+Abruzzo,2019-10-01,0.54048
+Basilicata,2019-10-01,0.41637
+Calabria,2019-10-01,1.1257
+Campania,2019-10-01,0.90238
+Emilia-Romagna,2019-10-01,3.1098
+Friuli-Venezia Giulia,2019-10-01,5.5831
+Lazio,2019-10-01,1.9619
+Liguria,2019-10-01,1.1474
+Lombardia,2019-10-01,6.1469
+Marche,2019-10-01,0.89939
+Molise,2019-10-01,0.65755
+Piemonte,2019-10-01,2.2034
+Puglia,2019-10-01,1.8536
+Sardegna,2019-10-01,1.9332
+Sicilia,2019-10-01,1.6526
+Toscana,2019-10-01,1.1576
+Trentino-Alto Adige/Südtirol,2019-10-01,4.6106
+Umbria,2019-10-01,1.8094
+Valle d'Aosta/Vallée d'Aoste,2019-10-01,1.7947
+Veneto,2019-10-01,6.8081
+Abruzzo,2019-11-01,1.092
+Basilicata,2019-11-01,1.2059
+Calabria,2019-11-01,1.8522
+Campania,2019-11-01,5.4766
+Emilia-Romagna,2019-11-01,6.6399
+Friuli-Venezia Giulia,2019-11-01,11.345
+Lazio,2019-11-01,3.105
+Liguria,2019-11-01,5.0368
+Lombardia,2019-11-01,8.083
+Marche,2019-11-01,4.5138
+Molise,2019-11-01,1.5984
+Piemonte,2019-11-01,3.5825
+Puglia,2019-11-01,3.157
+Sardegna,2019-11-01,3.3101
+Sicilia,2019-11-01,2.7081
+Toscana,2019-11-01,4.3306
+Trentino-Alto Adige/Südtirol,2019-11-01,10.622
+Umbria,2019-11-01,3.5035
+Valle d'Aosta/Vallée d'Aoste,2019-11-01,8.4154
+Veneto,2019-11-01,9.6438
+Abruzzo,2019-12-01,4.4544
+Basilicata,2019-12-01,2.277
+Calabria,2019-12-01,3.0357
+Campania,2019-12-01,4.8456
+Emilia-Romagna,2019-12-01,8.5887
+Friuli-Venezia Giulia,2019-12-01,14.738
+Lazio,2019-12-01,5.0082
+Liguria,2019-12-01,15.368
+Lombardia,2019-12-01,12.062
+Marche,2019-12-01,8.1678
+Molise,2019-12-01,3.2621
+Piemonte,2019-12-01,8.1989
+Puglia,2019-12-01,2.3175
+Sardegna,2019-12-01,3.1648
+Sicilia,2019-12-01,3.0522
+Toscana,2019-12-01,5.7629
+Trentino-Alto Adige/Südtirol,2019-12-01,8.6901
+Umbria,2019-12-01,4.6052
+Valle d'Aosta/Vallée d'Aoste,2019-12-01,8.8151
+Veneto,2019-12-01,12.087
+Abruzzo,2020-01-01,3.6621
+Basilicata,2020-01-01,1.5375
+Calabria,2020-01-01,2.6295
+Campania,2020-01-01,4.0736
+Emilia-Romagna,2020-01-01,7.3296
+Friuli-Venezia Giulia,2020-01-01,12.726
+Lazio,2020-01-01,4.688
+Liguria,2020-01-01,13.847
+Lombardia,2020-01-01,11.498
+Marche,2020-01-01,5.9626
+Molise,2020-01-01,2.1589
+Piemonte,2020-01-01,8.3482
+Puglia,2020-01-01,2.0472
+Sardegna,2020-01-01,2.7626
+Sicilia,2020-01-01,2.0414
+Toscana,2020-01-01,5.4834
+Trentino-Alto Adige/Südtirol,2020-01-01,8.3434
+Umbria,2020-01-01,5.2532
+Valle d'Aosta/Vallée d'Aoste,2020-01-01,7.286
+Veneto,2020-01-01,10.892
+Abruzzo,2020-02-01,1.0036
+Basilicata,2020-02-01,0.56379
+Calabria,2020-02-01,1.3473
+Campania,2020-02-01,1.4405
+Emilia-Romagna,2020-02-01,2.7306
+Friuli-Venezia Giulia,2020-02-01,7.469
+Lazio,2020-02-01,2.3899
+Liguria,2020-02-01,3.0746
+Lombardia,2020-02-01,5.9185
+Marche,2020-02-01,1.6704
+Molise,2020-02-01,0.72715
+Piemonte,2020-02-01,3.2618
+Puglia,2020-02-01,1.8201
+Sardegna,2020-02-01,2.0439
+Sicilia,2020-02-01,1.4106
+Toscana,2020-02-01,2.0176
+Trentino-Alto Adige/Südtirol,2020-02-01,5.9326
+Umbria,2020-02-01,2.2845
+Valle d'Aosta/Vallée d'Aoste,2020-02-01,7.4001
+Veneto,2020-02-01,8.0438
+Abruzzo,2020-03-01,0.48336
+Basilicata,2020-03-01,0.43623
+Calabria,2020-03-01,1.2224
+Campania,2020-03-01,1.0038
+Emilia-Romagna,2020-03-01,2.0817
+Friuli-Venezia Giulia,2020-03-01,3.0201
+Lazio,2020-03-01,2.0516
+Liguria,2020-03-01,1.2711
+Lombardia,2020-03-01,3.7975
+Marche,2020-03-01,0.61819
+Molise,2020-03-01,0.5132
+Piemonte,2020-03-01,1.7347
+Puglia,2020-03-01,1.7275
+Sardegna,2020-03-01,2.1083
+Sicilia,2020-03-01,1.4552
+Toscana,2020-03-01,1.32
+Trentino-Alto Adige/Südtirol,2020-03-01,1.0378
+Umbria,2020-03-01,1.9752
+Valle d'Aosta/Vallée d'Aoste,2020-03-01,1.1369
+Veneto,2020-03-01,5.9237
+Abruzzo,2020-04-01,0.53879
+Basilicata,2020-04-01,0.46859
+Calabria,2020-04-01,1.2397
+Campania,2020-04-01,0.8619
+Emilia-Romagna,2020-04-01,1.7993
+Friuli-Venezia Giulia,2020-04-01,2.6
+Lazio,2020-04-01,1.9804
+Liguria,2020-04-01,0.97427
+Lombardia,2020-04-01,3.5569
+Marche,2020-04-01,0.55973
+Molise,2020-04-01,0.53806
+Piemonte,2020-04-01,2.0956
+Puglia,2020-04-01,1.8056
+Sardegna,2020-04-01,2.0425
+Sicilia,2020-04-01,1.2594
+Toscana,2020-04-01,1.137
+Trentino-Alto Adige/Südtirol,2020-04-01,0.78167
+Umbria,2020-04-01,1.8609
+Valle d'Aosta/Vallée d'Aoste,2020-04-01,0.48245
+Veneto,2020-04-01,5.9327
+Abruzzo,2020-05-01,0.42014
+Basilicata,2020-05-01,0.42688
+Calabria,2020-05-01,1.1675
+Campania,2020-05-01,0.80886
+Emilia-Romagna,2020-05-01,1.9738
+Friuli-Venezia Giulia,2020-05-01,3.5347
+Lazio,2020-05-01,2.0695
+Liguria,2020-05-01,1.0877
+Lombardia,2020-05-01,4.2909
+Marche,2020-05-01,0.48031
+Molise,2020-05-01,0.4527
+Piemonte,2020-05-01,3.3634
+Puglia,2020-05-01,1.7894
+Sardegna,2020-05-01,1.9714
+Sicilia,2020-05-01,1.228
+Toscana,2020-05-01,1.0654
+Trentino-Alto Adige/Südtirol,2020-05-01,0.72689
+Umbria,2020-05-01,1.7794
+Valle d'Aosta/Vallée d'Aoste,2020-05-01,0.38735
+Veneto,2020-05-01,6.4542
+Abruzzo,2020-06-01,0.41128
+Basilicata,2020-06-01,0.47118
+Calabria,2020-06-01,1.1243
+Campania,2020-06-01,0.92903
+Emilia-Romagna,2020-06-01,1.7642
+Friuli-Venezia Giulia,2020-06-01,2.6889
+Lazio,2020-06-01,1.8913
+Liguria,2020-06-01,0.95414
+Lombardia,2020-06-01,4.2786
+Marche,2020-06-01,0.47705
+Molise,2020-06-01,0.45022
+Piemonte,2020-06-01,1.7183
+Puglia,2020-06-01,1.8139
+Sardegna,2020-06-01,1.9401
+Sicilia,2020-06-01,1.2234
+Toscana,2020-06-01,1.0432
+Trentino-Alto Adige/Südtirol,2020-06-01,0.74924
+Umbria,2020-06-01,1.7744
+Valle d'Aosta/Vallée d'Aoste,2020-06-01,0.51052
+Veneto,2020-06-01,5.7517
+Abruzzo,2020-07-01,0.40778
+Basilicata,2020-07-01,0.39253
+Calabria,2020-07-01,1.119
+Campania,2020-07-01,0.75562
+Emilia-Romagna,2020-07-01,1.6953
+Friuli-Venezia Giulia,2020-07-01,2.4955
+Lazio,2020-07-01,1.9116
+Liguria,2020-07-01,0.91836
+Lombardia,2020-07-01,3.3728
+Marche,2020-07-01,0.47346
+Molise,2020-07-01,0.40588
+Piemonte,2020-07-01,1.0935
+Puglia,2020-07-01,1.776
+Sardegna,2020-07-01,1.9114
+Sicilia,2020-07-01,1.2543
+Toscana,2020-07-01,1.0251
+Trentino-Alto Adige/Südtirol,2020-07-01,0.68457
+Umbria,2020-07-01,1.7491
+Valle d'Aosta/Vallée d'Aoste,2020-07-01,0.59195
+Veneto,2020-07-01,5.8181
+Abruzzo,2020-08-01,0.39739
+Basilicata,2020-08-01,0.37802
+Calabria,2020-08-01,1.1302
+Campania,2020-08-01,0.77199
+Emilia-Romagna,2020-08-01,1.7318
+Friuli-Venezia Giulia,2020-08-01,2.5676
+Lazio,2020-08-01,1.9268
+Liguria,2020-08-01,0.89604
+Lombardia,2020-08-01,3.404
+Marche,2020-08-01,0.48486
+Molise,2020-08-01,0.39944
+Piemonte,2020-08-01,0.99926
+Puglia,2020-08-01,1.7787
+Sardegna,2020-08-01,1.8839
+Sicilia,2020-08-01,1.2752
+Toscana,2020-08-01,1.0021
+Trentino-Alto Adige/Südtirol,2020-08-01,0.71375
+Umbria,2020-08-01,1.7335
+Valle d'Aosta/Vallée d'Aoste,2020-08-01,0.72454
+Veneto,2020-08-01,5.6875
+Abruzzo,2020-09-01,0.46104
+Basilicata,2020-09-01,0.38392
+Calabria,2020-09-01,1.1298
+Campania,2020-09-01,0.86839
+Emilia-Romagna,2020-09-01,2.3501
+Friuli-Venezia Giulia,2020-09-01,2.8691
+Lazio,2020-09-01,1.9561
+Liguria,2020-09-01,0.8833
+Lombardia,2020-09-01,3.596
+Marche,2020-09-01,0.59568
+Molise,2020-09-01,0.63164
+Piemonte,2020-09-01,1.1118
+Puglia,2020-09-01,1.7866
+Sardegna,2020-09-01,1.92
+Sicilia,2020-09-01,1.3888
+Toscana,2020-09-01,1.0339
+Trentino-Alto Adige/Südtirol,2020-09-01,1.0618
+Umbria,2020-09-01,1.765
+Valle d'Aosta/Vallée d'Aoste,2020-09-01,1.0642
+Veneto,2020-09-01,5.8567
+Abruzzo,2020-10-01,0.6299
+Basilicata,2020-10-01,0.46454
+Calabria,2020-10-01,1.1575
+Campania,2020-10-01,0.91279
+Emilia-Romagna,2020-10-01,4.2655
+Friuli-Venezia Giulia,2020-10-01,6.6702
+Lazio,2020-10-01,2.208
+Liguria,2020-10-01,1.2281
+Lombardia,2020-10-01,5.2487
+Marche,2020-10-01,2.1964
+Molise,2020-10-01,0.77373
+Piemonte,2020-10-01,2.7494
+Puglia,2020-10-01,1.8339
+Sardegna,2020-10-01,1.9206
+Sicilia,2020-10-01,1.5968
+Toscana,2020-10-01,2.1435
+Trentino-Alto Adige/Südtirol,2020-10-01,2.4077
+Umbria,2020-10-01,2.1165
+Valle d'Aosta/Vallée d'Aoste,2020-10-01,4.8485
+Veneto,2020-10-01,8.3777
+Abruzzo,2020-11-01,2.0654
+Basilicata,2020-11-01,1.1719
+Calabria,2020-11-01,1.62
+Campania,2020-11-01,2.1919
+Emilia-Romagna,2020-11-01,5.1431
+Friuli-Venezia Giulia,2020-11-01,13.669
+Lazio,2020-11-01,2.7837
+Liguria,2020-11-01,6.6785
+Lombardia,2020-11-01,10.139
+Marche,2020-11-01,4.1272
+Molise,2020-11-01,1.7755
+Piemonte,2020-11-01,8.5632
+Puglia,2020-11-01,2.3547
+Sardegna,2020-11-01,2.1207
+Sicilia,2020-11-01,2.1594
+Toscana,2020-11-01,2.9284
+Trentino-Alto Adige/Südtirol,2020-11-01,12.642
+Umbria,2020-11-01,2.1804
+Valle d'Aosta/Vallée d'Aoste,2020-11-01,13.236
+Veneto,2020-11-01,10.557
+Abruzzo,2020-12-01,5.2794
+Basilicata,2020-12-01,2.5021
+Calabria,2020-12-01,3.184
+Campania,2020-12-01,4.047
+Emilia-Romagna,2020-12-01,11.765
+Friuli-Venezia Giulia,2020-12-01,11.327
+Lazio,2020-12-01,5.5581
+Liguria,2020-12-01,13.575
+Lombardia,2020-12-01,9.4589
+Marche,2020-12-01,8.4771
+Molise,2020-12-01,3.8019
+Piemonte,2020-12-01,4.7576
+Puglia,2020-12-01,2.6167
+Sardegna,2020-12-01,3.4377
+Sicilia,2020-12-01,3.848
+Toscana,2020-12-01,6.5812
+Trentino-Alto Adige/Südtirol,2020-12-01,4.7957
+Umbria,2020-12-01,5.7228
+Valle d'Aosta/Vallée d'Aoste,2020-12-01,9.4598
+Veneto,2020-12-01,12.766
+Abruzzo,2021-01-01,2.0553
+Basilicata,2021-01-01,1.7496
+Calabria,2021-01-01,2.5447
+Campania,2021-01-01,2.2224
+Emilia-Romagna,2021-01-01,7.194
+Friuli-Venezia Giulia,2021-01-01,6.0719
+Lazio,2021-01-01,4.8372
+Liguria,2021-01-01,9.2801
+Lombardia,2021-01-01,7.7591
+Marche,2021-01-01,3.0831
+Molise,2021-01-01,1.7864
+Piemonte,2021-01-01,4.6206
+Puglia,2021-01-01,2.2941
+Sardegna,2021-01-01,2.7152
+Sicilia,2021-01-01,2.789
+Toscana,2021-01-01,3.8981
+Trentino-Alto Adige/Südtirol,2021-01-01,3.3681
+Umbria,2021-01-01,3.9152
+Valle d'Aosta/Vallée d'Aoste,2021-01-01,8.8144
+Veneto,2021-01-01,10.171
+Abruzzo,2021-02-01,1.3743
+Basilicata,2021-02-01,0.8584
+Calabria,2021-02-01,1.5071
+Campania,2021-02-01,1.6024
+Emilia-Romagna,2021-02-01,3.1542
+Friuli-Venezia Giulia,2021-02-01,4.4453
+Lazio,2021-02-01,2.4799
+Liguria,2021-02-01,1.9161
+Lombardia,2021-02-01,5.0265
+Marche,2021-02-01,1.2664
+Molise,2021-02-01,0.955
+Piemonte,2021-02-01,2.4002
+Puglia,2021-02-01,1.9219
+Sardegna,2021-02-01,2.1043
+Sicilia,2021-02-01,1.4013
+Toscana,2021-02-01,2.2274
+Trentino-Alto Adige/Südtirol,2021-02-01,2.4754
+Umbria,2021-02-01,2.3176
+Valle d'Aosta/Vallée d'Aoste,2021-02-01,1.9209
+Veneto,2021-02-01,7.3491
+Abruzzo,2021-03-01,0.61073
+Basilicata,2021-03-01,0.58089
+Calabria,2021-03-01,1.4028
+Campania,2021-03-01,1.0539
+Emilia-Romagna,2021-03-01,1.9569
+Friuli-Venezia Giulia,2021-03-01,3.0515
+Lazio,2021-03-01,2.0898
+Liguria,2021-03-01,1.0797
+Lombardia,2021-03-01,4.135
+Marche,2021-03-01,0.61472
+Molise,2021-03-01,0.66729
+Piemonte,2021-03-01,1.3082
+Puglia,2021-03-01,1.8806
+Sardegna,2021-03-01,2.0412
+Sicilia,2021-03-01,1.287
+Toscana,2021-03-01,1.2132
+Trentino-Alto Adige/Südtirol,2021-03-01,1.2022
+Umbria,2021-03-01,1.9288
+Valle d'Aosta/Vallée d'Aoste,2021-03-01,0.61775
+Veneto,2021-03-01,6.105
+Abruzzo,2021-04-01,0.51395
+Basilicata,2021-04-01,0.54122
+Calabria,2021-04-01,1.1823
+Campania,2021-04-01,0.99259
+Emilia-Romagna,2021-04-01,1.8724
+Friuli-Venezia Giulia,2021-04-01,3.1798
+Lazio,2021-04-01,2.0557
+Liguria,2021-04-01,1.0457
+Lombardia,2021-04-01,4.0671
+Marche,2021-04-01,0.50814
+Molise,2021-04-01,0.4981
+Piemonte,2021-04-01,1.7243
+Puglia,2021-04-01,1.6636
+Sardegna,2021-04-01,1.9043
+Sicilia,2021-04-01,1.2537
+Toscana,2021-04-01,1.2122
+Trentino-Alto Adige/Südtirol,2021-04-01,0.66704
+Umbria,2021-04-01,1.8651
+Valle d'Aosta/Vallée d'Aoste,2021-04-01,0.45484
+Veneto,2021-04-01,6.3089
+Abruzzo,2021-05-01,0.43935
+Basilicata,2021-05-01,0.53707
+Calabria,2021-05-01,1.1606
+Campania,2021-05-01,1.0613
+Emilia-Romagna,2021-05-01,1.8703
+Friuli-Venezia Giulia,2021-05-01,3.063
+Lazio,2021-05-01,1.955
+Liguria,2021-05-01,1.9737
+Lombardia,2021-05-01,4.6729
+Marche,2021-05-01,0.47423
+Molise,2021-05-01,0.47726
+Piemonte,2021-05-01,4.4662
+Puglia,2021-05-01,1.8115
+Sardegna,2021-05-01,1.9575
+Sicilia,2021-05-01,1.2516
+Toscana,2021-05-01,1.1581
+Trentino-Alto Adige/Südtirol,2021-05-01,0.75107
+Umbria,2021-05-01,1.7857
+Valle d'Aosta/Vallée d'Aoste,2021-05-01,0.37104
+Veneto,2021-05-01,6.1969
+Abruzzo,2021-06-01,0.44554
+Basilicata,2021-06-01,0.45844
+Calabria,2021-06-01,1.1234
+Campania,2021-06-01,0.79616
+Emilia-Romagna,2021-06-01,1.7084
+Friuli-Venezia Giulia,2021-06-01,2.7144
+Lazio,2021-06-01,1.9532
+Liguria,2021-06-01,1.0703
+Lombardia,2021-06-01,4.1811
+Marche,2021-06-01,0.49451
+Molise,2021-06-01,0.44349
+Piemonte,2021-06-01,2.1952
+Puglia,2021-06-01,1.8342
+Sardegna,2021-06-01,1.9597
+Sicilia,2021-06-01,1.1907
+Toscana,2021-06-01,1.0525
+Trentino-Alto Adige/Südtirol,2021-06-01,0.78101
+Umbria,2021-06-01,1.8363
+Valle d'Aosta/Vallée d'Aoste,2021-06-01,0.38865
+Veneto,2021-06-01,6.3474
+Abruzzo,2021-07-01,0.38889
+Basilicata,2021-07-01,0.43002
+Calabria,2021-07-01,1.1083
+Campania,2021-07-01,0.76472
+Emilia-Romagna,2021-07-01,1.5853
+Friuli-Venezia Giulia,2021-07-01,2.6142
+Lazio,2021-07-01,1.9528
+Liguria,2021-07-01,0.90603
+Lombardia,2021-07-01,3.5204
+Marche,2021-07-01,0.44057
+Molise,2021-07-01,0.41661
+Piemonte,2021-07-01,1.0868
+Puglia,2021-07-01,1.7854
+Sardegna,2021-07-01,1.9117
+Sicilia,2021-07-01,1.26
+Toscana,2021-07-01,1.0056
+Trentino-Alto Adige/Südtirol,2021-07-01,0.88803
+Umbria,2021-07-01,1.7179
+Valle d'Aosta/Vallée d'Aoste,2021-07-01,0.67651
+Veneto,2021-07-01,6.3757
+Abruzzo,2021-08-01,0.40734
+Basilicata,2021-08-01,0.40334
+Calabria,2021-08-01,1.1197
+Campania,2021-08-01,0.76358
+Emilia-Romagna,2021-08-01,1.7095
+Friuli-Venezia Giulia,2021-08-01,2.7736
+Lazio,2021-08-01,1.9867
+Liguria,2021-08-01,0.89902
+Lombardia,2021-08-01,3.3502
+Marche,2021-08-01,0.46422
+Molise,2021-08-01,0.43217
+Piemonte,2021-08-01,0.98627
+Puglia,2021-08-01,1.7832
+Sardegna,2021-08-01,1.9114
+Sicilia,2021-08-01,1.2311
+Toscana,2021-08-01,1.0057
+Trentino-Alto Adige/Südtirol,2021-08-01,0.79942
+Umbria,2021-08-01,1.7136
+Valle d'Aosta/Vallée d'Aoste,2021-08-01,0.80499
+Veneto,2021-08-01,5.8895
+Abruzzo,2021-09-01,0.41152
+Basilicata,2021-09-01,0.81574
+Calabria,2021-09-01,2.7474
+Campania,2021-09-01,0.80672
+Emilia-Romagna,2021-09-01,2.0532
+Friuli-Venezia Giulia,2021-09-01,2.5845
+Lazio,2021-09-01,1.9606
+Liguria,2021-09-01,1.001
+Lombardia,2021-09-01,3.5305
+Marche,2021-09-01,0.51553
+Molise,2021-09-01,0.46353
+Piemonte,2021-09-01,1.1562
+Puglia,2021-09-01,1.7856
+Sardegna,2021-09-01,2.318
+Sicilia,2021-09-01,1.4267
+Toscana,2021-09-01,1.0439
+Trentino-Alto Adige/Südtirol,2021-09-01,0.96911
+Umbria,2021-09-01,1.7301
+Valle d'Aosta/Vallée d'Aoste,2021-09-01,1.0574
+Veneto,2021-09-01,5.8128
+Abruzzo,2021-10-01,0.56923
+Basilicata,2021-10-01,0.50024
+Calabria,2021-10-01,1.2236
+Campania,2021-10-01,1.092
+Emilia-Romagna,2021-10-01,2.1608
+Friuli-Venezia Giulia,2021-10-01,6.2921
+Lazio,2021-10-01,2.5095
+Liguria,2021-10-01,1.0043
+Lombardia,2021-10-01,4.2209
+Marche,2021-10-01,2.9192
+Molise,2021-10-01,0.6899
+Piemonte,2021-10-01,2.5113
+Puglia,2021-10-01,1.8551
+Sardegna,2021-10-01,1.9032
+Sicilia,2021-10-01,1.6523
+Toscana,2021-10-01,1.0893
+Trentino-Alto Adige/Südtirol,2021-10-01,3.0311
+Umbria,2021-10-01,1.9145
+Valle d'Aosta/Vallée d'Aoste,2021-10-01,6.0548
+Veneto,2021-10-01,6.9554
+Abruzzo,2021-11-01,3.6132
+Basilicata,2021-11-01,1.7226
+Calabria,2021-11-01,2.3038
+Campania,2021-11-01,2.3488
+Emilia-Romagna,2021-11-01,6.8234
+Friuli-Venezia Giulia,2021-11-01,12.854
+Lazio,2021-11-01,3.4406
+Liguria,2021-11-01,8.7207
+Lombardia,2021-11-01,9.1119
+Marche,2021-11-01,6.7368
+Molise,2021-11-01,1.8818
+Piemonte,2021-11-01,5.66
+Puglia,2021-11-01,1.7456
+Sardegna,2021-11-01,2.5334
+Sicilia,2021-11-01,2.9994
+Toscana,2021-11-01,3.6944
+Trentino-Alto Adige/Südtirol,2021-11-01,9.8055
+Umbria,2021-11-01,3.6861
+Valle d'Aosta/Vallée d'Aoste,2021-11-01,9.802
+Veneto,2021-11-01,10.634
+Abruzzo,2021-12-01,4.4759
+Basilicata,2021-12-01,2.4442
+Calabria,2021-12-01,3.3535
+Campania,2021-12-01,4.7452
+Emilia-Romagna,2021-12-01,10.505
+Friuli-Venezia Giulia,2021-12-01,6.4359
+Lazio,2021-12-01,5.2739
+Liguria,2021-12-01,13.066
+Lombardia,2021-12-01,8.7447
+Marche,2021-12-01,7.8571
+Molise,2021-12-01,3.028
+Piemonte,2021-12-01,6.7882
+Puglia,2021-12-01,2.4527
+Sardegna,2021-12-01,3.2882
+Sicilia,2021-12-01,2.5776
+Toscana,2021-12-01,5.1927
+Trentino-Alto Adige/Südtirol,2021-12-01,4.4913
+Umbria,2021-12-01,5.6103
+Valle d'Aosta/Vallée d'Aoste,2021-12-01,5.8161
+Veneto,2021-12-01,14.913
+Abruzzo,2022-01-01,3.2358
+Basilicata,2022-01-01,1.5335
+Calabria,2022-01-01,2.8602
+Campania,2022-01-01,3.3339
+Emilia-Romagna,2022-01-01,6.7077
+Friuli-Venezia Giulia,2022-01-01,6.4433
+Lazio,2022-01-01,3.9171
+Liguria,2022-01-01,11.885
+Lombardia,2022-01-01,12.006
+Marche,2022-01-01,4.5221
+Molise,2022-01-01,2.0321
+Piemonte,2022-01-01,8.2004
+Puglia,2022-01-01,2.0888
+Sardegna,2022-01-01,2.6764
+Sicilia,2022-01-01,2.3405
+Toscana,2022-01-01,4.6148
+Trentino-Alto Adige/Südtirol,2022-01-01,9.3485
+Umbria,2022-01-01,4.1514
+Valle d'Aosta/Vallée d'Aoste,2022-01-01,6.6324
+Veneto,2022-01-01,9.9503
+Abruzzo,2022-02-01,1.4306
+Basilicata,2022-02-01,0.67715
+Calabria,2022-02-01,1.4641
+Campania,2022-02-01,1.6439
+Emilia-Romagna,2022-02-01,2.7862
+Friuli-Venezia Giulia,2022-02-01,5.6733
+Lazio,2022-02-01,2.5396
+Liguria,2022-02-01,3.1984
+Lombardia,2022-02-01,5.3955
+Marche,2022-02-01,1.6753
+Molise,2022-02-01,0.97035
+Piemonte,2022-02-01,3.4
+Puglia,2022-02-01,1.861
+Sardegna,2022-02-01,2.0803
+Sicilia,2022-02-01,1.506
+Toscana,2022-02-01,2.255
+Trentino-Alto Adige/Südtirol,2022-02-01,3.353
+Umbria,2022-02-01,2.4902
+Valle d'Aosta/Vallée d'Aoste,2022-02-01,8.4211
+Veneto,2022-02-01,7.2681
+Abruzzo,2022-03-01,0.72924
+Basilicata,2022-03-01,0.53761
+Calabria,2022-03-01,1.2301
+Campania,2022-03-01,0.93773
+Emilia-Romagna,2022-03-01,1.9132
+Friuli-Venezia Giulia,2022-03-01,3.0361
+Lazio,2022-03-01,2.0385
+Liguria,2022-03-01,1.1385
+Lombardia,2022-03-01,4.0981
+Marche,2022-03-01,0.66644
+Molise,2022-03-01,0.61808
+Piemonte,2022-03-01,1.5191
+Puglia,2022-03-01,1.8688
+Sardegna,2022-03-01,2.0027
+Sicilia,2022-03-01,1.2847
+Toscana,2022-03-01,1.1854
+Trentino-Alto Adige/Südtirol,2022-03-01,1.6471
+Umbria,2022-03-01,1.9049
+Valle d'Aosta/Vallée d'Aoste,2022-03-01,1.9228
+Veneto,2022-03-01,6.4077
+Abruzzo,2022-04-01,0.53274
+Basilicata,2022-04-01,0.5332
+Calabria,2022-04-01,1.2481
+Campania,2022-04-01,0.90146
+Emilia-Romagna,2022-04-01,1.7331
+Friuli-Venezia Giulia,2022-04-01,2.7852
+Lazio,2022-04-01,2.037
+Liguria,2022-04-01,1.128
+Lombardia,2022-04-01,3.5442
+Marche,2022-04-01,0.59426
+Molise,2022-04-01,0.5307
+Piemonte,2022-04-01,1.5703
+Puglia,2022-04-01,1.8363
+Sardegna,2022-04-01,1.935
+Sicilia,2022-04-01,1.2313
+Toscana,2022-04-01,1.084
+Trentino-Alto Adige/Südtirol,2022-04-01,0.7713
+Umbria,2022-04-01,1.8672
+Valle d'Aosta/Vallée d'Aoste,2022-04-01,0.28603
+Veneto,2022-04-01,6.341
+Abruzzo,2022-05-01,0.4274
+Basilicata,2022-05-01,0.45735
+Calabria,2022-05-01,1.1539
+Campania,2022-05-01,0.78537
+Emilia-Romagna,2022-05-01,1.7313
+Friuli-Venezia Giulia,2022-05-01,2.6811
+Lazio,2022-05-01,1.9073
+Liguria,2022-05-01,1.0412
+Lombardia,2022-05-01,4.1706
+Marche,2022-05-01,0.47294
+Molise,2022-05-01,0.46882
+Piemonte,2022-05-01,3.1158
+Puglia,2022-05-01,1.7782
+Sardegna,2022-05-01,1.974
+Sicilia,2022-05-01,1.2617
+Toscana,2022-05-01,1.0098
+Trentino-Alto Adige/Südtirol,2022-05-01,0.80169
+Umbria,2022-05-01,1.7712
+Valle d'Aosta/Vallée d'Aoste,2022-05-01,0.54189
+Veneto,2022-05-01,8.8564
+Abruzzo,2022-06-01,0.41851
+Basilicata,2022-06-01,0.43653
+Calabria,2022-06-01,1.0985
+Campania,2022-06-01,0.77565
+Emilia-Romagna,2022-06-01,1.5893
+Friuli-Venezia Giulia,2022-06-01,2.522
+Lazio,2022-06-01,1.8942
+Liguria,2022-06-01,0.87566
+Lombardia,2022-06-01,3.3022
+Marche,2022-06-01,0.45618
+Molise,2022-06-01,0.44208
+Piemonte,2022-06-01,1.2663
+Puglia,2022-06-01,1.7963
+Sardegna,2022-06-01,1.9215
+Sicilia,2022-06-01,1.262
+Toscana,2022-06-01,0.98474
+Trentino-Alto Adige/Südtirol,2022-06-01,0.64049
+Umbria,2022-06-01,1.7392
+Valle d'Aosta/Vallée d'Aoste,2022-06-01,0.61319
+Veneto,2022-06-01,5.6081
+Abruzzo,2022-07-01,0.40687
+Basilicata,2022-07-01,0.41042
+Calabria,2022-07-01,1.0919
+Campania,2022-07-01,0.76317
+Emilia-Romagna,2022-07-01,1.5658
+Friuli-Venezia Giulia,2022-07-01,2.5156
+Lazio,2022-07-01,1.8876
+Liguria,2022-07-01,0.87954
+Lombardia,2022-07-01,3.1858
+Marche,2022-07-01,0.4491
+Molise,2022-07-01,0.41629
+Piemonte,2022-07-01,0.93792
+Puglia,2022-07-01,1.7717
+Sardegna,2022-07-01,1.8917
+Sicilia,2022-07-01,1.2768
+Toscana,2022-07-01,0.97814
+Trentino-Alto Adige/Südtirol,2022-07-01,0.66131
+Umbria,2022-07-01,1.7068
+Valle d'Aosta/Vallée d'Aoste,2022-07-01,0.78204
+Veneto,2022-07-01,5.69
+Abruzzo,2022-08-01,0.35499
+Basilicata,2022-08-01,0.39929
+Calabria,2022-08-01,1.1182
+Campania,2022-08-01,0.78365
+Emilia-Romagna,2022-08-01,1.7207
+Friuli-Venezia Giulia,2022-08-01,2.8241
+Lazio,2022-08-01,2.0234
+Liguria,2022-08-01,0.91496
+Lombardia,2022-08-01,3.2465
+Marche,2022-08-01,0.51392
+Molise,2022-08-01,0.44983
+Piemonte,2022-08-01,1.0398
+Puglia,2022-08-01,1.8059
+Sardegna,2022-08-01,1.8946
+Sicilia,2022-08-01,1.3183
+Toscana,2022-08-01,0.99509
+Trentino-Alto Adige/Südtirol,2022-08-01,0.72433
+Umbria,2022-08-01,1.7677
+Valle d'Aosta/Vallée d'Aoste,2022-08-01,0.87586
+Veneto,2022-08-01,5.7534
+Abruzzo,2022-09-01,0.45106
+Basilicata,2022-09-01,0.37129
+Calabria,2022-09-01,1.1363
+Campania,2022-09-01,0.82219
+Emilia-Romagna,2022-09-01,1.8641
+Friuli-Venezia Giulia,2022-09-01,2.8056
+Lazio,2022-09-01,1.9821
+Liguria,2022-09-01,0.91124
+Lombardia,2022-09-01,3.2582
+Marche,2022-09-01,0.55949
+Molise,2022-09-01,0.47413
+Piemonte,2022-09-01,1.0061
+Puglia,2022-09-01,1.778
+Sardegna,2022-09-01,1.9865
+Sicilia,2022-09-01,1.3567
+Toscana,2022-09-01,0.99215
+Trentino-Alto Adige/Südtirol,2022-09-01,0.87163
+Umbria,2022-09-01,1.7281
+Valle d'Aosta/Vallée d'Aoste,2022-09-01,1.2611
+Veneto,2022-09-01,6.0165
+Abruzzo,2022-10-01,0.63955
+Basilicata,2022-10-01,0.44815
+Calabria,2022-10-01,1.1195
+Campania,2022-10-01,0.96149
+Emilia-Romagna,2022-10-01,3.0471
+Friuli-Venezia Giulia,2022-10-01,6.103
+Lazio,2022-10-01,2.0317
+Liguria,2022-10-01,1.0228
+Lombardia,2022-10-01,4.2917
+Marche,2022-10-01,0.93797
+Molise,2022-10-01,0.74037
+Piemonte,2022-10-01,2.6463
+Puglia,2022-10-01,1.92
+Sardegna,2022-10-01,1.9643
+Sicilia,2022-10-01,1.498
+Toscana,2022-10-01,1.0748
+Trentino-Alto Adige/Südtirol,2022-10-01,4.4321
+Umbria,2022-10-01,1.7646
+Valle d'Aosta/Vallée d'Aoste,2022-10-01,5.9393
+Veneto,2022-10-01,7.9863
+Abruzzo,2022-11-01,1.589
+Basilicata,2022-11-01,1.0584
+Calabria,2022-11-01,1.5469
+Campania,2022-11-01,2.2799
+Emilia-Romagna,2022-11-01,5.2107
+Friuli-Venezia Giulia,2022-11-01,11.573
+Lazio,2022-11-01,2.5555
+Liguria,2022-11-01,8.4015
+Lombardia,2022-11-01,8.7261
+Marche,2022-11-01,4.7296
+Molise,2022-11-01,1.4317
+Piemonte,2022-11-01,6.4938
+Puglia,2022-11-01,2.4699
+Sardegna,2022-11-01,2.2186
+Sicilia,2022-11-01,2.0531
+Toscana,2022-11-01,3.3325
+Trentino-Alto Adige/Südtirol,2022-11-01,8.7374
+Umbria,2022-11-01,2.7516
+Valle d'Aosta/Vallée d'Aoste,2022-11-01,9.9956
+Veneto,2022-11-01,10.024
+Abruzzo,2022-12-01,5.2418
+Basilicata,2022-12-01,2.297
+Calabria,2022-12-01,3.1966
+Campania,2022-12-01,4.5321
+Emilia-Romagna,2022-12-01,10.181
+Friuli-Venezia Giulia,2022-12-01,13.047
+Lazio,2022-12-01,4.6811
+Liguria,2022-12-01,12.972
+Lombardia,2022-12-01,14.128
+Marche,2022-12-01,7.5702
+Molise,2022-12-01,3.8016
+Piemonte,2022-12-01,6.3351
+Puglia,2022-12-01,2.4474
+Sardegna,2022-12-01,3.1004
+Sicilia,2022-12-01,2.3041
+Toscana,2022-12-01,3.3462
+Trentino-Alto Adige/Südtirol,2022-12-01,6.8174
+Umbria,2022-12-01,4.429
+Valle d'Aosta/Vallée d'Aoste,2022-12-01,8.3784
+Veneto,2022-12-01,11.106
+Abruzzo,2023-01-01,4.2741
+Basilicata,2023-01-01,1.9234
+Calabria,2023-01-01,3.0821
+Campania,2023-01-01,4.4507
+Emilia-Romagna,2023-01-01,5.886
+Friuli-Venezia Giulia,2023-01-01,12.545
+Lazio,2023-01-01,4.3031
+Liguria,2023-01-01,8.6732
+Lombardia,2023-01-01,8.1796
+Marche,2023-01-01,5.6526
+Molise,2023-01-01,2.6877
+Piemonte,2023-01-01,6.118
+Puglia,2023-01-01,1.9889
+Sardegna,2023-01-01,2.7542
+Sicilia,2023-01-01,2.0939
+Toscana,2023-01-01,5.094
+Trentino-Alto Adige/Südtirol,2023-01-01,8.0534
+Umbria,2023-01-01,4.4503
+Valle d'Aosta/Vallée d'Aoste,2023-01-01,10.821
+Veneto,2023-01-01,10.586
+Abruzzo,2023-02-01,1.5793
+Basilicata,2023-02-01,0.8413
+Calabria,2023-02-01,1.5438
+Campania,2023-02-01,1.9023
+Emilia-Romagna,2023-02-01,3.0272
+Friuli-Venezia Giulia,2023-02-01,6.2754
+Lazio,2023-02-01,2.6633
+Liguria,2023-02-01,4.3479
+Lombardia,2023-02-01,6.2686
+Marche,2023-02-01,2.1554
+Molise,2023-02-01,0.9546
+Piemonte,2023-02-01,3.0659
+Puglia,2023-02-01,1.8915
+Sardegna,2023-02-01,2.0659
+Sicilia,2023-02-01,1.4213
+Toscana,2023-02-01,2.3854
+Trentino-Alto Adige/Südtirol,2023-02-01,3.9581
+Umbria,2023-02-01,2.7365
+Valle d'Aosta/Vallée d'Aoste,2023-02-01,5.3648
+Veneto,2023-02-01,7.1592
+Abruzzo,2023-03-01,0.64178
+Basilicata,2023-03-01,0.53782
+Calabria,2023-03-01,1.2304
+Campania,2023-03-01,1.0187
+Emilia-Romagna,2023-03-01,3.4117
+Friuli-Venezia Giulia,2023-03-01,3.3306
+Lazio,2023-03-01,2.2312
+Liguria,2023-03-01,1.0266
+Lombardia,2023-03-01,3.6448
+Marche,2023-03-01,1.9486
+Molise,2023-03-01,0.63645
+Piemonte,2023-03-01,1.2568
+Puglia,2023-03-01,1.813
+Sardegna,2023-03-01,1.9511
+Sicilia,2023-03-01,1.2554
+Toscana,2023-03-01,1.7954
+Trentino-Alto Adige/Südtirol,2023-03-01,1.4559
+Umbria,2023-03-01,2.6165
+Valle d'Aosta/Vallée d'Aoste,2023-03-01,1.3545
+Veneto,2023-03-01,6.4451
+Abruzzo,2023-04-01,0.58593
+Basilicata,2023-04-01,0.54033
+Calabria,2023-04-01,1.2242
+Campania,2023-04-01,0.93908
+Emilia-Romagna,2023-04-01,2.241
+Friuli-Venezia Giulia,2023-04-01,2.9937
+Lazio,2023-04-01,2.9228
+Liguria,2023-04-01,0.97026
+Lombardia,2023-04-01,3.7012
+Marche,2023-04-01,1.1474
+Molise,2023-04-01,0.53364
+Piemonte,2023-04-01,1.3457
+Puglia,2023-04-01,1.8679
+Sardegna,2023-04-01,2.2549
+Sicilia,2023-04-01,1.2479
+Toscana,2023-04-01,1.2189
+Trentino-Alto Adige/Südtirol,2023-04-01,1.0754
+Umbria,2023-04-01,3.3326
+Valle d'Aosta/Vallée d'Aoste,2023-04-01,0.39205
+Veneto,2023-04-01,10.667
+Abruzzo,2023-05-01,0.49397
+Basilicata,2023-05-01,0.71181
+Calabria,2023-05-01,1.3151
+Campania,2023-05-01,1.2325
+Emilia-Romagna,2023-05-01,2.5693
+Friuli-Venezia Giulia,2023-05-01,3.0892
+Lazio,2023-05-01,2.3476
+Liguria,2023-05-01,0.90558
+Lombardia,2023-05-01,4.5285
+Marche,2023-05-01,0.69506
+Molise,2023-05-01,0.57352
+Piemonte,2023-05-01,3.2935
+Puglia,2023-05-01,1.857
+Sardegna,2023-05-01,2.1363
+Sicilia,2023-05-01,1.2491
+Toscana,2023-05-01,1.1956
+Trentino-Alto Adige/Südtirol,2023-05-01,1.2449
+Umbria,2023-05-01,2.2774
+Valle d'Aosta/Vallée d'Aoste,2023-05-01,0.62093
+Veneto,2023-05-01,7.0198
+Abruzzo,2023-06-01,0.48058
+Basilicata,2023-06-01,0.52961
+Calabria,2023-06-01,1.1509
+Campania,2023-06-01,0.81108
+Emilia-Romagna,2023-06-01,1.8749
+Friuli-Venezia Giulia,2023-06-01,3.028
+Lazio,2023-06-01,2.8825
+Liguria,2023-06-01,1.0294
+Lombardia,2023-06-01,3.9235
+Marche,2023-06-01,0.59546
+Molise,2023-06-01,0.51153
+Piemonte,2023-06-01,1.7856
+Puglia,2023-06-01,1.8177
+Sardegna,2023-06-01,1.9768
+Sicilia,2023-06-01,1.2758
+Toscana,2023-06-01,1.0562
+Trentino-Alto Adige/Südtirol,2023-06-01,0.74043
+Umbria,2023-06-01,1.9394
+Valle d'Aosta/Vallée d'Aoste,2023-06-01,0.65343
+Veneto,2023-06-01,6.6234
+Abruzzo,2023-07-01,0.41829
+Basilicata,2023-07-01,0.46302
+Calabria,2023-07-01,1.1445
+Campania,2023-07-01,0.79024
+Emilia-Romagna,2023-07-01,1.61
+Friuli-Venezia Giulia,2023-07-01,2.8751
+Lazio,2023-07-01,1.9295
+Liguria,2023-07-01,0.89473
+Lombardia,2023-07-01,3.3061
+Marche,2023-07-01,0.48534
+Molise,2023-07-01,0.47798
+Piemonte,2023-07-01,1.028
+Puglia,2023-07-01,1.7969
+Sardegna,2023-07-01,1.9188
+Sicilia,2023-07-01,1.2798
+Toscana,2023-07-01,1.0257
+Trentino-Alto Adige/Südtirol,2023-07-01,0.77428
+Umbria,2023-07-01,1.7698
+Valle d'Aosta/Vallée d'Aoste,2023-07-01,0.69066
+Veneto,2023-07-01,6.1527
+Abruzzo,2023-08-01,0.41297
+Basilicata,2023-08-01,0.44164
+Calabria,2023-08-01,1.1565
+Campania,2023-08-01,0.7887
+Emilia-Romagna,2023-08-01,1.7795
+Friuli-Venezia Giulia,2023-08-01,2.5213
+Lazio,2023-08-01,1.9315
+Liguria,2023-08-01,0.88272
+Lombardia,2023-08-01,3.2457
+Marche,2023-08-01,0.47742
+Molise,2023-08-01,0.47089
+Piemonte,2023-08-01,0.95064
+Puglia,2023-08-01,1.8106
+Sardegna,2023-08-01,1.9145
+Sicilia,2023-08-01,1.2865
+Toscana,2023-08-01,1.0155
+Trentino-Alto Adige/Südtirol,2023-08-01,0.77311
+Umbria,2023-08-01,1.7505
+Valle d'Aosta/Vallée d'Aoste,2023-08-01,0.97907
+Veneto,2023-08-01,5.5305
+Abruzzo,2023-09-01,0.44304
+Basilicata,2023-09-01,0.45779
+Calabria,2023-09-01,1.1533
+Campania,2023-09-01,0.93915
+Emilia-Romagna,2023-09-01,2.0257
+Friuli-Venezia Giulia,2023-09-01,2.6255
+Lazio,2023-09-01,1.9354
+Liguria,2023-09-01,0.87082
+Lombardia,2023-09-01,3.5099
+Marche,2023-09-01,0.59582
+Molise,2023-09-01,0.54759
+Piemonte,2023-09-01,1.0823
+Puglia,2023-09-01,1.8388
+Sardegna,2023-09-01,1.8996
+Sicilia,2023-09-01,1.3589
+Toscana,2023-09-01,1.0355
+Trentino-Alto Adige/Südtirol,2023-09-01,1.1643
+Umbria,2023-09-01,1.7705
+Valle d'Aosta/Vallée d'Aoste,2023-09-01,1.4608
+Veneto,2023-09-01,5.6854
+Abruzzo,2023-10-01,0.51583
+Basilicata,2023-10-01,0.44758
+Calabria,2023-10-01,1.1344
+Campania,2023-10-01,0.90825
+Emilia-Romagna,2023-10-01,2.3793
+Friuli-Venezia Giulia,2023-10-01,3.3413
+Lazio,2023-10-01,2.0091
+Liguria,2023-10-01,1.0154
+Lombardia,2023-10-01,3.9089
+Marche,2023-10-01,0.6879
+Molise,2023-10-01,0.65363
+Piemonte,2023-10-01,1.7016
+Puglia,2023-10-01,1.8761
+Sardegna,2023-10-01,1.8928
+Sicilia,2023-10-01,1.4175
+Toscana,2023-10-01,1.1927
+Trentino-Alto Adige/Südtirol,2023-10-01,2.3672
+Umbria,2023-10-01,1.7784
+Valle d'Aosta/Vallée d'Aoste,2023-10-01,3.5966
+Veneto,2023-10-01,15.338
+Abruzzo,2023-11-01,2.2914
+Basilicata,2023-11-01,1.0361
+Calabria,2023-11-01,1.4943
+Campania,2023-11-01,1.9268
+Emilia-Romagna,2023-11-01,5.3774
+Friuli-Venezia Giulia,2023-11-01,12.364
+Lazio,2023-11-01,3.0805
+Liguria,2023-11-01,5.9666
+Lombardia,2023-11-01,8.4865
+Marche,2023-11-01,3.4755
+Molise,2023-11-01,1.3474
+Piemonte,2023-11-01,6.9753
+Puglia,2023-11-01,2.0778
+Sardegna,2023-11-01,2.438
+Sicilia,2023-11-01,3.0925
+Toscana,2023-11-01,3.6218
+Trentino-Alto Adige/Südtirol,2023-11-01,11.14
+Umbria,2023-11-01,3.6086
+Valle d'Aosta/Vallée d'Aoste,2023-11-01,12.501
+Veneto,2023-11-01,9.7579
+Abruzzo,2023-12-01,4.8565
+Basilicata,2023-12-01,1.8651
+Calabria,2023-12-01,3.3075
+Campania,2023-12-01,4.287
+Emilia-Romagna,2023-12-01,8.6783
+Friuli-Venezia Giulia,2023-12-01,12.995
+Lazio,2023-12-01,5.2217
+Liguria,2023-12-01,14.474
+Lombardia,2023-12-01,11.691
+Marche,2023-12-01,8.2214
+Molise,2023-12-01,2.8439
+Piemonte,2023-12-01,9.632
+Puglia,2023-12-01,2.1292
+Sardegna,2023-12-01,3.0418
+Sicilia,2023-12-01,2.6649
+Toscana,2023-12-01,5.6808
+Trentino-Alto Adige/Südtirol,2023-12-01,10.224
+Umbria,2023-12-01,5.6486
+Valle d'Aosta/Vallée d'Aoste,2023-12-01,8.9348
+Veneto,2023-12-01,13.846
+Abruzzo,2024-01-01,2.6719
+Basilicata,2024-01-01,1.3836
+Calabria,2024-01-01,2.4739
+Campania,2024-01-01,3.1933
+Emilia-Romagna,2024-01-01,6.6986
+Friuli-Venezia Giulia,2024-01-01,10.51
+Lazio,2024-01-01,3.6578
+Liguria,2024-01-01,10.157
+Lombardia,2024-01-01,11.251
+Marche,2024-01-01,3.8903
+Molise,2024-01-01,1.5272
+Piemonte,2024-01-01,6.6976
+Puglia,2024-01-01,1.7491
+Sardegna,2024-01-01,2.3797
+Sicilia,2024-01-01,2.1015
+Toscana,2024-01-01,4.1227
+Trentino-Alto Adige/Südtirol,2024-01-01,9.0292
+Umbria,2024-01-01,3.8755
+Valle d'Aosta/Vallée d'Aoste,2024-01-01,8.6563
+Veneto,2024-01-01,11.598
+Abruzzo,2024-02-01,1.4035
+Basilicata,2024-02-01,0.58735
+Calabria,2024-02-01,1.4713
+Campania,2024-02-01,1.4718
+Emilia-Romagna,2024-02-01,3.3236
+Friuli-Venezia Giulia,2024-02-01,8.835
+Lazio,2024-02-01,2.5477
+Liguria,2024-02-01,3.7457
+Lombardia,2024-02-01,7.0413
+Marche,2024-02-01,1.8857
+Molise,2024-02-01,1.2154
+Piemonte,2024-02-01,3.9445
+Puglia,2024-02-01,1.8164
+Sardegna,2024-02-01,2.0094
+Sicilia,2024-02-01,1.4045
+Toscana,2024-02-01,2.4346
+Trentino-Alto Adige/Südtirol,2024-02-01,6.3882
+Umbria,2024-02-01,2.6419
+Valle d'Aosta/Vallée d'Aoste,2024-02-01,6.6364
+Veneto,2024-02-01,8.6428
+Abruzzo,2024-03-01,0.48473
+Basilicata,2024-03-01,0.62834
+Calabria,2024-03-01,1.4307
+Campania,2024-03-01,1.6324
+Emilia-Romagna,2024-03-01,2.3284
+Friuli-Venezia Giulia,2024-03-01,3.9188
+Lazio,2024-03-01,1.9984
+Liguria,2024-03-01,2.23
+Lombardia,2024-03-01,4.7189
+Marche,2024-03-01,0.87143
+Molise,2024-03-01,0.32851
+Piemonte,2024-03-01,1.619
+Puglia,2024-03-01,1.9302
+Sardegna,2024-03-01,2.0338
+Sicilia,2024-03-01,1.3352
+Toscana,2024-03-01,1.4823
+Trentino-Alto Adige/Südtirol,2024-03-01,1.836
+Umbria,2024-03-01,1.9295
+Valle d'Aosta/Vallée d'Aoste,2024-03-01,1.0558
+Veneto,2024-03-01,7.3479
+Abruzzo,2024-04-01,0.41654
+Basilicata,2024-04-01,0.44804
+Calabria,2024-04-01,1.1558
+Campania,2024-04-01,1.2047
+Emilia-Romagna,2024-04-01,1.9633
+Friuli-Venezia Giulia,2024-04-01,2.9449
+Lazio,2024-04-01,1.9307
+Liguria,2024-04-01,1.1984
+Lombardia,2024-04-01,4.0744
+Marche,2024-04-01,0.50695
+Molise,2024-04-01,0.45231
+Piemonte,2024-04-01,1.6456
+Puglia,2024-04-01,1.3242
+Sardegna,2024-04-01,2.2752
+Sicilia,2024-04-01,1.1678
+Toscana,2024-04-01,1.1542
+Trentino-Alto Adige/Südtirol,2024-04-01,0.72156
+Umbria,2024-04-01,1.8152
+Valle d'Aosta/Vallée d'Aoste,2024-04-01,0.46963
+Veneto,2024-04-01,5.9404
+Abruzzo,2024-05-01,0.45701
+Basilicata,2024-05-01,0.40918
+Calabria,2024-05-01,1.246
+Campania,2024-05-01,0.76587
+Emilia-Romagna,2024-05-01,1.8822
+Friuli-Venezia Giulia,2024-05-01,8.6619
+Lazio,2024-05-01,1.9952
+Liguria,2024-05-01,1.2098
+Lombardia,2024-05-01,5.758
+Marche,2024-05-01,0.66957
+Molise,2024-05-01,0.44526
+Piemonte,2024-05-01,4.262
+Puglia,2024-05-01,1.9616
+Sardegna,2024-05-01,1.8955
+Sicilia,2024-05-01,1.1757
+Toscana,2024-05-01,1.0805
+Trentino-Alto Adige/Südtirol,2024-05-01,5.2026
+Umbria,2024-05-01,1.9495
+Valle d'Aosta/Vallée d'Aoste,2024-05-01,0.57554
+Veneto,2024-05-01,9.0121
+Abruzzo,2024-06-01,0.39448
+Basilicata,2024-06-01,0.34805
+Calabria,2024-06-01,1.0844
+Campania,2024-06-01,0.72903
+Emilia-Romagna,2024-06-01,1.8283
+Friuli-Venezia Giulia,2024-06-01,3.7724
+Lazio,2024-06-01,1.8646
+Liguria,2024-06-01,0.85069
+Lombardia,2024-06-01,4.5734
+Marche,2024-06-01,0.46262
+Molise,2024-06-01,0.41696
+Piemonte,2024-06-01,2.3597
+Puglia,2024-06-01,1.77
+Sardegna,2024-06-01,1.7689
+Sicilia,2024-06-01,1.1762
+Toscana,2024-06-01,1.3142
+Trentino-Alto Adige/Südtirol,2024-06-01,1.0946
+Umbria,2024-06-01,1.7574
+Valle d'Aosta/Vallée d'Aoste,2024-06-01,0.59481
+Veneto,2024-06-01,12
+Abruzzo,2024-07-01,0.39124
+Basilicata,2024-07-01,0.3493
+Calabria,2024-07-01,1.081
+Campania,2024-07-01,0.74947
+Emilia-Romagna,2024-07-01,1.6829
+Friuli-Venezia Giulia,2024-07-01,2.5503
+Lazio,2024-07-01,1.9052
+Liguria,2024-07-01,0.90074
+Lombardia,2024-07-01,3.5629
+Marche,2024-07-01,0.46511
+Molise,2024-07-01,0.41425
+Piemonte,2024-07-01,1.1886
+Puglia,2024-07-01,1.7718
+Sardegna,2024-07-01,1.8319
+Sicilia,2024-07-01,1.1736
+Toscana,2024-07-01,1.0169
+Trentino-Alto Adige/Südtirol,2024-07-01,0.71664
+Umbria,2024-07-01,1.7396
+Valle d'Aosta/Vallée d'Aoste,2024-07-01,0.57116
+Veneto,2024-07-01,5.7927
+Abruzzo,2024-08-01,0.39082
+Basilicata,2024-08-01,0.33371
+Calabria,2024-08-01,1.1122
+Campania,2024-08-01,0.76437
+Emilia-Romagna,2024-08-01,1.782
+Friuli-Venezia Giulia,2024-08-01,2.4397
+Lazio,2024-08-01,1.9386
+Liguria,2024-08-01,0.88486
+Lombardia,2024-08-01,3.4578
+Marche,2024-08-01,0.47781
+Molise,2024-08-01,0.41027
+Piemonte,2024-08-01,1.0056
+Puglia,2024-08-01,1.786
+Sardegna,2024-08-01,1.8419
+Sicilia,2024-08-01,1.1899
+Toscana,2024-08-01,1.0139
+Trentino-Alto Adige/Südtirol,2024-08-01,0.73963
+Umbria,2024-08-01,1.7336
+Valle d'Aosta/Vallée d'Aoste,2024-08-01,0.80494
+Veneto,2024-08-01,5.6878
+Abruzzo,2024-09-01,0.41515
+Basilicata,2024-09-01,0.31377
+Calabria,2024-09-01,1.1542
+Campania,2024-09-01,0.72224
+Emilia-Romagna,2024-09-01,2.6488
+Friuli-Venezia Giulia,2024-09-01,3.1586
+Lazio,2024-09-01,2.162
+Liguria,2024-09-01,0.92244
+Lombardia,2024-09-01,4.6916
+Marche,2024-09-01,0.58307
+Molise,2024-09-01,0.42405
+Piemonte,2024-09-01,1.175
+Puglia,2024-09-01,1.6978
+Sardegna,2024-09-01,1.8334
+Sicilia,2024-09-01,1.2327
+Toscana,2024-09-01,1.274
+Trentino-Alto Adige/Südtirol,2024-09-01,0.92366
+Umbria,2024-09-01,1.7776
+Valle d'Aosta/Vallée d'Aoste,2024-09-01,1.4284
+Veneto,2024-09-01,6.9359
+Abruzzo,2024-10-01,0.72115
+Basilicata,2024-10-01,0.53501
+Calabria,2024-10-01,1.117
+Campania,2024-10-01,1.0233
+Emilia-Romagna,2024-10-01,6.1461
+Friuli-Venezia Giulia,2024-10-01,8.0134
+Lazio,2024-10-01,2.0346
+Liguria,2024-10-01,1.6621
+Lombardia,2024-10-01,8.4621
+Marche,2024-10-01,2.3916
+Molise,2024-10-01,0.4699
+Piemonte,2024-10-01,4.3125
+Puglia,2024-10-01,1.7514
+Sardegna,2024-10-01,2.1253
+Sicilia,2024-10-01,1.3596
+Toscana,2024-10-01,1.2852
+Trentino-Alto Adige/Südtirol,2024-10-01,6.2328
+Umbria,2024-10-01,2.0785
+Valle d'Aosta/Vallée d'Aoste,2024-10-01,8.5003
+Veneto,2024-10-01,9.7396
+Abruzzo,2024-11-01,1.8237
+Basilicata,2024-11-01,0.67152
+Calabria,2024-11-01,1.6971
+Campania,2024-11-01,1.2313
+Emilia-Romagna,2024-11-01,4.1335
+Friuli-Venezia Giulia,2024-11-01,11.982
+Lazio,2024-11-01,2.7472
+Liguria,2024-11-01,4.7435
+Lombardia,2024-11-01,9.5924
+Marche,2024-11-01,4.2142
+Molise,2024-11-01,1.0424
+Piemonte,2024-11-01,7.0008
+Puglia,2024-11-01,1.9069
+Sardegna,2024-11-01,2.1001
+Sicilia,2024-11-01,1.7812
+Toscana,2024-11-01,2.7343
+Trentino-Alto Adige/Südtirol,2024-11-01,12.479
+Umbria,2024-11-01,2.8625
+Valle d'Aosta/Vallée d'Aoste,2024-11-01,15.634
+Veneto,2024-11-01,9.3644
+Abruzzo,2024-12-01,4.366
+Basilicata,2024-12-01,2.5119
+Calabria,2024-12-01,3.1922
+Campania,2024-12-01,4.7707
+Emilia-Romagna,2024-12-01,9.0618
+Friuli-Venezia Giulia,2024-12-01,11.901
+Lazio,2024-12-01,5.0844
+Liguria,2024-12-01,14.491
+Lombardia,2024-12-01,12.269
+Marche,2024-12-01,6.17
+Molise,2024-12-01,3.0871
+Piemonte,2024-12-01,8.1314
+Puglia,2024-12-01,2.3468
+Sardegna,2024-12-01,3.0787
+Sicilia,2024-12-01,2.3986
+Toscana,2024-12-01,5.8445
+Trentino-Alto Adige/Südtirol,2024-12-01,8.0915
+Umbria,2024-12-01,5.824
+Valle d'Aosta/Vallée d'Aoste,2024-12-01,7.1271
+Veneto,2024-12-01,12.028
+Abruzzo,2025-01-01,3.5304
+Basilicata,2025-01-01,1.7051
+Calabria,2025-01-01,3.2507
+Campania,2025-01-01,4.8139
+Emilia-Romagna,2025-01-01,7.5854
+Friuli-Venezia Giulia,2025-01-01,11.823
+Lazio,2025-01-01,4.3473
+Liguria,2025-01-01,12.299
+Lombardia,2025-01-01,12.982
+Marche,2025-01-01,6.0656
+Molise,2025-01-01,2.3647
+Piemonte,2025-01-01,7.7602
+Puglia,2025-01-01,2.1835
+Sardegna,2025-01-01,2.8386
+Sicilia,2025-01-01,2.0297
+Toscana,2025-01-01,5.4848
+Trentino-Alto Adige/Südtirol,2025-01-01,11.845
+Umbria,2025-01-01,5.5912
+Valle d'Aosta/Vallée d'Aoste,2025-01-01,9.7448
+Veneto,2025-01-01,10.876
+Abruzzo,2025-02-01,1.5823
+Basilicata,2025-02-01,0.6076
+Calabria,2025-02-01,1.6923
+Campania,2025-02-01,1.788
+Emilia-Romagna,2025-02-01,4.4439
+Friuli-Venezia Giulia,2025-02-01,7.8451
+Lazio,2025-02-01,3.8205
+Liguria,2025-02-01,5.9335
+Lombardia,2025-02-01,8.9383
+Marche,2025-02-01,1.3272
+Molise,2025-02-01,0.96735
+Piemonte,2025-02-01,3.5358
+Puglia,2025-02-01,1.27
+Sardegna,2025-02-01,1.9837
+Sicilia,2025-02-01,1.6003
+Toscana,2025-02-01,2.4657
+Trentino-Alto Adige/Südtirol,2025-02-01,6.5646
+Umbria,2025-02-01,2.9333
+Valle d'Aosta/Vallée d'Aoste,2025-02-01,6.8698
+Veneto,2025-02-01,8.5041
+Abruzzo,2025-03-01,0.65818
+Basilicata,2025-03-01,0.41893
+Calabria,2025-03-01,1.2443
+Campania,2025-03-01,1.0887
+Emilia-Romagna,2025-03-01,3.114
+Friuli-Venezia Giulia,2025-03-01,3.8871
+Lazio,2025-03-01,2.0287
+Liguria,2025-03-01,1.125
+Lombardia,2025-03-01,4.2545
+Marche,2025-03-01,1.024
+Molise,2025-03-01,0.44045
+Piemonte,2025-03-01,1.5038
+Puglia,2025-03-01,2.1225
+Sardegna,2025-03-01,6.044
+Sicilia,2025-03-01,1.2475
+Toscana,2025-03-01,1.4194
+Trentino-Alto Adige/Südtirol,2025-03-01,1.8165
+Umbria,2025-03-01,1.9774
+Valle d'Aosta/Vallée d'Aoste,2025-03-01,1.2928
+Veneto,2025-03-01,6.8409
+Abruzzo,2025-04-01,0.47778
+Basilicata,2025-04-01,0.41141
+Calabria,2025-04-01,1.3161
+Campania,2025-04-01,0.80111
+Emilia-Romagna,2025-04-01,2.0376
+Friuli-Venezia Giulia,2025-04-01,2.7403
+Lazio,2025-04-01,2.006
+Liguria,2025-04-01,0.97386
+Lombardia,2025-04-01,3.9281
+Marche,2025-04-01,0.59668
+Molise,2025-04-01,0.47458
+Piemonte,2025-04-01,2.1361
+Puglia,2025-04-01,1.8245
+Sardegna,2025-04-01,2.3257
+Sicilia,2025-04-01,1.2243
+Toscana,2025-04-01,1.1706
+Trentino-Alto Adige/Südtirol,2025-04-01,0.71206
+Umbria,2025-04-01,1.8198
+Valle d'Aosta/Vallée d'Aoste,2025-04-01,0.34292
+Veneto,2025-04-01,6.2715
+Abruzzo,2025-05-01,0.42239
+Basilicata,2025-05-01,0.37055
+Calabria,2025-05-01,1.1092
+Campania,2025-05-01,0.74107
+Emilia-Romagna,2025-05-01,1.8098
+Friuli-Venezia Giulia,2025-05-01,2.962
+Lazio,2025-05-01,1.9098
+Liguria,2025-05-01,0.98578
+Lombardia,2025-05-01,4.5599
+Marche,2025-05-01,0.49636
+Molise,2025-05-01,0.42427
+Piemonte,2025-05-01,3.1499
+Puglia,2025-05-01,1.8002
+Sardegna,2025-05-01,1.9219
+Sicilia,2025-05-01,1.1962
+Toscana,2025-05-01,1.0533
+Trentino-Alto Adige/Südtirol,2025-05-01,1.0145
+Umbria,2025-05-01,1.7669
+Valle d'Aosta/Vallée d'Aoste,2025-05-01,0.31646
+Veneto,2025-05-01,6.4157
+Abruzzo,2025-06-01,0.4088
+Basilicata,2025-06-01,0.36094
+Calabria,2025-06-01,1.0652
+Campania,2025-06-01,0.70273
+Emilia-Romagna,2025-06-01,1.7561
+Friuli-Venezia Giulia,2025-06-01,2.6522
+Lazio,2025-06-01,1.8687
+Liguria,2025-06-01,0.88468
+Lombardia,2025-06-01,4.0338
+Marche,2025-06-01,0.4677
+Molise,2025-06-01,0.39407
+Piemonte,2025-06-01,2.5335
+Puglia,2025-06-01,1.7787
+Sardegna,2025-06-01,1.886
+Sicilia,2025-06-01,1.1681
+Toscana,2025-06-01,1.0335
+Trentino-Alto Adige/Südtirol,2025-06-01,0.60384
+Umbria,2025-06-01,1.7473
+Valle d'Aosta/Vallée d'Aoste,2025-06-01,0.521
+Veneto,2025-06-01,5.7322
+Abruzzo,2025-07-01,0.40529
+Basilicata,2025-07-01,0.35022
+Calabria,2025-07-01,1.0953
+Campania,2025-07-01,0.70956
+Emilia-Romagna,2025-07-01,1.6862
+Friuli-Venezia Giulia,2025-07-01,2.5536
+Lazio,2025-07-01,1.8882
+Liguria,2025-07-01,0.89332
+Lombardia,2025-07-01,3.3656
+Marche,2025-07-01,0.46403
+Molise,2025-07-01,0.38691
+Piemonte,2025-07-01,1.0133
+Puglia,2025-07-01,1.7749
+Sardegna,2025-07-01,1.83
+Sicilia,2025-07-01,1.2008
+Toscana,2025-07-01,1.0173
+Trentino-Alto Adige/Südtirol,2025-07-01,0.85342
+Umbria,2025-07-01,1.7215
+Valle d'Aosta/Vallée d'Aoste,2025-07-01,0.57894
+Veneto,2025-07-01,5.8383
+Abruzzo,2025-08-01,0.40369
+Basilicata,2025-08-01,0.67185
+Calabria,2025-08-01,1.3886
+Campania,2025-08-01,0.73463
+Emilia-Romagna,2025-08-01,1.8055
+Friuli-Venezia Giulia,2025-08-01,2.5514
+Lazio,2025-08-01,1.9291
+Liguria,2025-08-01,0.88689
+Lombardia,2025-08-01,3.241
+Marche,2025-08-01,0.48266
+Molise,2025-08-01,0.39821
+Piemonte,2025-08-01,0.9604
+Puglia,2025-08-01,2.3436
+Sardegna,2025-08-01,1.8352
+Sicilia,2025-08-01,1.2285
+Toscana,2025-08-01,1.0281
+Trentino-Alto Adige/Südtirol,2025-08-01,0.67775
+Umbria,2025-08-01,1.7438
+Valle d'Aosta/Vallée d'Aoste,2025-08-01,0.82615
+Veneto,2025-08-01,5.6997
+Abruzzo,2025-09-01,0.42821
+Basilicata,2025-09-01,0.3126
+Calabria,2025-09-01,1.0906
+Campania,2025-09-01,0.74921
+Emilia-Romagna,2025-09-01,2.3701
+Friuli-Venezia Giulia,2025-09-01,2.7424
+Lazio,2025-09-01,1.9272
+Liguria,2025-09-01,1.0698
+Lombardia,2025-09-01,3.8149
+Marche,2025-09-01,0.6284
+Molise,2025-09-01,0.43291
+Piemonte,2025-09-01,1.17
+Puglia,2025-09-01,1.7773
+Sardegna,2025-09-01,1.824
+Sicilia,2025-09-01,1.2812
+Toscana,2025-09-01,1.0459
+Trentino-Alto Adige/Südtirol,2025-09-01,1.0638
+Umbria,2025-09-01,1.7428
+Valle d'Aosta/Vallée d'Aoste,2025-09-01,1.7592
+Veneto,2025-09-01,5.8118
+Abruzzo,2025-10-01,0.57852
+Basilicata,2025-10-01,0.49135
+Calabria,2025-10-01,1.2376
+Campania,2025-10-01,1.0265
+Emilia-Romagna,2025-10-01,3.0129
+Friuli-Venezia Giulia,2025-10-01,5.5033
+Lazio,2025-10-01,1.9931
+Liguria,2025-10-01,0.97973
+Lombardia,2025-10-01,4.4554
+Marche,2025-10-01,1.1262
+Molise,2025-10-01,0.69396
+Piemonte,2025-10-01,1.8633
+Puglia,2025-10-01,2.2403
+Sardegna,2025-10-01,1.9246
+Sicilia,2025-10-01,1.3734
+Toscana,2025-10-01,1.106
+Trentino-Alto Adige/Südtirol,2025-10-01,2.6248
+Umbria,2025-10-01,1.7753
+Valle d'Aosta/Vallée d'Aoste,2025-10-01,3.309
+Veneto,2025-10-01,7.2787
+Abruzzo,2025-11-01,2.3944
+Basilicata,2025-11-01,0.63351
+Calabria,2025-11-01,1.3883
+Campania,2025-11-01,1.6367
+Emilia-Romagna,2025-11-01,6.1928
+Friuli-Venezia Giulia,2025-11-01,11.456
+Lazio,2025-11-01,2.8085
+Liguria,2025-11-01,6.3994
+Lombardia,2025-11-01,8.628
+Marche,2025-11-01,2.8886
+Molise,2025-11-01,1.3575
+Piemonte,2025-11-01,6.0421
+Puglia,2025-11-01,1.9618
+Sardegna,2025-11-01,2.2289
+Sicilia,2025-11-01,1.712
+Toscana,2025-11-01,2.7955
+Trentino-Alto Adige/Südtirol,2025-11-01,9.0487
+Umbria,2025-11-01,2.7256
+Valle d'Aosta/Vallée d'Aoste,2025-11-01,8.2194
+Veneto,2025-11-01,10.094
+Abruzzo,2025-12-01,11.484
+Basilicata,2025-12-01,2.0367
+Calabria,2025-12-01,3.3424
+Campania,2025-12-01,4.7178
+Emilia-Romagna,2025-12-01,9.948
+Friuli-Venezia Giulia,2025-12-01,13.516
+Lazio,2025-12-01,9.5092
+Liguria,2025-12-01,14.874
+Lombardia,2025-12-01,12.514
+Marche,2025-12-01,7.1562
+Molise,2025-12-01,3.7257
+Piemonte,2025-12-01,8.5197
+Puglia,2025-12-01,3.0933
+Sardegna,2025-12-01,2.9859
+Sicilia,2025-12-01,3.6151
+Toscana,2025-12-01,5.6469
+Trentino-Alto Adige/Südtirol,2025-12-01,11.363
+Umbria,2025-12-01,4.8125
+Valle d'Aosta/Vallée d'Aoste,2025-12-01,8.1948
+Veneto,2025-12-01,11.714
+Abruzzo,2026-01-01,3.5423
+Basilicata,2026-01-01,2.2083
+Calabria,2026-01-01,3.0732
+Campania,2026-01-01,3.9699
+Emilia-Romagna,2026-01-01,10.849
+Friuli-Venezia Giulia,2026-01-01,9.2246
+Lazio,2026-01-01,5.5917
+Liguria,2026-01-01,14.392
+Lombardia,2026-01-01,13.79
+Marche,2026-01-01,5.3056
+Molise,2026-01-01,2.239
+Piemonte,2026-01-01,7.1586
+Puglia,2026-01-01,2.3698
+Sardegna,2026-01-01,3.6145
+Sicilia,2026-01-01,2.9583
+Toscana,2026-01-01,5.8981
+Trentino-Alto Adige/Südtirol,2026-01-01,10.115
+Umbria,2026-01-01,2.7352
+Valle d'Aosta/Vallée d'Aoste,2026-01-01,11.346
+Veneto,2026-01-01,12.912
+Abruzzo,2026-02-01,1.2235
+Basilicata,2026-02-01,0.76309
+Calabria,2026-02-01,1.4193
+Campania,2026-02-01,1.3123
+Emilia-Romagna,2026-02-01,3.7659
+Friuli-Venezia Giulia,2026-02-01,5.7351
+Lazio,2026-02-01,2.4944
+Liguria,2026-02-01,3.011
+Lombardia,2026-02-01,5.2857
+Marche,2026-02-01,3.6269
+Molise,2026-02-01,0.70623
+Piemonte,2026-02-01,2.1565
+Puglia,2026-02-01,2.0522
+Sardegna,2026-02-01,2.1353
+Sicilia,2026-02-01,1.4118
+Toscana,2026-02-01,1.7716
+Trentino-Alto Adige/Südtirol,2026-02-01,4.1567
+Umbria,2026-02-01,2.9022
+Valle d'Aosta/Vallée d'Aoste,2026-02-01,2.8335
+Veneto,2026-02-01,6.8013
+Abruzzo,2026-03-01,0.65158
+Basilicata,2026-03-01,0.62046
+Calabria,2026-03-01,1.744
+Campania,2026-03-01,1.2718
+Emilia-Romagna,2026-03-01,2.107
+Friuli-Venezia Giulia,2026-03-01,3.2512
+Lazio,2026-03-01,2.4846
+Liguria,2026-03-01,1.1515
+Lombardia,2026-03-01,4.1701
+Marche,2026-03-01,0.71616
+Molise,2026-03-01,0.87713
+Piemonte,2026-03-01,1.6881
+Puglia,2026-03-01,2.0503
+Sardegna,2026-03-01,2.3112
+Sicilia,2026-03-01,1.6627
+Toscana,2026-03-01,1.2607
+Trentino-Alto Adige/Südtirol,2026-03-01,1.249
+Umbria,2026-03-01,1.9779
+Valle d'Aosta/Vallée d'Aoste,2026-03-01,1.065
+Veneto,2026-03-01,5.8636
+Abruzzo,2026-04-01,0.53813
+Basilicata,2026-04-01,0.56768
+Calabria,2026-04-01,1.2383
+Campania,2026-04-01,0.83909
+Emilia-Romagna,2026-04-01,1.7516
+Friuli-Venezia Giulia,2026-04-01,2.47
+Lazio,2026-04-01,1.9335
+Liguria,2026-04-01,1.0445
+Lombardia,2026-04-01,3.4976
+Marche,2026-04-01,0.58567
+Molise,2026-04-01,0.57384
+Piemonte,2026-04-01,1.3858
+Puglia,2026-04-01,1.8164
+Sardegna,2026-04-01,1.973
+Sicilia,2026-04-01,1.2845
+Toscana,2026-04-01,1.0408
+Trentino-Alto Adige/Südtirol,2026-04-01,0.5731
+Umbria,2026-04-01,1.7718
+Valle d'Aosta/Vallée d'Aoste,2026-04-01,0.24898
+Veneto,2026-04-01,5.6007
+Abruzzo,2026-05-01,0.42954
+Basilicata,2026-05-01,0.46677
+Calabria,2026-05-01,1.164
+Campania,2026-05-01,0.74275
+Emilia-Romagna,2026-05-01,1.7543
+Friuli-Venezia Giulia,2026-05-01,2.4256
+Lazio,2026-05-01,1.9415
+Liguria,2026-05-01,0.87118
+Lombardia,2026-05-01,3.9518
+Marche,2026-05-01,0.48541
+Molise,2026-05-01,0.48422
+Piemonte,2026-05-01,3.3454
+Puglia,2026-05-01,1.7695
+Sardegna,2026-05-01,1.9579
+Sicilia,2026-05-01,1.2337
+Toscana,2026-05-01,1.0281
+Trentino-Alto Adige/Südtirol,2026-05-01,0.54844
+Umbria,2026-05-01,1.7487
+Valle d'Aosta/Vallée d'Aoste,2026-05-01,0.30161
+Veneto,2026-05-01,5.5494
+Abruzzo,2026-06-01,0.41051
+Basilicata,2026-06-01,0.45526
+Calabria,2026-06-01,1.0904
+Campania,2026-06-01,0.71913
+Emilia-Romagna,2026-06-01,1.628
+Friuli-Venezia Giulia,2026-06-01,2.4361
+Lazio,2026-06-01,1.853
+Liguria,2026-06-01,0.84358
+Lombardia,2026-06-01,3.6585
+Marche,2026-06-01,0.45458
+Molise,2026-06-01,0.46126
+Piemonte,2026-06-01,1.3505
+Puglia,2026-06-01,1.7701
+Sardegna,2026-06-01,1.8994
+Sicilia,2026-06-01,1.198
+Toscana,2026-06-01,1.0107
+Trentino-Alto Adige/Südtirol,2026-06-01,0.84845
+Umbria,2026-06-01,1.7401
+Valle d'Aosta/Vallée d'Aoste,2026-06-01,0.47218
+Veneto,2026-06-01,5.9359
+Abruzzo,2026-07-01,0.40463
+Basilicata,2026-07-01,0.42239
+Calabria,2026-07-01,1.121
+Campania,2026-07-01,0.71198
+Emilia-Romagna,2026-07-01,1.6685
+Friuli-Venezia Giulia,2026-07-01,2.4529
+Lazio,2026-07-01,1.9058
+Liguria,2026-07-01,0.8561
+Lombardia,2026-07-01,3.1228
+Marche,2026-07-01,0.45754
+Molise,2026-07-01,0.44725
+Piemonte,2026-07-01,0.91984
+Puglia,2026-07-01,1.7744
+Sardegna,2026-07-01,1.901
+Sicilia,2026-07-01,1.2624
+Toscana,2026-07-01,1.0137
+Trentino-Alto Adige/Südtirol,2026-07-01,0.63677
+Umbria,2026-07-01,1.7201
+Valle d'Aosta/Vallée d'Aoste,2026-07-01,0.59096
+Veneto,2026-07-01,5.8091
+Abruzzo,2026-08-01,0.40208
+Basilicata,2026-08-01,0.39099
+Calabria,2026-08-01,1.14
+Campania,2026-08-01,0.72407
+Emilia-Romagna,2026-08-01,1.806
+Friuli-Venezia Giulia,2026-08-01,2.4426
+Lazio,2026-08-01,1.9222
+Liguria,2026-08-01,0.86435
+Lombardia,2026-08-01,3.2579
+Marche,2026-08-01,0.45557
+Molise,2026-08-01,0.42704
+Piemonte,2026-08-01,0.98357
+Puglia,2026-08-01,1.7545
+Sardegna,2026-08-01,1.8853
+Sicilia,2026-08-01,1.3044
+Toscana,2026-08-01,1.0097
+Trentino-Alto Adige/Südtirol,2026-08-01,0.71503
+Umbria,2026-08-01,1.7098
+Valle d'Aosta/Vallée d'Aoste,2026-08-01,0.96784
+Veneto,2026-08-01,5.5943
+Abruzzo,2026-09-01,0.41636
+Basilicata,2026-09-01,0.40209
+Calabria,2026-09-01,1.1343
+Campania,2026-09-01,0.74273
+Emilia-Romagna,2026-09-01,2.1741
+Friuli-Venezia Giulia,2026-09-01,2.651
+Lazio,2026-09-01,1.9246
+Liguria,2026-09-01,0.86053
+Lombardia,2026-09-01,3.4856
+Marche,2026-09-01,0.55133
+Molise,2026-09-01,0.47907
+Piemonte,2026-09-01,1.1274
+Puglia,2026-09-01,1.8231
+Sardegna,2026-09-01,1.8792
+Sicilia,2026-09-01,1.3096
+Toscana,2026-09-01,1.0099
+Trentino-Alto Adige/Südtirol,2026-09-01,1.0636
+Umbria,2026-09-01,1.7034
+Valle d'Aosta/Vallée d'Aoste,2026-09-01,1.7545
+Veneto,2026-09-01,5.7364
+Abruzzo,2026-10-01,0.52259
+Basilicata,2026-10-01,0.46972
+Calabria,2026-10-01,1.1394
+Campania,2026-10-01,0.8604
+Emilia-Romagna,2026-10-01,2.7716
+Friuli-Venezia Giulia,2026-10-01,4.6445
+Lazio,2026-10-01,1.9734
+Liguria,2026-10-01,1.1964
+Lombardia,2026-10-01,4.9505
+Marche,2026-10-01,0.8841
+Molise,2026-10-01,0.56474
+Piemonte,2026-10-01,2.6915
+Puglia,2026-10-01,1.8666
+Sardegna,2026-10-01,1.9511
+Sicilia,2026-10-01,1.4408
+Toscana,2026-10-01,1.1884
+Trentino-Alto Adige/Südtirol,2026-10-01,3.44
+Umbria,2026-10-01,1.7711
+Valle d'Aosta/Vallée d'Aoste,2026-10-01,5.7118
+Veneto,2026-10-01,6.372
+Abruzzo,2026-11-01,2.8951
+Basilicata,2026-11-01,0.87653
+Calabria,2026-11-01,1.9822
+Campania,2026-11-01,2.5063
+Emilia-Romagna,2026-11-01,10.616
+Friuli-Venezia Giulia,2026-11-01,10.172
+Lazio,2026-11-01,3.5777
+Liguria,2026-11-01,8.8337
+Lombardia,2026-11-01,10.88
+Marche,2026-11-01,2.4038
+Molise,2026-11-01,1.2219
+Piemonte,2026-11-01,7.4727
+Puglia,2026-11-01,1.4297
+Sardegna,2026-11-01,2.3843
+Sicilia,2026-11-01,2.0352
+Toscana,2026-11-01,3.851
+Trentino-Alto Adige/Südtirol,2026-11-01,11.544
+Umbria,2026-11-01,4.1213
+Valle d'Aosta/Vallée d'Aoste,2026-11-01,17.441
+Veneto,2026-11-01,10.251
