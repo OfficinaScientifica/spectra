@@ -35,16 +35,14 @@ def luoghi_di(ind_id: str) -> dict:
     return luoghi
 
 
-def periodi(ind: dict, ultimi_mesi: int | None) -> list[pd.Timestamp]:
-    a0, a1 = ind["anni"]
-    oggi = pd.Timestamp.today().normalize()
-    fine = min(pd.Timestamp(a1, 12, 1), oggi.replace(day=1) - pd.offsets.MonthBegin(1))
-    if ind["base"] == "year":
-        tutti = list(pd.date_range(f"{a0}-01-01", f"{min(a1, oggi.year - 1)}-01-01", freq="YS"))
-    else:
-        tutti = list(pd.date_range(f"{a0}-01-01", fine, freq="MS"))
+def periodi(ind_id: str, ultimi_mesi: int | None) -> list[pd.Timestamp]:
+    ind = INDICATORI[ind_id]
+    a0, _ = m.anni(ind_id)
+    fine = m.ultimo_periodo(ind_id)
+    freq = "YS" if ind["base"] == "year" else "MS"
+    tutti = list(pd.date_range(f"{a0}-01-01", fine, freq=freq))
     if ultimi_mesi:
-        limite = oggi - pd.DateOffset(months=ultimi_mesi + 1)
+        limite = pd.Timestamp.today().normalize() - pd.DateOffset(months=ultimi_mesi + ind.get("ritardo", 1))
         tutti = [t for t in tutti if t >= limite]
     return tutti
 
@@ -94,7 +92,7 @@ def main() -> None:
 
     for ind_id in a.indicatori:
         ind = INDICATORI[ind_id]
-        inizi = periodi(ind, a.ultimi_mesi)
+        inizi = periodi(ind_id, a.ultimi_mesi)
         print(f"\n{ind_id} – {ind['nome']} ({len(inizi)} periodi)")
         for bersaglio in ("Regioni", "Province", "luoghi"):
             try:

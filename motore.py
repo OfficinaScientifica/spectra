@@ -93,6 +93,30 @@ def bersagli(livello_o_luoghi, luoghi: dict | None = None) -> list[dict]:
 # Periodi
 # ---------------------------------------------------------------------------
 
+def ultimo_periodo(ind_id: str) -> pd.Timestamp:
+    """Primo giorno dell'ultimo mese (o anno) per cui i dati dovrebbero essere già pubblicati."""
+    ind = INDICATORI[ind_id]
+    if ind["base"] == "year":
+        return pd.Timestamp(ind["anni"][1], 1, 1)
+    oggi = pd.Timestamp.today().normalize()
+    if ind.get("ritardo", 1) == 0:
+        return oggi.replace(day=1)
+    return (oggi.replace(day=1) - pd.DateOffset(months=ind["ritardo"])).normalize()
+
+
+def anni(ind_id: str) -> tuple[int, int]:
+    """Primo e ultimo anno con dati."""
+    a0, a1 = INDICATORI[ind_id]["anni"]
+    return a0, a1 if a1 is not None else ultimo_periodo(ind_id).year
+
+
+def disponibili(ind_id: str, inizi: list[pd.Timestamp]) -> list[pd.Timestamp]:
+    """Toglie i periodi non ancora pubblicati (per i giorni: fino a ieri)."""
+    ultimo = ultimo_periodo(ind_id)
+    ieri = pd.Timestamp.today().normalize() - pd.Timedelta(days=1)
+    return [t for t in inizi if t <= ultimo and t <= ieri]
+
+
 def inizi_periodi(inizio: pd.Timestamp, fine: pd.Timestamp, passo: str, base: str = "month") -> list[pd.Timestamp]:
     """Date di inizio dei periodi da calcolare. Stagioni e anni si calcolano dai mesi
     (o dagli anni, per i dati che esistono solo una volta l'anno)."""
@@ -274,7 +298,7 @@ def verifica_indicatori() -> list[dict]:
     risultati = []
     aree = bersagli("Regioni")
     for ind_id, ind in INDICATORI.items():
-        anno = min(ind["anni"][1], 2024)
+        anno = min(anni(ind_id)[1], 2024)
         annuale = ind["base"] == "year"
         try:
             d = calcola_gee(ind_id, aree, [f"{anno}-01-01" if annuale else f"{anno}-07-01"],

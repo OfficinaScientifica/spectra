@@ -5,7 +5,7 @@ Interfaccia di SPECTRA: grafici, mappe e pagina di ogni modulo.
 from __future__ import annotations
 
 import math
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
@@ -50,7 +50,8 @@ def ottieni(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], passo: str, 
     """Valori dell'indicatore per ogni area (o luogo) e periodo.
     Dimostrativa: inventati. Reale: prima i file precalcolati, poi Earth Engine per ciò che manca."""
     luoghi = luoghi or {}
-    if bersaglio == "luoghi" and not luoghi:
+    inizi = m.disponibili(ind_id, inizi)
+    if not inizi or (bersaglio == "luoghi" and not luoghi):
         return pd.DataFrame(columns=["nome", "inizio", "valore"])
     aree = m.bersagli(bersaglio, luoghi)
     if not reale():
@@ -205,12 +206,13 @@ def figura_animata(confini: dict, fotogrammi: pd.DataFrame, ind: dict, limiti: l
 # Pagina di un modulo
 # ---------------------------------------------------------------------------
 
-def _scegli_periodo_animazione(ind: dict, passo: str, chiave: str) -> tuple[pd.Timestamp, pd.Timestamp] | None:
-    a0, a1 = ind["anni"]
+def _scegli_periodo_animazione(ind_id: str, ind: dict, passo: str, chiave: str) -> tuple[pd.Timestamp, pd.Timestamp] | None:
+    a0, a1 = m.anni(ind_id)
     limiti_passo = {"Giorno per giorno": 92, "Settimana per settimana": 730}
     if passo in limiti_passo:
-        predefinito = {"Giorno per giorno": (date(2025, 1, 1), date(2025, 2, 28)),
-                       "Settimana per settimana": (date(2025, 1, 1), date(2025, 12, 31))}[passo]
+        oggi = date.today()
+        predefinito = {"Giorno per giorno": (oggi - timedelta(days=60), oggi - timedelta(days=2)),
+                       "Settimana per settimana": (oggi - timedelta(days=365), oggi - timedelta(days=2))}[passo]
         scelta = st.date_input("Dal … al …", value=predefinito, min_value=date(2018, 7, 1),
                                max_value=date.today(), format="DD/MM/YYYY", key=f"date_{chiave}")
         if not isinstance(scelta, (list, tuple)) or len(scelta) != 2:
@@ -242,7 +244,7 @@ def pagina_modulo(modulo: dict) -> None:
     ind_id = nomi_ind[scelto]
     ind = INDICATORI[ind_id]
     chiave = f"{modulo['id']}_{ind_id}"
-    a0, a1 = ind["anni"]
+    a0, a1 = m.anni(ind_id)
 
     scheda_mappa, scheda_tempo, scheda_info = st.tabs(["🗺️ Mappa dell'Italia", "📈 Luoghi nel tempo", "📖 Cosa stai guardando"])
 
@@ -279,6 +281,11 @@ def pagina_modulo(modulo: dict) -> None:
                 somma = " (somma dei mesi)" if ind["modo"] == "somma" and not annuale else ""
                 st.caption(f"{ind['nome']} · {periodo}{somma}. Passa il mouse su un'area per leggere il valore. "
                            f"Aree senza colore = nessun dato. Fonte: {ind['fonte']}.")
+                ultimo = m.ultimo_periodo(ind_id)
+                if not annuale and max(inizi) >= ultimo:
+                    st.caption(f"⏳ Periodo non ancora completo: i dati arrivano fino a "
+                               f"{m.NOMI_MESI[ultimo.month - 1]} {ultimo.year}"
+                               f"{' (mese in corso compreso)' if ind.get('ritardo', 1) == 0 else ''}.")
             with col_classifica:
                 ordinati = valori.dropna().sort_values("valore", ascending=False)
                 st.markdown(f"**Valori più alti** ({ind['unita']})")
@@ -298,7 +305,7 @@ def pagina_modulo(modulo: dict) -> None:
             predefinito = "Settimana per settimana" if "Settimana per settimana" in passi else passi[0]
             passo = st.selectbox("Passo dell'animazione", passi, index=passi.index(predefinito), key=f"passo_{chiave}")
         with b:
-            periodo_anim = _scegli_periodo_animazione(ind, passo, chiave)
+            periodo_anim = _scegli_periodo_animazione(ind_id, ind, passo, chiave)
         if passo == "Giorno per giorno":
             st.caption("Un singolo giorno ha molti buchi: con nuvole o neve il satellite non misura.")
         if periodo_anim is not None:

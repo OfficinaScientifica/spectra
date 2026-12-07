@@ -2,6 +2,8 @@
 I moduli di SPECTRA e i loro indicatori.
 
 Ogni indicatore dice:
+- anni disponibili: (primo anno, None) significa "fino all'ultimo mese pubblicato"
+- ritardo: quanti mesi passano, circa, prima che i dati di un mese siano pubblicati
 - quale dato satellitare usare su Google Earth Engine e come trasformarlo ("immagine")
 - unità di misura, colori, anni disponibili, passi temporali possibili
 - se i valori di un periodo si fanno in media o si sommano (es. le piogge di un anno si sommano)
@@ -194,7 +196,7 @@ def _indicatore_aria(gid):
     nome, sigla, banda, fattore, unita, palette, demo = _ARIA_GAS[gid]
     vis = {"no2": (0, 150), "ch4": (1850, 1980), "o3": (280, 380), "so2": (0, 300), "co": (20, 50), "hcho": (0, 300)}[gid]
     return dict(
-        nome=nome, unita=unita, palette=palette, anni=(2019, 2025), base="month", modo="media",
+        nome=nome, ritardo=0, unita=unita, palette=palette, anni=(2019, None), base="month", modo="media",
         passi=["Giorno per giorno", "Settimana per settimana", "Mese per mese", "Stagione per stagione", "Anno per anno"],
         scala=1113.2, vis=vis, fonte="Copernicus Sentinel-5P (TROPOMI), prodotti L3 OFFL",
         immagine=lambda ee, i, f, s=sigla, b=banda, k=fattore: media_collezione(ee, S5P.format(s), b, i, f, k),
@@ -209,7 +211,7 @@ PASSI_MENSILI = ["Mese per mese", "Stagione per stagione", "Anno per anno"]
 INDICATORI.update({
     # ---------------- ACQUA ----------------
     "acqua_superficie": dict(
-        nome="Acqua in superficie", unita="% dell'area", palette="Blues", anni=(2017, 2025), base="month", modo="media",
+        nome="Acqua in superficie", ritardo=0, unita="% dell'area", palette="Blues", anni=(2017, None), base="month", modo="media",
         passi=PASSI_MENSILI, scala=300, vis=(0, 100),
         fonte="Dynamic World (Google, da Copernicus Sentinel-2)",
         immagine=lambda ee, i, f: media_collezione(ee, "GOOGLE/DYNAMICWORLD/V1", "label", i, f, 100,
@@ -230,7 +232,7 @@ o laghi che si ritirano; un aumento, piene o risaie allagate in primavera.
 """,
     ),
     "acqua_pioggia": dict(
-        nome="Precipitazioni", unita="mm", palette="YlGnBu", anni=(2017, 2025), base="month", modo="somma",
+        nome="Precipitazioni", ritardo=3, unita="mm", palette="YlGnBu", anni=(2017, None), base="month", modo="somma",
         passi=PASSI_MENSILI, scala=11132, vis=(0, 300), fonte="Copernicus ERA5-Land (ECMWF), medie mensili",
         immagine=lambda ee, i, f: media_collezione(ee, ERA5_MESE, "total_precipitation_sum", i, f, 1000),
         demo=dict(base=75, ampiezza=0.35, picco=11, rumore=0.35, minimo=0,
@@ -249,7 +251,7 @@ Per l'anno intero i mesi si sommano.
 """,
     ),
     "acqua_suolo": dict(
-        nome="Umidità del suolo", unita="% del volume", palette="YlGnBu", anni=(2017, 2025), base="month", modo="media",
+        nome="Umidità del suolo", ritardo=3, unita="% del volume", palette="YlGnBu", anni=(2017, None), base="month", modo="media",
         passi=PASSI_MENSILI, scala=11132, vis=(5, 45), fonte="Copernicus ERA5-Land (ECMWF), medie mensili",
         immagine=lambda ee, i, f: media_collezione(ee, ERA5_MESE, "volumetric_soil_water_layer_1", i, f, 100),
         demo=dict(base=28, ampiezza=0.25, picco=2, rumore=0.06,
@@ -264,7 +266,7 @@ soffrono e i boschi diventano più facili da incendiare. D'estate cala ovunque, 
     ),
     # ---------------- FUOCO E FORESTE ----------------
     "fuoco_bruciato": dict(
-        nome="Area bruciata", unita="% del territorio", palette="YlOrRd", anni=(2017, 2025), base="month", modo="somma",
+        nome="Area bruciata", ritardo=2, unita="% del territorio", palette="YlOrRd", anni=(2017, None), base="month", modo="somma",
         passi=PASSI_MENSILI, scala=500, vis=(0, 5), fonte="NASA MODIS MCD64A1 (aree bruciate, 500 m)",
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MCD64A1", "BurnDate", i, f, 100,
                                                    trasforma=lambda img: img.gt(0)),
@@ -283,7 +285,7 @@ improvvisamente scura e smette di riflettere la luce infrarossa come fa la veget
 """,
     ),
     "foreste_ndvi": dict(
-        nome="Vigore della vegetazione (NDVI)", unita="indice da −1 a 1", palette="YlGn", anni=(2017, 2025),
+        nome="Vigore della vegetazione (NDVI)", ritardo=1, unita="indice da −1 a 1", palette="YlGn", anni=(2017, None),
         base="month", modo="media", passi=PASSI_MENSILI, scala=1000, vis=(0, 0.9),
         fonte="NASA MODIS MOD13A2 (indice di vegetazione, 1 km)",
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MOD13A2", "NDVI", i, f, 0.0001),
@@ -301,7 +303,7 @@ Sale in primavera, cala con la siccità estiva e dopo gli incendi.
 """,
     ),
     "foreste_perdita": dict(
-        nome="Bosco perso nell'anno", unita="% dell'area", palette="Reds", anni=(2017, 2024), base="year", modo="media",
+        nome="Bosco perso nell'anno", ritardo=0, unita="% dell'area", palette="Reds", anni=(2017, 2024), base="year", modo="media",
         passi=["Anno per anno"], scala=300, vis=(0, 2),
         fonte="Global Forest Change (Università del Maryland, da Landsat, 30 m)",
         immagine=lambda ee, i, f: ee.Image(HANSEN).select("lossyear")
@@ -319,7 +321,7 @@ Veneto, Trentino e Friuli: nella mappa del 2018-2019 il Nord-Est si accende.
     ),
     # ---------------- CALORE ----------------
     "calore_giorno": dict(
-        nome="Temperatura del suolo di giorno", unita="°C", palette="Inferno", anni=(2017, 2025), base="month",
+        nome="Temperatura del suolo di giorno", ritardo=1, unita="°C", palette="Inferno", anni=(2017, None), base="month",
         modo="media", passi=PASSI_MENSILI, scala=1000, vis=(0, 50), fonte="NASA MODIS MOD11A2 (temperatura superficiale, 1 km)",
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MOD11A2", "LST_Day_1km", i, f, 0.02, -273.15),
         demo=dict(modello="additivo", base=25, ampiezza=13, picco=7.3, rumore=1.2,
@@ -336,7 +338,7 @@ il satellite la misura e la converte in temperatura.
 """,
     ),
     "calore_notte": dict(
-        nome="Temperatura del suolo di notte", unita="°C", palette="Inferno", anni=(2017, 2025), base="month",
+        nome="Temperatura del suolo di notte", ritardo=1, unita="°C", palette="Inferno", anni=(2017, None), base="month",
         modo="media", passi=PASSI_MENSILI, scala=1000, vis=(-10, 30), fonte="NASA MODIS MOD11A2 (temperatura superficiale, 1 km)",
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MOD11A2", "LST_Night_1km", i, f, 0.02, -273.15),
         demo=dict(modello="additivo", base=10, ampiezza=9, picco=7.5, rumore=0.8,
@@ -351,7 +353,7 @@ Le notti calde sono quelle che pesano di più sulla salute durante le ondate di 
 """,
     ),
     "calore_aria": dict(
-        nome="Temperatura dell'aria a 2 metri", unita="°C", palette="Inferno", anni=(2017, 2025), base="month",
+        nome="Temperatura dell'aria a 2 metri", ritardo=3, unita="°C", palette="Inferno", anni=(2017, None), base="month",
         modo="media", passi=PASSI_MENSILI, scala=11132, vis=(-10, 30), fonte="Copernicus ERA5-Land (ECMWF), medie mensili",
         immagine=lambda ee, i, f: media_collezione(ee, ERA5_MESE, "temperature_2m", i, f, 1, -273.15),
         demo=dict(modello="additivo", base=14, ampiezza=9, picco=7.4, rumore=0.6, trend=0.08,
@@ -367,7 +369,7 @@ Confrontando gli anni si vede il riscaldamento in corso.
     ),
     # ---------------- NEVE ----------------
     "neve_copertura": dict(
-        nome="Copertura nevosa", unita="% dell'area", palette="Blues", anni=(2017, 2025), base="month", modo="media",
+        nome="Copertura nevosa", ritardo=1, unita="% dell'area", palette="Blues", anni=(2017, None), base="month", modo="media",
         passi=PASSI_MENSILI, scala=500, vis=(0, 100), fonte="NASA MODIS MOD10A1 (copertura nevosa giornaliera, 500 m)",
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MOD10A1", "NDSI_Snow_Cover", i, f, 1,
                                                    trasforma=lambda img: img.updateMask(img.lte(100))),
@@ -385,7 +387,7 @@ ha prosciugato il Po.
 """,
     ),
     "neve_acqua": dict(
-        nome="Neve al suolo (equivalente in acqua)", unita="mm", palette="PuBu", anni=(2017, 2025), base="month",
+        nome="Neve al suolo (equivalente in acqua)", ritardo=3, unita="mm", palette="PuBu", anni=(2017, None), base="month",
         modo="media", passi=PASSI_MENSILI, scala=11132, vis=(0, 300), fonte="Copernicus ERA5-Land (ECMWF), medie mensili",
         immagine=lambda ee, i, f: media_collezione(ee, ERA5_MESE, "snow_depth_water_equivalent", i, f, 1000),
         demo=dict(base=12, ampiezza=1.0, picco=2.5, rumore=0.25, minimo=0,
@@ -400,7 +402,7 @@ alimentando fiumi, laghi e centrali idroelettriche. Poca neve oggi significa fiu
     ),
     # ---------------- LUCI NOTTURNE ----------------
     "luci_notte": dict(
-        nome="Luminosità notturna", unita="nW/cm²/sr", palette="Magma", anni=(2017, 2025), base="month", modo="media",
+        nome="Luminosità notturna", ritardo=2, unita="nW/cm²/sr", palette="Magma", anni=(2017, None), base="month", modo="media",
         passi=PASSI_MENSILI, scala=500, vis=(0, 60), fonte="NOAA VIIRS DNB, composizioni mensili",
         immagine=lambda ee, i, f: media_collezione(ee, "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG", "avg_rad", i, f),
         demo=dict(base=4, ampiezza=0.05, picco=12, rumore=0.06, trend=-0.01, minimo=0,
