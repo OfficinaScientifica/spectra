@@ -498,8 +498,40 @@ def figura_linee(serie: pd.DataFrame, unita_txt: str, altezza: int = 460, legend
                          margin=dict(l=10 if legenda else 34, r=10, t=40 if legenda else 10, b=10), hovermode="x unified",
                          dragmode=False,
                          showlegend=legenda, legend=dict(orientation="h", y=1.12, font=dict(color=TESTO)),
-                         yaxis=dict(title=unita_txt if legenda else None, gridcolor=GRIGLIA, zeroline=False),
+                         yaxis=dict(title=unita_txt if legenda else None, gridcolor=GRIGLIA, zeroline=False, automargin=True),
                          xaxis=dict(gridcolor=GRIGLIA, tickformat="%m/%Y"))
+    return figura
+
+
+COLORI_ANNI = ["#7AA2FF", "#5BE3A3", "#B98CFF", "#F4A261", "#FF7A90", "#E9F5FF", "#9AD1D4", "#C3B1E1"]
+
+
+def figura_anni(serie: pd.DataFrame, unita_txt: str, normale: pd.Series | None = None, altezza: int = 460) -> go.Figure:
+    """Un luogo, un anno per linea, mesi sull'asse orizzontale: si vede subito quale anno è stato diverso.
+    L'anno più recente è in evidenza; il normale 2019–2023 (se c'è) è tratteggiato."""
+    mesi_txt = tr.MESI[lingua()]
+    d = serie.assign(anno=serie["inizio"].dt.year, m=serie["inizio"].dt.month)
+    anni_l = sorted(d["anno"].unique())
+    figura = go.Figure()
+    if normale is not None and not normale.dropna().empty:
+        figura.add_trace(go.Scatter(x=[mesi_txt[i - 1] for i in normale.index], y=normale.values,
+                                    name=f"{t('Normale')} {m.ANNI_NORMALE[0]}–{m.ANNI_NORMALE[1]}", mode="lines",
+                                    line=dict(color=TENUE, width=2, dash="dash"),
+                                    hovertemplate=f"{t('Normale')}: %{{y:,.2f}} {unita_txt}<extra></extra>"))
+    for i, anno in enumerate(anni_l):
+        da = d[d["anno"] == anno].sort_values("m")
+        ultimo = anno == anni_l[-1]
+        colore = ACCENTO if ultimo else COLORI_ANNI[(len(anni_l) - 2 - i) % len(COLORI_ANNI)]
+        figura.add_trace(go.Scatter(x=[mesi_txt[k - 1] for k in da["m"]], y=da["valore"], name=str(anno),
+                                    mode="lines+markers", opacity=1 if ultimo else 0.8,
+                                    line=dict(color=colore, width=4 if ultimo else 2), marker=dict(size=7 if ultimo else 4),
+                                    hovertemplate=f"<b>{anno}</b>: %{{y:,.2f}} {unita_txt}<extra></extra>"))
+    figura.update_layout(height=altezza, paper_bgcolor=PANNELLO, plot_bgcolor=PANNELLO, font=dict(color=TESTO),
+                         margin=dict(l=10, r=10, t=10, b=10), hovermode="x unified", dragmode=False,
+                         legend=dict(orientation="h", x=0, y=-0.1, yanchor="top", font=dict(color=TESTO)),
+                         yaxis=dict(title=unita_txt, gridcolor=GRIGLIA, zeroline=False, automargin=True),
+                         xaxis=dict(gridcolor=GRIGLIA, type="category", categoryorder="array", categoryarray=mesi_txt,
+                                    automargin=True))
     return figura
 
 
@@ -735,9 +767,16 @@ def pagina_modulo(modulo: dict) -> None:
         scelti = st.multiselect(t("Cerca un comune o scegli un luogo ★"), opzioni,
                                 default=[f"★ {k}" for k in list(preimpostati)[:2]], key=f"luo_{chiave}",
                                 placeholder=t("Scrivi il nome di un comune…"))
+        sovrapposti = False
+        if not annuale:
+            vista_l = st.segmented_control(
+                t("Grafico"), ["linea", "anni"], default="linea", key=f"vistal_{chiave}", required=True,
+                format_func=lambda x: t("📈 Linea del tempo") if x == "linea" else t("🗓️ Anni sovrapposti"))
+            sovrapposti = vista_l == "anni"
         c2, c3 = st.columns(2)
         raggio = c2.slider(t("Raggio per i comuni (km)"), 2, 30, 10, key=f"rag_{chiave}")
-        anni_l = c3.slider(t("Anni"), a0, a1, (max(a0, a1 - 3), a1), key=f"anniluo_{chiave}")
+        anni_l = c3.slider(t("Anni"), a0, a1, (max(a0, a1 - (5 if sovrapposti else 3)), a1),
+                           key=f"anniluo_{chiave}_{'s' if sovrapposti else 'l'}")
         if not scelti:
             st.info(t("Scrivi il nome di un comune o scegli un luogo per vedere come cambia nel tempo."))
         else:
@@ -767,14 +806,48 @@ def pagina_modulo(modulo: dict) -> None:
                     griglia([kpi(f"{t('Media')} · {principale}", fmt(d0["valore"].mean()), u),
                              kpi(t("Il più alto"), quando(alto["inizio"]), f"{fmt(alto['valore'])} {u}"),
                              kpi(t("Il più basso"), quando(basso["inizio"]), f"{fmt(basso['valore'])} {u}")])
-                st.plotly_chart(figura_linee(serie, u), width="stretch", theme=None, config=CONFIG_GRAFICI)
+                if sovrapposti:
+                    c4, c5 = st.columns([2, 1], vertical_alignment="bottom")
+                    luogo_s = c4.selectbox(t("Luogo da confrontare"), list(luoghi), key=f"luogos_{chiave}") \
+                        if len(luoghi) > 1 else principale
+                    con_normale = c5.toggle(t("Aggiungi il normale"), key=f"norms_{chiave}",
+                                            help=t("Media 2019–2023 di ogni mese: richiede qualche secondo in più."))
+                    normale_mesi = None
+                    if con_normale:
+                        n0 = max(m.ANNI_NORMALE[0], a0)
+                        inizi_n = list(pd.date_range(pd.Timestamp(n0, 1, 1), pd.Timestamp(m.ANNI_NORMALE[1], 12, 1), freq="MS"))
+                        try:
+                            with st.spinner(t("Calcolo in corso…")):
+                                dn = ottieni(ind_id, "luoghi", inizi_n, passo_l, {luogo_s: luoghi[luogo_s]})
+                            dn = dn[dn["nome"] == luogo_s]
+                            if not dn.empty:
+                                normale_mesi = dn.groupby(dn["inizio"].dt.month)["valore"].mean()
+                        except Exception as e:  # noqa: BLE001
+                            st.caption(f"{t('Errore nel calcolo')}: {e}")
+                    ds = serie[serie["nome"] == luogo_s]
+                    st.plotly_chart(figura_anni(ds, u, normale_mesi, altezza=540 if da_telefono() else 480), width="stretch", theme=None, config=CONFIG_GRAFICI)
+                    st.caption(t("Ogni linea è un anno: l'anno più recente è quello più spesso e luminoso. "
+                                 "Passa il dito o il mouse su un mese per confrontare i valori."))
+                else:
+                    st.plotly_chart(figura_linee(serie, u), width="stretch", theme=None, config=CONFIG_GRAFICI)
                 st.caption(f"{t('Ogni valore è la media su un cerchio intorno al luogo.')} {t('Fonte')}: {ind['fonte']}.")
                 with st.expander(t("Tabella dei dati")):
-                    tabella = serie.pivot_table(index="inizio", columns="nome", values="valore").round(3)
-                    tabella.index = tabella.index.strftime("%Y" if annuale else "%Y-%m")
+                    if sovrapposti:
+                        ds = serie[serie["nome"] == luogo_s]
+                        tabella = ds.assign(anno=ds["inizio"].dt.year, mese_n=ds["inizio"].dt.month) \
+                            .pivot_table(index="mese_n", columns="anno", values="valore").round(3)
+                        tabella.columns = [str(c) for c in tabella.columns]
+                        if normale_mesi is not None:
+                            tabella[t("Normale")] = normale_mesi.reindex(tabella.index).round(3).values
+                        tabella.index = [tr.MESI[lingua()][i - 1] for i in tabella.index]
+                        nome_csv = f"spectra_{ind_id}_anni.csv"
+                    else:
+                        tabella = serie.pivot_table(index="inizio", columns="nome", values="valore").round(3)
+                        tabella.index = tabella.index.strftime("%Y" if annuale else "%Y-%m")
+                        nome_csv = f"spectra_{ind_id}_luoghi.csv"
                     st.dataframe(tabella, width="stretch")
                     st.download_button(t("⬇️ Scarica CSV"), tabella.to_csv().encode("utf-8"),
-                                       file_name=f"spectra_{ind_id}_luoghi.csv", mime="text/csv", key=f"csvl_{chiave}")
+                                       file_name=nome_csv, mime="text/csv", key=f"csvl_{chiave}")
 
     # ------------------------------------------------------------- condividi
     with scheda_condividi:

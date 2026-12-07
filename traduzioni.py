@@ -69,6 +69,11 @@ UI = {
     "Nessun dato per l'animazione in questo periodo.": "No data for the animation in this period.",
     "Cerca un comune o scegli un luogo ★": "Search a municipality or pick a place ★",
     "Scrivi il nome di un comune…": "Type the name of a municipality…",
+    "Grafico": "Chart", "📈 Linea del tempo": "📈 Timeline", "🗓️ Anni sovrapposti": "🗓️ Years overlaid",
+    "Luogo da confrontare": "Place to compare", "Aggiungi il normale": "Add the normal", "Normale": "Normal",
+    "Media 2019–2023 di ogni mese: richiede qualche secondo in più.": "2019–2023 average for each month: takes a few more seconds.",
+    "Ogni linea è un anno: l'anno più recente è quello più spesso e luminoso. Passa il dito o il mouse su un mese per confrontare i valori.":
+        "Each line is a year: the most recent one is the thickest and brightest. Tap or hover over a month to compare values.",
     "Raggio per i comuni (km)": "Radius for municipalities (km)", "Anni": "Years",
     "Scrivi il nome di un comune o scegli un luogo per vedere come cambia nel tempo.":
         "Type a municipality or pick a place to see how it changes over time.",
