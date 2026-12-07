@@ -235,6 +235,15 @@ def _precalcolati(ind_id: str, bersaglio: str):
 
 
 def ottieni(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], passo: str, luoghi: dict | None = None) -> pd.DataFrame:
+    """Come _ottieni, ma con colonne sempre dello stesso tipo: date vere in «inizio», numeri in «valore».
+    (Unendo file precalcolati e calcoli nuovi le date possono arrivare come testo o miste.)"""
+    dati = _ottieni(ind_id, bersaglio, inizi, passo, luoghi)
+    if not dati.empty:
+        dati = dati.assign(inizio=pd.to_datetime(dati["inizio"]), valore=pd.to_numeric(dati["valore"], errors="coerce"))
+    return dati
+
+
+def _ottieni(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], passo: str, luoghi: dict | None = None) -> pd.DataFrame:
     """Valori per ogni area (o luogo) e periodo. Dimostrativa: inventati.
     Reale: prima i file precalcolati, poi Earth Engine per ciò che manca, un anno alla volta."""
     vuoto = pd.DataFrame(columns=["nome", "inizio", "valore"])
@@ -510,7 +519,8 @@ def figura_anni(serie: pd.DataFrame, unita_txt: str, normale: pd.Series | None =
     """Un luogo, un anno per linea, mesi sull'asse orizzontale: si vede subito quale anno è stato diverso.
     L'anno più recente è in evidenza; il normale 2019–2023 (se c'è) è tratteggiato."""
     mesi_txt = tr.MESI[lingua()]
-    d = serie.assign(anno=serie["inizio"].dt.year, m=serie["inizio"].dt.month)
+    date = pd.to_datetime(serie["inizio"])
+    d = serie.assign(anno=date.dt.year, m=date.dt.month).dropna(subset=["valore"])
     anni_l = sorted(d["anno"].unique())
     figura = go.Figure()
     if normale is not None and not normale.dropna().empty:
@@ -821,7 +831,7 @@ def pagina_modulo(modulo: dict) -> None:
                                 dn = ottieni(ind_id, "luoghi", inizi_n, passo_l, {luogo_s: luoghi[luogo_s]})
                             dn = dn[dn["nome"] == luogo_s]
                             if not dn.empty:
-                                normale_mesi = dn.groupby(dn["inizio"].dt.month)["valore"].mean()
+                                normale_mesi = dn.groupby(pd.to_datetime(dn["inizio"]).dt.month)["valore"].mean()
                         except Exception as e:  # noqa: BLE001
                             st.caption(f"{t('Errore nel calcolo')}: {e}")
                     ds = serie[serie["nome"] == luogo_s]
@@ -834,7 +844,8 @@ def pagina_modulo(modulo: dict) -> None:
                 with st.expander(t("Tabella dei dati")):
                     if sovrapposti:
                         ds = serie[serie["nome"] == luogo_s]
-                        tabella = ds.assign(anno=ds["inizio"].dt.year, mese_n=ds["inizio"].dt.month) \
+                        date_s = pd.to_datetime(ds["inizio"])
+                        tabella = ds.assign(anno=date_s.dt.year, mese_n=date_s.dt.month) \
                             .pivot_table(index="mese_n", columns="anno", values="valore").round(3)
                         tabella.columns = [str(c) for c in tabella.columns]
                         if normale_mesi is not None:
