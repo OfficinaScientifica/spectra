@@ -14,8 +14,9 @@ L'Italia vista dai satelliti, regione per regione e mese per mese. Sei sezioni:
 | ❄️ Neve | copertura nevosa, neve al suolo in equivalente d'acqua | NASA MODIS, Copernicus ERA5-Land |
 | 🌃 Luci notturne | luminosità notturna | NOAA VIIRS |
 
-Ogni sezione ha tre schede: **mappa dell'Italia** a livelli di colore (con animazione nel tempo),
-**luoghi nel tempo** (città, laghi, foreste, montagne) e **cosa stai guardando** (la spiegazione scientifica).
+Ogni sezione ha: i **numeri chiave** dell'ultimo mese, le **storie** da esplorare con un clic e quattro schede:
+**Mappa** (regioni o province a livelli di colore), **Animazione** (giorno, settimana, mese, stagione o anno),
+**Città e luoghi** (cerca uno qualsiasi dei 7.896 comuni) e **La scienza** (la spiegazione).
 
 ## File del progetto
 
@@ -26,7 +27,8 @@ Ogni sezione ha tre schede: **mappa dell'Italia** a livelli di colore (con anima
 | `moduli.py` | **Le sezioni e gli indicatori**: dati usati, colori, spiegazioni. È il file da modificare per aggiungere o cambiare contenuti |
 | `motore.py` | Calcoli: periodi, dati dimostrativi, Earth Engine, file precalcolati |
 | `prepara_dati.py` | Precalcola i dati reali e li salva in `dati/` |
-| `confini/` | Confini di regioni e province (ISTAT, tramite openpolis/geojson-italy, licenza CC BY) |
+| `confini/` | Confini di regioni e province e elenco dei comuni con coordinate (ISTAT, tramite openpolis/geojson-italy, licenza CC BY) |
+| `.streamlit/config.toml` | Colori del tema scuro |
 | `dati/` | Dati reali precalcolati (creati da `prepara_dati.py`) |
 | `.github/workflows/aggiorna-dati.yml` | Aggiornamento automatico mensile dei dati su GitHub |
 
@@ -81,6 +83,10 @@ Poi carica la cartella `dati/` su GitHub.
 **In automatico:** nel repository GitHub, *Settings → Secrets and variables → Actions*, aggiungi
 `GEE_PROJECT` e `GEE_SERVICE_ACCOUNT_JSON`. Il giorno 5 di ogni mese GitHub calcola i dati nuovi e li salva
 in `dati/`; l'app si aggiorna da sola. Puoi avviarlo anche a mano dalla scheda *Actions*.
+
+## Aggiungere una storia
+
+In `moduli.py`, nell'elenco `STORIE`, aggiungi una voce con titolo, indicatore, anno, periodo e testo.
 
 ## Aggiungere un indicatore
 

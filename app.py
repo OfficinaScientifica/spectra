@@ -10,10 +10,11 @@ import json
 import streamlit as st
 
 import motore as m
-from interfaccia import pagina_modulo
+from interfaccia import applica_stile, hero, kpi, pagina_modulo
 from moduli import INDICATORI, MODULI
 
-st.set_page_config(page_title="SPECTRA", page_icon="🛰️", layout="wide")
+st.set_page_config(page_title="SPECTRA · L'Italia vista dai satelliti", page_icon="🛰️", layout="wide")
+applica_stile()
 
 
 def segreto(chiave: str, predefinito=None):
@@ -29,15 +30,29 @@ def segreto(chiave: str, predefinito=None):
 # ---------------------------------------------------------------------------
 
 chiave_json = segreto("gee_service_account_json") or segreto("gee_service_account")
+
+
+def _progetto_della_chiave(chiave) -> str:
+    """L'ID del progetto scritto dentro la chiave JSON: è sempre quello giusto per l'account di servizio."""
+    try:
+        info = json.loads(chiave) if isinstance(chiave, str) else dict(chiave)
+        return info.get("project_id", "")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+# Il progetto si prende dalla chiave; gee_project nei Secrets serve solo se la chiave non c'è
+PROGETTO_PREDEFINITO = (_progetto_della_chiave(chiave_json) if chiave_json else "") or segreto("gee_project", "")
 with st.sidebar:
     st.markdown("### 🛰️ SPECTRA")
-    st.caption("Satellite Platform for Environmental Chemistry, Tracking and Regional Analysis")
+    st.caption("L'Italia vista dai satelliti")
     st.radio("Fonte dei dati", ["Dimostrativa (dati di esempio)", "Dati reali (Earth Engine)"],
              index=1 if chiave_json else 0, key="modalita",
              help="La modalità dimostrativa serve a provare l'interfaccia: i numeri sono inventati.")
     if st.session_state["modalita"].startswith("Dati reali"):
-        st.text_input("Progetto Google Cloud", value=segreto("gee_project", ""), key="progetto",
-                      help="Il nome del progetto registrato su Earth Engine.")
+        st.session_state.setdefault("progetto", PROGETTO_PREDEFINITO)
+        st.text_input("Progetto Google Cloud", key="progetto",
+                      help="L'ID del progetto registrato su Earth Engine. Viene letto in automatico dalla chiave.")
 
 errore_ee = None
 if st.session_state["modalita"].startswith("Dati reali"):
@@ -45,6 +60,11 @@ if st.session_state["modalita"].startswith("Dati reali"):
         errore_ee = "manca il nome del progetto Google Cloud"
     elif not st.session_state.get("ee_pronto"):
         errore_ee = m.inizializza_earth_engine(st.session_state["progetto"], chiave_json)
+        # se il progetto scritto a mano è sbagliato, riprova con quello della chiave
+        if errore_ee and PROGETTO_PREDEFINITO and st.session_state["progetto"] != PROGETTO_PREDEFINITO:
+            if m.inizializza_earth_engine(PROGETTO_PREDEFINITO, chiave_json) is None:
+                errore_ee = None
+                st.session_state["progetto_usato"] = PROGETTO_PREDEFINITO
         st.session_state["ee_pronto"] = errore_ee is None
 
 def _email_account(chiave) -> str:
@@ -60,7 +80,7 @@ with st.sidebar.expander("🔧 Collegamento e verifica dei dati reali", expanded
     st.markdown(f"**Chiave nei Secrets:** {'trovata ✅' if chiave_json else 'non trovata ❌'}")
     if chiave_json:
         st.markdown(f"**Account di servizio:** `{_email_account(chiave_json)}`")
-    st.markdown(f"**Progetto:** `{st.session_state.get('progetto') or segreto('gee_project', '') or '—'}`")
+    st.markdown(f"**Progetto:** `{st.session_state.get('progetto_usato') or st.session_state.get('progetto') or PROGETTO_PREDEFINITO or '—'}`")
     if not st.session_state["modalita"].startswith("Dati reali"):
         st.info("Per collegarti scegli «Dati reali (Earth Engine)» qui sopra.")
     elif st.session_state.get("ee_pronto"):
@@ -84,28 +104,35 @@ with st.sidebar.expander("🔧 Collegamento e verifica dei dati reali", expanded
 # ---------------------------------------------------------------------------
 
 def home():
-    st.title("🛰️ SPECTRA")
-    st.markdown("##### **S**atellite **P**latform for **E**nvironmental **C**hemistry, **T**racking and **R**egional **A**nalysis")
-    st.markdown(
-        "L'Italia vista dai satelliti: aria, acqua, fuoco, calore, neve e luci, regione per regione e mese per mese. "
-        "Dati aperti dei programmi Copernicus (Unione europea ed ESA), NASA e NOAA, trasformati in mappe da esplorare."
-    )
-    st.caption("Un progetto Officina Scientifica · codice aperto")
-    st.divider()
+    hero("SPECTRA",
+         "L'Italia vista dai satelliti. Aria, acqua, fuoco, calore, neve e luci: regione per regione, "
+         "comune per comune, mese per mese. Dati aperti di Copernicus (Unione europea ed ESA), NASA e NOAA.",
+         ["Satellite Platform for Environmental Chemistry, Tracking and Regional Analysis",
+          "un progetto Officina Scientifica"])
+    numeri = st.columns(4)
+    numeri[0].markdown(kpi("Temi", str(len(MODULI)), "aria, acqua, fuoco, calore, neve, luci"), unsafe_allow_html=True)
+    numeri[1].markdown(kpi("Indicatori", str(len(INDICATORI)), "dai gas in atmosfera alle luci notturne"),
+                       unsafe_allow_html=True)
+    numeri[2].markdown(kpi("Luoghi", "7.896", "comuni italiani da cercare"), unsafe_allow_html=True)
+    numeri[3].markdown(kpi("Dati", "dal 2017", "fino all'ultimo mese pubblicato"), unsafe_allow_html=True)
+    st.write("")
+    st.markdown("### Esplora")
     colonne = st.columns(3)
     for i, modulo in enumerate(MODULI):
         with colonne[i % 3].container(border=True):
-            st.markdown(f"### {modulo['icona']} {modulo['nome']}")
+            st.markdown(f"#### {modulo['icona']} {modulo['nome']}")
             st.markdown(modulo["descrizione"])
-            indicatori = " · ".join(INDICATORI[x]["nome"] for x in modulo["indicatori"])
-            st.caption(indicatori)
-            st.page_link(PAGINE[modulo["id"]], label=f"Apri {modulo['nome']}", icon="➡️")
-    st.divider()
-    st.markdown(
-        "**Come si usa.** Ogni sezione ha tre schede: la **mappa dell'Italia** a livelli di colore con "
-        "l'animazione nel tempo, i **luoghi nel tempo** (città, laghi, foreste, montagne) e la **spiegazione** "
-        "di che cosa misura il satellite."
-    )
+            st.caption(" · ".join(INDICATORI[x]["nome"] for x in modulo["indicatori"]))
+            st.page_link(PAGINE[modulo["id"]], label=f"Apri {modulo['nome']}", icon="🚀")
+    st.write("")
+    st.markdown("### Come funziona")
+    passi = st.columns(3)
+    passi[0].markdown(kpi("1 · Scegli un tema", "🗺️", "Mappa dell'Italia a livelli di colore, per regioni o province"),
+                      unsafe_allow_html=True)
+    passi[1].markdown(kpi("2 · Muovi il tempo", "🎞️", "Animazione giorno per giorno, mese per mese o anno per anno"),
+                      unsafe_allow_html=True)
+    passi[2].markdown(kpi("3 · Cerca il tuo comune", "📍", "Confronta città, laghi, foreste e montagne nel tempo"),
+                      unsafe_allow_html=True)
 
 
 def _pagina(modulo):

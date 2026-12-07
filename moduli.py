@@ -268,8 +268,10 @@ soffrono e i boschi diventano più facili da incendiare. D'estate cala ovunque, 
     "fuoco_bruciato": dict(
         nome="Area bruciata", ritardo=2, unita="% del territorio", palette="YlOrRd", anni=(2017, None), base="month", modo="somma",
         passi=PASSI_MENSILI, scala=500, vis=(0, 5), fonte="NASA MODIS MCD64A1 (aree bruciate, 500 m)",
+        # nel dataset i pixel NON bruciati sono "mascherati" (vuoti): vanno riempiti con 0,
+        # altrimenti la media si fa solo sui pixel bruciati e risulta sempre 100%
         immagine=lambda ee, i, f: media_collezione(ee, "MODIS/061/MCD64A1", "BurnDate", i, f, 100,
-                                                   trasforma=lambda img: img.gt(0)),
+                                                   trasforma=lambda img: img.unmask(0).gt(0)),
         demo=dict(base=0.02, ampiezza=0.95, picco=7.5, rumore=0.8, minimo=0,
                   geo=lambda la, lo: 0.2 + 3 * isole_e_sud_fuoco(la, lo),
                   eventi=lambda la, lo, t: (8 if tra(t, "2021-07-01", "2021-08-31") else
@@ -306,7 +308,7 @@ Sale in primavera, cala con la siccità estiva e dopo gli incendi.
         nome="Bosco perso nell'anno", ritardo=0, unita="% dell'area", palette="Reds", anni=(2017, 2024), base="year", modo="media",
         passi=["Anno per anno"], scala=300, vis=(0, 2),
         fonte="Global Forest Change (Università del Maryland, da Landsat, 30 m)",
-        immagine=lambda ee, i, f: ee.Image(HANSEN).select("lossyear")
+        immagine=lambda ee, i, f: ee.Image(HANSEN).select("lossyear").unmask(0)
         .eq(ee.Number(i.get("year")).subtract(2000)).multiply(100).rename("valore"),
         demo=dict(base=0.08, rumore=0.5, minimo=0,
                   geo=lambda la, lo: 0.3 + 1.5 * appennino(la, lo) + alpi(la, lo) + 2 * isole_e_sud_fuoco(la, lo),
@@ -438,3 +440,47 @@ MODULI = [
     dict(id="luci", nome="Luci notturne", icona="🌃", indicatori=["luci_notte"], luoghi=CITTA,
          titolo="L'Italia di notte", descrizione="La luce artificiale vista dallo spazio: città, strade, porti."),
 ]
+
+# ---------------------------------------------------------------------------
+# Storie: con un clic portano la mappa sull'indicatore e sul periodo giusti.
+# Sono il punto di partenza per i contenuti di divulgazione.
+# ---------------------------------------------------------------------------
+
+STORIE = {
+    "aria": [
+        dict(titolo="Il lockdown del 2020", indicatore="aria_no2", anno=2020, stagione="Primavera (mar–mag)",
+             testo="Nella primavera 2020 il traffico crolla: confronta la Pianura Padana con la stessa stagione del 2019."),
+        dict(titolo="L'inverno in Pianura Padana", indicatore="aria_no2", anno=2024, stagione="Inverno (dic–feb)",
+             testo="D'inverno l'aria ferma e i riscaldamenti intrappolano l'NO₂ nella valle del Po."),
+        dict(titolo="Lo zolfo dell'Etna", indicatore="aria_so2", anno=2021, stagione="Primavera (mar–mag)",
+             testo="Nel 2021 l'Etna ha avuto decine di fontane di lava: l'SO₂ vulcanico domina la Sicilia."),
+    ],
+    "acqua": [
+        dict(titolo="La grande siccità del 2022", indicatore="acqua_pioggia", anno=2022, stagione="Tutto l'anno",
+             testo="Il 2022 è stato uno degli anni più secchi mai registrati al Nord: il Po ha toccato minimi storici."),
+        dict(titolo="L'alluvione in Emilia-Romagna", indicatore="acqua_pioggia", anno=2023, stagione="Primavera (mar–mag)",
+             testo="A maggio 2023 piogge eccezionali hanno fatto esondare decine di fiumi in Romagna."),
+        dict(titolo="Il suolo assetato", indicatore="acqua_suolo", anno=2022, stagione="Estate (giu–ago)",
+             testo="L'umidità del suolo nell'estate 2022: il serbatoio da cui bevono le piante era quasi vuoto."),
+    ],
+    "fuoco": [
+        dict(titolo="L'estate di fuoco 2021", indicatore="fuoco_bruciato", anno=2021, stagione="Estate (giu–ago)",
+             testo="Montiferru in Sardegna, Sicilia, Aspromonte: una delle peggiori stagioni di incendi degli ultimi anni."),
+        dict(titolo="La tempesta Vaia", indicatore="foreste_perdita", anno=2018, stagione="Tutto l'anno",
+             testo="A fine ottobre 2018 venti fino a 200 km/h abbattono milioni di alberi tra Veneto, Trentino e Friuli."),
+    ],
+    "calore": [
+        dict(titolo="Luglio 2023", indicatore="calore_aria", anno=2023, stagione="Estate (giu–ago)",
+             testo="L'ondata di caldo di luglio 2023 ha battuto record in mezza Italia."),
+        dict(titolo="Le notti calde delle città", indicatore="calore_notte", anno=2024, stagione="Estate (giu–ago)",
+             testo="Di notte asfalto e cemento restituiscono il calore: l'isola di calore urbana si vede meglio."),
+    ],
+    "neve": [
+        dict(titolo="L'inverno senza neve", indicatore="neve_copertura", anno=2022, stagione="Inverno (dic–feb)",
+             testo="L'inverno 2021-2022 è stato avarissimo di neve sulle Alpi: la siccità del 2022 è iniziata qui."),
+    ],
+    "luci": [
+        dict(titolo="L'Italia di notte", indicatore="luci_notte", anno=2024, stagione="Tutto l'anno",
+             testo="Città, autostrade e porti disegnano la mappa di dove viviamo e lavoriamo."),
+    ],
+}

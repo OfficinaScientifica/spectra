@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import time
 import zlib
 from pathlib import Path
 
@@ -255,7 +256,8 @@ def inizializza_earth_engine(progetto: str, chiave_json: str | dict | None = Non
         return testo[:500]
 
 
-def calcola_gee(ind_id: str, aree: list[dict], inizi: list[str], unita: str, quantita: int) -> pd.DataFrame:
+def calcola_gee(ind_id: str, aree: list[dict], inizi: list[str], unita: str, quantita: int,
+                avanzamento=None) -> pd.DataFrame:
     """Media dell'indicatore su ogni area per ogni periodo, calcolata sui server di Earth Engine.
     aree: dizionari con 'nome' e 'geometria' (GeoJSON) oppure 'lat', 'lon', 'raggio_km'.
     Le richieste sono divise in blocchi per restare sotto il limite di 5.000 risultati."""
@@ -280,15 +282,27 @@ def calcola_gee(ind_id: str, aree: list[dict], inizi: list[str], unita: str, qua
             "nome": f.get("nome"), "inizio": inizio.format("YYYY-MM-dd"), "valore": f.get("mean"),
         }))
 
-    per_blocco = max(1, 4000 // len(aree))
+    # Pochi periodi per richiesta: Earth Engine rifiuta troppi calcoli in parallelo
+    # ("Too many concurrent aggregations"). In caso di rifiuto si aspetta e si riprova.
+    per_blocco = max(1, min(3, 4000 // len(aree)))
     righe = []
-    for i in range(0, len(inizi), per_blocco):
-        blocco = ee.List(list(inizi[i:i + per_blocco]))
-        risultato = ee.FeatureCollection(blocco.map(del_periodo)).flatten().getInfo()
+    blocchi = [inizi[i:i + per_blocco] for i in range(0, len(inizi), per_blocco)]
+    for n, blocco in enumerate(blocchi):
+        for tentativo in range(5):
+            try:
+                risultato = ee.FeatureCollection(ee.List(list(blocco)).map(del_periodo)).flatten().getInfo()
+                break
+            except Exception as e:  # noqa: BLE001
+                testo = str(e).lower()
+                if tentativo == 4 or not any(k in testo for k in ("concurrent", "too many", "rate", "quota", "timed out")):
+                    raise
+                time.sleep(2 ** tentativo)
         for f in risultato["features"]:
             p = f["properties"]
             if p.get("valore") is not None:
                 righe.append({"nome": p["nome"], "inizio": pd.Timestamp(p["inizio"]), "valore": p["valore"]})
+        if avanzamento:
+            avanzamento((n + 1) / len(blocchi))
     return pd.DataFrame(righe, columns=["nome", "inizio", "valore"])
 
 
