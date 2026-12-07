@@ -1,0 +1,38 @@
+# Aggiorna ogni mese i dati reali di SPECTRA nella cartella dati/
+# Richiede due "secrets" del repository (Settings → Secrets and variables → Actions):
+#   GEE_PROJECT               nome del progetto Google Cloud
+#   GEE_SERVICE_ACCOUNT_JSON  contenuto del file JSON della chiave dell'account di servizio
+name: Aggiorna dati
+
+on:
+  schedule:
+    - cron: "17 3 5 * *"   # il giorno 5 di ogni mese alle 03:17 UTC
+  workflow_dispatch:        # permette anche di avviarlo a mano dalla scheda Actions
+
+permissions:
+  contents: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Calcola i dati mancanti e gli ultimi mesi
+        env:
+          GEE_PROJECT: ${{ secrets.GEE_PROJECT }}
+          GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python prepara_dati.py
+          python prepara_dati.py --ultimi-mesi 4
+      - name: Salva i dati nel repository
+        run: |
+          git config user.name "spectra-bot"
+          git config user.email "spectra-bot@users.noreply.github.com"
+          git add dati/
+          git diff --cached --quiet || git commit -m "Aggiornamento mensile dei dati"
+          git push

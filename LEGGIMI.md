@@ -1,93 +1,98 @@
-# SPECTRA
+# 🛰️ SPECTRA
 
-**S**atellite **P**latform for **E**nvironmental **C**hemistry, **T**racking and **R**egional **A**nalysis — un progetto Officina Scientifica.
+**S**atellite **P**latform for **E**nvironmental **C**hemistry, **T**racking and **R**egional **A**nalysis
+un progetto Officina Scientifica
 
-Web app che mostra i gas in atmosfera sopra l'Italia misurati dal satellite Copernicus Sentinel-5P:
-NO₂, metano, ozono, SO₂, CO e formaldeide. Ha due schede:
+L'Italia vista dai satelliti, regione per regione e mese per mese. Sei sezioni:
 
-- **Mappa dell'Italia**: regioni o province colorate a livelli secondo la media del gas
-  nell'anno o nella stagione scelta, con classifica delle aree più alte e più basse.
-  Sotto, la sezione **Evoluzione nel tempo**: una mappa animata con cursore temporale e pulsante
-  ▶ Avvia, giorno per giorno (fino a 3 mesi), settimana per settimana (fino a 2 anni), mese per mese
-  o stagione per stagione. La data in alto e il punto rosso sul grafico della media mostrano il periodo.
-  Con i dati reali il calcolo può richiedere qualche minuto, poi resta in memoria per 24 ore.
-- **Andamento nel tempo**: grafico mese per mese e confronto tra città.
+| Sezione | Indicatori | Dati |
+| --- | --- | --- |
+| 🌫️ Aria | NO₂, metano, ozono, SO₂, CO, formaldeide | Copernicus Sentinel-5P |
+| 💧 Acqua | acqua in superficie, precipitazioni, umidità del suolo | Dynamic World (Sentinel-2), Copernicus ERA5-Land |
+| 🔥 Fuoco e foreste | area bruciata, vigore della vegetazione (NDVI), bosco perso | NASA MODIS, Global Forest Change |
+| 🌡️ Calore | temperatura del suolo di giorno e di notte, temperatura dell'aria | NASA MODIS, Copernicus ERA5-Land |
+| ❄️ Neve | copertura nevosa, neve al suolo in equivalente d'acqua | NASA MODIS, Copernicus ERA5-Land |
+| 🌃 Luci notturne | luminosità notturna | NOAA VIIRS |
 
-I confini di regioni e province sono nella cartella `confini` (dati ISTAT, tramite
-openpolis/geojson-italy, licenza CC BY): non spostarla.
+Ogni sezione ha tre schede: **mappa dell'Italia** a livelli di colore (con animazione nel tempo),
+**luoghi nel tempo** (città, laghi, foreste, montagne) e **cosa stai guardando** (la spiegazione scientifica).
 
-## 1. Provarla sul tuo computer (modalità dimostrativa)
+## File del progetto
 
-1. Installa Python 3.11 o più recente da https://www.python.org/downloads/
-   Su Windows spunta la casella **"Add Python to PATH"** durante l'installazione.
-2. Estrai questa cartella dove vuoi, per esempio sul Desktop.
-3. Apri un terminale dentro la cartella:
-   - Windows: apri la cartella, scrivi `cmd` nella barra dell'indirizzo e premi Invio.
-   - Mac: tasto destro sulla cartella → "Nuovo terminale nella cartella".
-4. Installa le librerie (solo la prima volta):
+| File | A cosa serve |
+| --- | --- |
+| `app.py` | Avvio dell'app, pagina iniziale e menu |
+| `interfaccia.py` | Mappe, grafici e pagina di ogni sezione |
+| `moduli.py` | **Le sezioni e gli indicatori**: dati usati, colori, spiegazioni. È il file da modificare per aggiungere o cambiare contenuti |
+| `motore.py` | Calcoli: periodi, dati dimostrativi, Earth Engine, file precalcolati |
+| `prepara_dati.py` | Precalcola i dati reali e li salva in `dati/` |
+| `confini/` | Confini di regioni e province (ISTAT, tramite openpolis/geojson-italy, licenza CC BY) |
+| `dati/` | Dati reali precalcolati (creati da `prepara_dati.py`) |
+| `.github/workflows/aggiorna-dati.yml` | Aggiornamento automatico mensile dei dati su GitHub |
 
-   ```
-   pip install -r requirements.txt
-   ```
+## Le tre fonti di dati
 
-5. Avvia l'app:
+1. **Dimostrativa**: valori inventati ma plausibili, per provare l'interfaccia senza alcun account.
+2. **Precalcolati**: i file in `dati/`. L'app li legge per primi: è veloce anche con molti visitatori
+   e non consuma le quote di Earth Engine. Funziona anche senza Earth Engine collegato.
+3. **Earth Engine al momento**: per ciò che manca nei file (e per i passi giornalieri e settimanali dell'aria).
 
-   ```
-   streamlit run app.py
-   ```
+## Provarla sul tuo computer
 
-   Si apre il browser su http://localhost:8501. Per chiudere, premi Ctrl+C nel terminale.
-
-In modalità dimostrativa i numeri sono **inventati**: servono solo a vedere l'interfaccia.
-
-## 2. Collegarla ai dati reali (Google Earth Engine)
-
-1. Registrati gratis per uso non commerciale: https://code.earthengine.google.com/register
-   Crea un progetto Google Cloud e annota il suo nome (per esempio `atmosfera-123456`).
-2. Nel terminale, dentro la cartella, esegui una volta:
-
-   ```
-   earthengine authenticate
-   ```
-
-   Si apre il browser: accedi con lo stesso account Google.
-3. Avvia l'app, scegli **Earth Engine (dati reali)** nella barra a sinistra e scrivi il nome del progetto.
-
-Il primo calcolo richiede da qualche secondo a un minuto per città. I risultati poi restano in memoria per 24 ore.
-
-## 3. Personalizzarla
-
-Le spiegazioni chimiche sono nel file `app.py`, nel dizionario `GAS`, alla voce `"spiegazione"`.
-Riscrivile con la tua voce di divulgatore: è la parte che rende l'app tua.
-Le città sono nel dizionario `CITTA` (nome, latitudine, longitudine).
-
-## 4. Pubblicarla online (passo successivo)
-
-La strada prevista è Streamlit Community Cloud (gratuito), con il codice su GitHub.
-Per i dati reali online serve un "account di servizio" di Google Cloud, registrato su Earth Engine,
-la cui chiave si salva nei *secrets* dell'app con questo formato:
-
-```toml
-gee_project = "nome-del-progetto"
-
-[gee_service_account]
-type = "service_account"
-project_id = "nome-del-progetto"
-private_key_id = "..."
-private_key = "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-client_email = "nome@nome-del-progetto.iam.gserviceaccount.com"
-client_id = "..."
-token_uri = "https://oauth2.googleapis.com/token"
+```
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-Non mettere mai questa chiave nel codice o su GitHub.
+## Collegare Earth Engine
+
+1. Registra un progetto Google Cloud per uso non commerciale: https://code.earthengine.google.com/register
+2. Crea un account di servizio con i ruoli *Earth Engine Resource Viewer* e *Service Usage Consumer*,
+   e scarica la sua chiave JSON. **Non caricare mai la chiave su GitHub.**
+3. Nei *Secrets* dell'app su Streamlit Community Cloud (⋮ → Settings → Secrets):
+
+```toml
+gee_project = "id-del-progetto"
+gee_service_account_json = '''
+{ ...tutto il contenuto del file JSON della chiave... }
+'''
+```
+
+## Prima prova dei dati reali: la verifica
+
+Alcuni dataset di Earth Engine cambiano nome quando escono nuove versioni (soprattutto Global Forest Change,
+in `moduli.py` alla voce `HANSEN`). Sul tuo computer, dopo `earthengine authenticate`:
+
+```
+python prepara_dati.py --progetto id-del-progetto --verifica
+```
+
+Per ogni indicatore stampa ✅ con i valori minimi e massimi, oppure ❌ con l'errore.
+
+## Precalcolare i dati
+
+```
+python prepara_dati.py --progetto id-del-progetto                         # tutto (richiede ore)
+python prepara_dati.py --progetto id-del-progetto --indicatori aria_no2    # un solo indicatore
+```
+
+Poi carica la cartella `dati/` su GitHub.
+
+**In automatico:** nel repository GitHub, *Settings → Secrets and variables → Actions*, aggiungi
+`GEE_PROJECT` e `GEE_SERVICE_ACCOUNT_JSON`. Il giorno 5 di ogni mese GitHub calcola i dati nuovi e li salva
+in `dati/`; l'app si aggiorna da sola. Puoi avviarlo anche a mano dalla scheda *Actions*.
+
+## Aggiungere un indicatore
+
+In `moduli.py` copia un indicatore simile, cambia dataset, banda, unità, colori e spiegazione,
+e aggiungi il suo nome all'elenco `indicatori` della sezione. Per una nuova sezione aggiungi una voce a `MODULI`.
 
 ## Limiti dei dati
 
-- La risoluzione è di qualche chilometro: si vedono città e regioni, non singoli impianti.
-- Con nuvole o neve il satellite non misura, quindi alcuni mesi possono mancare. Succede soprattutto con il metano.
+- Le risoluzioni vanno da 10 metri (Sentinel-2) a circa 11 km (ERA5-Land): le mappe mostrano regioni,
+  province e grandi luoghi, non singoli edifici.
+- Con nuvole o neve i satelliti ottici non misurano: alcuni periodi possono mancare.
 - L'ozono è la colonna totale, quasi tutta stratosferica: non è l'ozono che respiriamo.
-- Earth Engine è gratuito solo per uso non commerciale. Per un uso commerciale serve una licenza
-  oppure il Copernicus Data Space Ecosystem.
+- Earth Engine è gratuito per uso non commerciale. Per un uso commerciale serve una licenza.
 
-Dati: Copernicus Sentinel-5P (ESA / Commissione europea), prodotti L3 OFFL in Google Earth Engine.
+Dati: Copernicus (Unione europea / ESA / ECMWF), NASA, NOAA, Università del Maryland, Google.

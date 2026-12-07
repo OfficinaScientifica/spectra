@@ -1,0 +1,2 @@
+I file di questa cartella sono creati da prepara_dati.py (o dall'aggiornamento automatico mensile).
+Non modificarli a mano.
