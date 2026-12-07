@@ -5,6 +5,8 @@ un progetto Officina Scientifica
 Avvio:  streamlit run app.py
 """
 
+import json
+
 import streamlit as st
 
 import motore as m
@@ -44,6 +46,37 @@ if st.session_state["modalita"].startswith("Dati reali"):
     elif not st.session_state.get("ee_pronto"):
         errore_ee = m.inizializza_earth_engine(st.session_state["progetto"], chiave_json)
         st.session_state["ee_pronto"] = errore_ee is None
+
+def _email_account(chiave) -> str:
+    """Solo l'indirizzo dell'account di servizio (non è un dato segreto)."""
+    try:
+        info = json.loads(chiave) if isinstance(chiave, str) else dict(chiave)
+        return info.get("client_email", "non trovato nella chiave")
+    except Exception:  # noqa: BLE001
+        return "la chiave non è un JSON valido"
+
+
+with st.sidebar.expander("🔧 Collegamento e verifica dei dati reali", expanded=bool(errore_ee)):
+    st.markdown(f"**Chiave nei Secrets:** {'trovata ✅' if chiave_json else 'non trovata ❌'}")
+    if chiave_json:
+        st.markdown(f"**Account di servizio:** `{_email_account(chiave_json)}`")
+    st.markdown(f"**Progetto:** `{st.session_state.get('progetto') or segreto('gee_project', '') or '—'}`")
+    if not st.session_state["modalita"].startswith("Dati reali"):
+        st.info("Per collegarti scegli «Dati reali (Earth Engine)» qui sopra.")
+    elif st.session_state.get("ee_pronto"):
+        st.success("Earth Engine collegato ✅")
+        st.caption("Prova ogni indicatore su un mese e su tutte le regioni. Richiede uno o due minuti.")
+        if st.button("Avvia la verifica"):
+            with st.spinner("Verifica in corso…"):
+                st.session_state["verifica"] = m.verifica_indicatori()
+        if "verifica" in st.session_state:
+            st.dataframe(st.session_state["verifica"], hide_index=True,
+                         column_order=["esito", "indicatore", "dettaglio"])
+    else:
+        st.error(f"Earth Engine non collegato: {errore_ee}")
+        if st.button("Riprova il collegamento"):
+            st.session_state.pop("ee_pronto", None)
+            st.rerun()
 
 
 # ---------------------------------------------------------------------------

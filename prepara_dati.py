@@ -69,24 +69,10 @@ def calcola(ind_id: str, bersaglio: str, inizi: list[pd.Timestamp], ricalcola: b
 
 
 def verifica() -> int:
-    """Prova ogni indicatore su un solo periodo e su tutte le regioni: serve a scoprire subito
-    se un dataset ha cambiato nome o se manca un permesso."""
     errori = 0
-    aree = m.bersagli("Regioni")
-    for ind_id, ind in INDICATORI.items():
-        anno = min(ind["anni"][1], 2024)
-        try:
-            d = m.calcola_gee(ind_id, aree, [f"{anno}-07-01" if ind["base"] == "month" else f"{anno}-01-01"],
-                              "year" if ind["base"] == "year" else "month", 1)
-            if d.empty:
-                print(f"⚠️  {ind_id:18s} nessun valore (dataset vuoto in quel periodo?)")
-                errori += 1
-            else:
-                print(f"✅ {ind_id:18s} {len(d):2d} regioni  min {d['valore'].min():10.3f}  "
-                      f"max {d['valore'].max():10.3f}  {ind['unita']}")
-        except Exception as e:  # noqa: BLE001
-            print(f"❌ {ind_id:18s} {str(e)[:200]}")
-            errori += 1
+    for r in m.verifica_indicatori():
+        print(f"{r['esito']} {r['id']:18s} {r['dettaglio']}")
+        errori += r["esito"] != "✅"
     return errori
 
 

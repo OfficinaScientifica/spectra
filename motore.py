@@ -268,6 +268,29 @@ def calcola_gee(ind_id: str, aree: list[dict], inizi: list[str], unita: str, qua
     return pd.DataFrame(righe, columns=["nome", "inizio", "valore"])
 
 
+def verifica_indicatori() -> list[dict]:
+    """Prova ogni indicatore su un solo periodo e su tutte le regioni: serve a scoprire subito
+    se un dataset ha cambiato nome o se manca un permesso."""
+    risultati = []
+    aree = bersagli("Regioni")
+    for ind_id, ind in INDICATORI.items():
+        anno = min(ind["anni"][1], 2024)
+        annuale = ind["base"] == "year"
+        try:
+            d = calcola_gee(ind_id, aree, [f"{anno}-01-01" if annuale else f"{anno}-07-01"],
+                            "year" if annuale else "month", 1)
+            if d.empty:
+                risultati.append(dict(esito="⚠️", indicatore=ind["nome"], id=ind_id,
+                                      dettaglio="nessun valore: dataset vuoto in quel periodo?"))
+            else:
+                risultati.append(dict(esito="✅", indicatore=ind["nome"], id=ind_id,
+                                      dettaglio=f"{len(d)} regioni, da {d['valore'].min():.3g} a "
+                                                f"{d['valore'].max():.3g} {ind['unita']}"))
+        except Exception as e:  # noqa: BLE001
+            risultati.append(dict(esito="❌", indicatore=ind["nome"], id=ind_id, dettaglio=str(e)[:300]))
+    return risultati
+
+
 def tessere_mappa_gee(ind_id: str, inizio: str, fine: str) -> str:
     """Indirizzo delle 'mattonelle' di un'immagine media del periodo (per usi futuri)."""
     import ee
